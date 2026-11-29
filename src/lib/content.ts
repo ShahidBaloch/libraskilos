@@ -17,6 +17,7 @@ export interface ValuePage {
   description: string;
   lead: string;         // the snippet-style answer sentence (HTML)
   intro: string;        // conversational paragraph, rotates between variants
+  quick: string;        // mental-math trick applied to this exact number
   steps: string[];
   extras: { label: string; value: string }[];
   contexts: string[];   // HTML paragraphs
@@ -59,7 +60,7 @@ function lbToKgContexts(n: number, kg: number): string[] {
   const out: string[] = [];
   const k = fmt(kg, 2);
   if (n <= 4) {
-    out.push(`<strong>En la cocina:</strong> si una receta pide ${n} ${unitName('lb', n)} de carne, harina o azúcar, necesitas ${fmt(n * 453.59237, 0)} gramos. En el súper de México equivale a pedir ${kgAndGrams(kg)}.`);
+    out.push(`<strong>En la cocina:</strong> si una receta pide ${n} ${unitName('lb', n)} de carne, harina o azúcar, necesitas ${fmt(n * 453.59237, 0)} gramos.${kg >= 1 ? ` En el súper de México equivale a pedir ${kgAndGrams(kg)}.` : ' Es un poco menos de lo que pedirías como “medio kilo” en el súper.'}`);
   }
   if (n >= 4 && n <= 12) {
     out.push(`<strong>Peso de un bebé:</strong> un recién nacido suele pesar entre 5.5 y 10 libras (2.5 a 4.5 kg). Si tu bebé pesa ${n} libras, son ${k} kg. Para pesos con onzas (por ejemplo ${n} lb 8 oz) usa nuestra <a href="/libras-a-kilos-bebes/">calculadora de libras y onzas para bebés</a>.`);
@@ -180,7 +181,7 @@ const RULES: Record<string, Rule> = {
     if (n <= 9) out.push(`<strong>Biberón:</strong> ${n} ${n === 1 ? 'onza' : 'onzas'} de leche o fórmula son ${fmt(r, 0)} ml.`);
     if (n === 12) out.push('Una <strong>lata de refresco</strong> de 12 oz contiene 355 ml.');
     if (n === 16) out.push('Un vaso o botella de 16 oz son 473 ml (una pinta de EE. UU.).');
-    out.push(`${n} onzas líquidas = ${fmt(r, 1)} ml = ${fmt(r / 1000, 3)} litros.`);
+    out.push(`${n} ${unitName('floz', n)} = ${fmt(r, 1)} ml = ${fmt(r / 1000, 3)} litros.`);
     return out;
   },
 };
@@ -203,6 +204,9 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const fromName = unitName(pair.from, n);
   const toPlural = tu.plural;
   const isTemp = fu.category === 'temperatura';
+  const one = Math.abs(n) === 1;
+  const factorFull = fmt(Number(convert(1, pair.from, pair.to).toPrecision(12)), 10);
+  const idx = Math.max(0, pair.values.indexOf(n)); // rotation key: neighbours always differ
 
   // Spanish search phrasing: "cuánto es 25 libras en kilos", "cuántos kilos son 25 libras"
   const cuantos = tu.gender === 'f' ? 'cuántas' : 'cuántos';
@@ -220,11 +224,24 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   } else {
     const factor = convert(1, pair.from, pair.to);
     const factorText = fmtExact(factor);
-    steps = [
-      `Factor de conversión: 1 ${fu.singular} = ${factorText} ${tu.plural}`,
-      `Multiplica: ${nText} × ${factorText} = ${exactText}`,
-      `Redondea a ${pair.decimals} decimales: <strong>${resultText} ${tu.symbol}</strong>`,
+    const stepSets = [
+      [
+        `Factor de conversión: 1 ${fu.singular} = ${factorText} ${tu.plural}`,
+        `Multiplica: ${nText} × ${factorText} = ${exactText}`,
+        `Redondea el resultado: <strong>${resultText} ${tu.symbol}</strong>`,
+      ],
+      [
+        `Escribe la cantidad que tienes: ${nText} ${fromName}.`,
+        `Multiplícala por ${factorText}, que es lo que vale 1 ${fu.singular} en ${tu.plural}: el resultado es ${exactText}.`,
+        `Redondeado para el día a día: <strong>${resultText} ${tu.symbol}</strong>.`,
+      ],
+      [
+        `Recuerda la equivalencia base: 1 ${fu.symbol} = ${factorText} ${tu.symbol}.`,
+        `Aplica la regla de tres: ${nText} ${fu.symbol} × ${factorText} = ${exactText} ${tu.symbol}.`,
+        `Resultado redondeado: <strong>${resultText} ${tu.symbol}</strong>.`,
+      ],
     ];
+    steps = stepSets[idx % stepSets.length];
   }
 
   const extras: { label: string; value: string }[] = [];
@@ -252,18 +269,46 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
     contexts.push(`<strong>Para tener una referencia:</strong> la mitad, ${fmt(n / 2, 4)} ${unitName(pair.from, n / 2)}, son ${fmtSmart(r / 2, pair.decimals)} ${tu.symbol}; el doble, ${fmt(n * 2, 4)} ${fu.plural}, son ${fmtSmart(r * 2, pair.decimals)} ${tu.symbol}; y diez veces más, ${fmt(n * 10, 4)} ${fu.plural}, equivalen a ${fmtSmart(r * 10, pair.decimals)} ${tu.symbol}. Con estos tres números puedes estimar casi cualquier cantidad parecida sin volver a abrir la calculadora.`);
   }
 
-  const faqs: Faq[] = [
-    { q: `¿Cuánto es ${nText} ${fromName} en ${toPlural}?`, a: `${nText} ${fromName} equivalen a ${resultText} ${toPlural} (${exactText} ${tu.symbol}).` },
-    { q: `¿${cuantos.charAt(0).toUpperCase() + cuantos.slice(1)} ${toPlural} son ${nText} ${fromName}?`, a: `Son ${resultText} ${toPlural}. ${isTemp ? `Se usa la fórmula ${pair.formula}.` : `Se obtiene multiplicando ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}.`}` },
-    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: pair.trick },
+  // Mental-math trick applied to this exact number
+  let approx: number; let how: string;
+  if (pair.slug === 'libras-a-kilos') { approx = n / 2 * 0.9; how = `la mitad de ${nText} es ${fmt(n / 2, 2)}, y si le quitas el 10 % queda`; }
+  else if (pair.slug === 'kilos-a-libras') { approx = n * 2 * 1.1; how = `el doble de ${nText} es ${fmt(n * 2, 2)}, y si le sumas el 10 % queda`; }
+  else if (pair.from === 'f') { approx = (n - 30) / 2; how = `${nText} − 30 = ${fmt(n - 30, 1)}, y la mitad es`; }
+  else if (pair.from === 'c') { approx = n * 2 + 30; how = `el doble de ${nText} es ${fmt(n * 2, 1)}, y sumando 30 queda`; }
+  else {
+    const f = convert(1, pair.from, pair.to);
+    const rough = Number(f.toPrecision(f >= 1 && f < 10 ? 2 : 1));
+    approx = n * rough; how = `${nText} × ${fmt(rough, 6)} (el factor redondeado) da`;
+  }
+  const err = r === 0 ? 0 : Math.abs((approx - r) / r) * 100;
+  const quick = `Para comprobarlo de cabeza: ${how} <strong>≈ ${fmtSmart(approx, pair.decimals)} ${tu.symbol}</strong>. El valor real es ${resultText} ${tu.symbol}, así que el truco ${err < 0.5 ? 'acierta prácticamente de lleno' : `se desvía solo un ${fmt(err, 1)} %`}${err >= 6 ? '; sirve para estimar, pero para el dato final usa el resultado exacto' : ''}.`;
+  const lead = `<strong>${nText} ${fromName} = ${resultText} ${toPlural}</strong>. ${isTemp ? `Para calcularlo se usa ${pair.formula}.` : `Para calcularlo multiplica ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}, que es el valor de 1 ${fu.singular} en ${tu.plural}.`}`;
+
+  const nextVal = pair.values[idx + 1];
+  const extraFaqs: Faq[] = [
+    { q: '¿El resultado es exacto?', a: `Sí. Usamos la definición oficial (${isTemp ? pair.formula : `1 ${fu.singular} = ${factorFull} ${tu.plural}`}). Mostramos ${resultText} ${tu.symbol} redondeado y ${exactText} ${tu.symbol} como valor exacto.` },
+    nextVal !== undefined
+      ? { q: `¿Y cuánto son ${fmt(nextVal, 4)} ${unitName(pair.from, nextVal)}?`, a: `${fmt(nextVal, 4)} ${unitName(pair.from, nextVal)} son ${fmtSmart(convert(nextVal, pair.from, pair.to), pair.decimals)} ${tu.symbol}. Lo tienes explicado en <a href="/${valueSlug(pair, nextVal)}/">${fmt(nextVal, 4)} ${keyName}</a>.` }
+      : { q: '¿Puedo convertir cantidades con decimales?', a: `Sí. Escribe el número con punto o coma decimal en el convertidor (por ejemplo ${fmt(n + 0.5, 1)}) y verás el resultado al instante.` },
+    { q: `¿Cómo se abrevia ${nText} ${fromName}?`, a: `Se escribe ${nText} ${fu.symbol}, y su equivalencia es ${resultText} ${tu.symbol}. Los símbolos van sin punto y no cambian en plural.` },
+    isTemp
+      ? { q: `¿${nText} ${fu.symbol} es frío o calor?`, a: r < 10 && pair.to === 'c' || r < 50 && pair.to === 'f' ? `Es una temperatura fría: ${resultText} ${tu.symbol}.` : (pair.to === 'c' ? r : (r - 32) * 5 / 9) < 25 ? `Es una temperatura templada: ${resultText} ${tu.symbol}.` : `Es una temperatura cálida o alta: ${resultText} ${tu.symbol}.` }
+      : { q: `¿Cuánto es la mitad de ${nText} ${fromName}?`, a: `La mitad, ${fmt(n / 2, 4)} ${unitName(pair.from, n / 2)}, son ${fmtSmart(r / 2, pair.decimals)} ${tu.symbol}.` },
   ];
+  const faqs: Faq[] = [
+    { q: `¿Cuánto es ${nText} ${fromName} en ${toPlural}?`, a: `${nText} ${fromName} ${one ? 'equivale' : 'equivalen'} a ${resultText} ${toPlural} (${exactText} ${tu.symbol}).` },
+    { q: `¿${cuantos.charAt(0).toUpperCase() + cuantos.slice(1)} ${toPlural} ${one ? 'es' : 'son'} ${nText} ${fromName}?`, a: `Son ${resultText} ${toPlural}. ${isTemp ? `Se usa la fórmula ${pair.formula}.` : `Se obtiene multiplicando ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}.`}` },
+    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.split(':')[0]}. Aplicado a ${nText} te da unos ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.` },
+  ];
+  faqs.push(extraFaqs[idx % extraFaqs.length]);
+  if (idx % 2 === 1) faqs.splice(1, 0, faqs.splice(2, 1)[0]); // vary question order
   if (pair.slug === 'libras-a-kilos') {
-    faqs.push({ q: `¿${nText} libras es lo mismo que ${nText} kilos?`, a: `No. Un kilo pesa más que una libra (1 kg = 2.2 lb), así que ${nText} libras son solo ${resultText} kg, menos de la mitad.` });
+    faqs.push({ q: `¿${nText} ${fromName} es lo mismo que ${nText} ${unitName('kg', n)}?`, a: `No. Un kilo pesa más que una libra (1 kg = 2.2 lb), así que ${nText} ${fromName} ${n === 1 ? 'es' : 'son'} solo ${resultText} kg, menos de la mitad.` });
   }
 
   const rev = pair.reverse ? PAIR_BY_SLUG[pair.reverse] : undefined;
   const reverseHref = rev && rev.values.includes(n) ? `/${valueSlug(rev, n)}/` : rev ? `/${rev.slug === 'libras-a-kilos' ? '' : rev.slug + '/'}` : undefined;
-  const reverseLabel = rev ? (rev.values.includes(n) ? `${nText} ${kw(rev)}` : rev.h1) : undefined;
+  const reverseLabel = rev ? (rev.values.includes(n) ? `${nText} ${unitName(rev.from, n)} a ${UNITS[rev.to].plural}` : `el convertidor de ${kw(rev)}`) : undefined;
 
   const phrase = `${nText} ${keyName}`;
   const where = fu.category === 'peso' ? 'una etiqueta, una báscula o una receta'
@@ -278,11 +323,10 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
     `Hay cantidades que se repiten una y otra vez, y ${phrase} es una de ellas. La puedes ver en ${where}, y conviene tener el dato a la mano. Debajo encontrarás el cálculo explicado paso a paso, una tabla con valores cercanos y las dudas que más nos hacen sobre esta conversión.`,
     `Seamos sinceros: nadie se sabe de memoria cuánto da ${phrase}. Por eso hicimos esta página, para que tengas el número correcto en un segundo y, si te interesa, entiendas cómo se calcula. Así la próxima vez que lo veas en ${where} ya no tendrás que adivinar.`,
   ];
-  const intro = variants[Math.abs(Math.round(n)) % variants.length];
-  const lead = `<strong>${nText} ${fromName} = ${resultText} ${toPlural}</strong>. ${isTemp ? `Para calcularlo se usa ${pair.formula}.` : `Para calcularlo multiplica ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}, que es el valor de 1 ${fu.singular} en ${tu.plural}.`}`;
+  const intro = variants[idx % variants.length];
 
   return {
-    n, result: r, resultText, exactText, title, h1, description, lead, intro, steps, extras, contexts, faqs,
+    n, result: r, resultText, exactText, title, h1, description, lead, intro, quick, steps, extras, contexts, faqs,
     nearby: nearbyValues(pair, n), reverseHref, reverseLabel,
   };
 }

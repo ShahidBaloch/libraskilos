@@ -89,7 +89,7 @@ const tableValues = pair.values.length > 60 ? pair.popular : pair.values;
   <h2>Consejos para no equivocarte</h2>
   <ul>
     <li><strong>Revisa la unidad de origen.</strong> Confundir {fu.plural} con {tu.plural} es el error más común, y el resultado puede salir al revés sin que te des cuenta.</li>
-    <li><strong>Redondea con criterio.</strong> Para el día a día bastan {pair.decimals} decimales. Si es para trabajo técnico, médico o de laboratorio, usa el valor exacto.</li>
+    <li><strong>Redondea con criterio.</strong> Para el día a día {pair.decimals === 1 ? 'basta 1 decimal' : `bastan ${pair.decimals} decimales`}. Si es para trabajo técnico, médico o de laboratorio, usa el valor exacto.</li>
     <li><strong>Comprueba las cuentas de cabeza.</strong> Los trucos rápidos son muy prácticos, pero tienen un margen de error de 1 a 5 %. Si el dato importa, confírmalo aquí.</li>
   </ul>
   <p>{imperial

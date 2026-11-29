@@ -25,6 +25,7 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
   const [b, setB] = useState(toInputString(convert(initial, f0, t0), decimals));
   const [prec, setPrec] = useState(decimals);
   const [copied, setCopied] = useState(false);
+  const [src, setSrc] = useState<'a' | 'b'>('a'); // field the user typed in (holds the exact value)
   const timer = useRef<number>();
 
   const fu = UNITS[from];
@@ -34,11 +35,13 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
 
   const onA = (v: string) => {
     setA(v);
+    setSrc('a');
     const n = parseInput(v);
     setB(n === null ? '' : toInputString(convert(n, from, to), prec));
   };
   const onB = (v: string) => {
     setB(v);
+    setSrc('b');
     const n = parseInput(v);
     setA(n === null ? '' : toInputString(convert(n, to, from), prec));
   };
@@ -48,14 +51,17 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
     setTo(from);
     setA(b);
     setB(a);
+    setSrc(src === 'a' ? 'b' : 'a'); // the exact value moves with its field
   };
   const changePrec = (d: number) => {
     setPrec(d);
-    if (aNum !== null) setB(toInputString(convert(aNum, from, to), d));
+    if (src === 'a' && aNum !== null) setB(toInputString(convert(aNum, from, to), d));
+    if (src === 'b' && bNum !== null) setA(toInputString(convert(bNum, to, from), d));
   };
 
+  // Show both sides as displayed, so the sentence always matches the boxes
   const resultLine = aNum !== null && bNum !== null
-    ? `${fmt(aNum, 6)} ${unitName(from, aNum)} = ${fmt(convert(aNum, from, to), Math.max(prec, smartDecimals(convert(aNum, from, to), prec)))} ${unitName(to, 2)}`
+    ? `${fmt(aNum, 8)} ${unitName(from, aNum)} = ${fmt(bNum, 8)} ${unitName(to, bNum)}`
     : 'Escribe un número para convertir';
 
   const copy = async () => {

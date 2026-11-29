@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Converter from './Converter.tsx';
 import ConversionTable from './ConversionTable.astro';
 import Faq from './Faq.astro';
-import { UNITS, valueSlug, type Pair } from '../lib/units';
+import { UNITS, unitName, valueSlug, type Pair } from '../lib/units';
 import { buildValuePage, hubHref } from '../lib/content';
 import { fmt } from '../lib/format';
 import { faqSchema, howToSchema } from '../lib/schema';
@@ -20,7 +20,7 @@ const otherPopular = pair.popular.filter((v) => v !== n).slice(0, 14);
 
 const schema = [
   faqSchema(p.faqs),
-  howToSchema(`Cómo convertir ${nText} ${fu.plural} a ${tu.plural}`, p.steps),
+  howToSchema(`Cómo convertir ${nText} ${unitName(pair.from, n)} a ${tu.plural}`, p.steps),
 ];
 ---
 <Base
@@ -47,13 +47,13 @@ const schema = [
   <h2>¿Cómo convertir {nText} {keyName}?</h2>
   <ol class="steps">{p.steps.map((s) => <li set:html={s} />)}</ol>
   <p><span class="formula">{pair.formula}</span></p>
-  <p class="note"><strong>Comprobación rápida:</strong> {pair.trick}</p>
+  <p class="note" set:html={p.quick} />
 
   <h2>¿Para qué sirve saber cuánto es {nText} {fu.symbol} en {tu.symbol}?</h2>
   {p.contexts.map((c) => <p set:html={c} />)}
 
   <h2>Tabla de {keyName} cerca de {nText}</h2>
-  <ConversionTable pair={pair} values={p.nearby} current={n} caption={`Valores cercanos a ${nText} ${fu.plural}`} />
+  <ConversionTable pair={pair} values={p.nearby} current={n} caption={`Valores cercanos a ${nText} ${unitName(pair.from, n)}`} />
 
   {p.reverseHref && (
     <p>¿Necesitas la conversión inversa? Mira <a href={p.reverseHref}><strong>{p.reverseLabel}</strong></a>.</p>

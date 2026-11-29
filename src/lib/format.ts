@@ -9,9 +9,9 @@ export function fmt(n: number, maxDecimals = 2, minDecimals = 0): string {
   });
 }
 
-/** Precise value, up to 6 decimals, no trailing zeros. */
+/** Precise value, up to 8 decimals, no trailing zeros. */
 export function fmtExact(n: number): string {
-  return fmt(Number(n.toPrecision(12)), 6);
+  return fmt(Number(n.toPrecision(12)), 8);
 }
 
 /** Choose sensible decimals so tiny results don't show as "0". */
