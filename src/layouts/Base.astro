@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, AUTHOR } from '../lib/site';
+import { SITE_NAME, AUTHOR, CONTENT_UPDATED } from '../lib/site';
 
 export interface Crumb { name: string; href: string }
 interface Props {
@@ -19,6 +19,23 @@ const allCrumbs: Crumb[] = [{ name: 'Inicio', href: '/' }, ...crumbs];
 const path = Astro.url.pathname;
 
 const ld: Record<string, unknown>[] = [...schema];
+// Guides and question pages (ogType article) get Article schema; blog posts already carry BlogPosting.
+if (ogType === 'article' && !schema.some((x) => x['@type'] === 'BlogPosting')) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    url: canonical,
+    mainEntityOfPage: canonical,
+    inLanguage: 'es',
+    datePublished: new Date(CONTENT_UPDATED).toISOString(),
+    dateModified: new Date(CONTENT_UPDATED).toISOString(),
+    image: new URL('/og.webp', site).href,
+    author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, site).href },
+    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: new URL('/logo.webp', site).href } },
+  });
+}
 if (crumbs.length) {
   ld.push({
     '@context': 'https://schema.org',

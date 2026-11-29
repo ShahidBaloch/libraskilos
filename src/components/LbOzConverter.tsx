@@ -10,7 +10,9 @@ export default function LbOzConverter({ lb: lb0 = 7, oz: oz0 = 8 }: { lb?: numbe
   const l = parseInput(lb) ?? 0;
   const o = parseInput(oz) ?? 0;
   const grams = l * 453.59237 + o * 28.349523125;
-  const valid = parseInput(lb) !== null || parseInput(oz) !== null;
+  // valid only if every non-empty field is a number, and at least one has a value
+  const bad = (v: string) => v.trim() !== '' && parseInput(v) === null;
+  const valid = !bad(lb) && !bad(oz) && (parseInput(lb) !== null || parseInput(oz) !== null);
   const line = valid ? `${fmt(l)} lb ${fmt(o, 2)} oz = ${fmt(grams / 1000, 3)} kg (${fmt(grams, 0)} g)` : null;
 
   return (
@@ -27,7 +29,7 @@ export default function LbOzConverter({ lb: lb0 = 7, oz: oz0 = 8 }: { lb?: numbe
         </label>
       </div>
       <div class="cv-result" aria-live="polite" aria-atomic="true">
-        <output>{line ?? 'Escribe libras y onzas'}</output>
+        <output>{line ?? 'Escribe una cantidad válida en libras y onzas'}</output>
         <CopyButton text={line} />
       </div>
     </div>

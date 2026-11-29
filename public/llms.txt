@@ -1,0 +1,30 @@
+# KilosALibras
+
+> Convertidor de unidades en español (es-MX) entre el sistema de Estados Unidos y el sistema métrico: libras y kilos, onzas y gramos, pulgadas y centímetros, pies y metros, millas y kilómetros, galones y litros, y Fahrenheit y Celsius. Todos los cálculos usan las definiciones oficiales (1 lb = 0.45359237 kg exactos; NIST, BIPM, CENAM).
+
+Cada conversión tiene una página con el resultado exacto, la fórmula paso a paso, un truco para calcularlo de cabeza, una tabla de valores cercanos y preguntas frecuentes. Autor: Muhammad Shahid, desarrollador web.
+
+## Convertidores principales
+- [Libras a kilos](https://kilosalibras.com/): convertidor de lb a kg con tabla de 1 a 500 libras.
+- [Kilos a libras](https://kilosalibras.com/kilos-a-libras/): convertidor de kg a lb con tabla de 1 a 300 kilos.
+- [Tazas a gramos](https://kilosalibras.com/tazas-a-gramos/): tazas, cucharadas y cucharaditas a gramos por ingrediente.
+- [Todos los convertidores](https://kilosalibras.com/convertidor-de-unidades/): peso, longitud, volumen, temperatura y torque.
+
+## Respuestas rápidas
+- [¿Cuántas libras tiene un kilo?](https://kilosalibras.com/cuantas-libras-tiene-un-kilo/): 1 kg = 2.20462 lb.
+- [¿Cuántos kilos tiene una libra?](https://kilosalibras.com/cuantos-kilos-tiene-una-libra/): 1 lb = 0.4536 kg.
+- [Tabla de libras a kilos](https://kilosalibras.com/tabla-libras-a-kilos/) y [tabla de kilos a libras](https://kilosalibras.com/tabla-kilos-a-libras/).
+
+## Guías
+- [Peso corporal: libras a kilos](https://kilosalibras.com/peso-corporal-libras-a-kilos/)
+- [Peso corporal: kilos a libras](https://kilosalibras.com/peso-corporal-kilos-a-libras/)
+- [Mancuernas y discos](https://kilosalibras.com/mancuernas-libras-a-kilos/)
+- [Equipaje](https://kilosalibras.com/equipaje-libras-a-kilos/)
+- [Peso de bebés en libras y onzas](https://kilosalibras.com/libras-a-kilos-bebes/)
+
+## Blog
+- [Blog](https://kilosalibras.com/blog/): trucos de cálculo, recetas de EE. UU., básculas y diferencias entre unidades.
+
+## Sobre el sitio
+- [Acerca de, método y fuentes](https://kilosalibras.com/acerca-de/)
+- [Contacto](https://kilosalibras.com/contacto/)
