@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Converter from '../components/Converter.tsx';
+import ConversionTable from '../components/ConversionTable.astro';
+import Faq from '../components/Faq.astro';
+import { PAIR_BY_SLUG } from '../lib/units';
+import { faqSchema } from '../lib/schema';
+
+const lb = PAIR_BY_SLUG['libras-a-kilos'];
+const r = (a: number, b: number, s: number) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
+const faqs = [
+  { q: '¿Cuánto es 150 libras de peso en kilos?', a: '150 libras son 68.04 kg. Ver <a href="/150-libras-a-kilos/">150 libras a kilos</a>.' },
+  { q: '¿Cuánto es 200 libras en kilos?', a: '200 libras equivalen a 90.72 kg.' },
+  { q: '¿Cómo saber mi peso en kilos si la báscula está en libras?', a: 'Multiplica el número de la báscula por 0.4536, o divídelo entre 2.2. También puedes cambiar la unidad de la báscula: casi todas tienen un botón “lb/kg” debajo o en la parte trasera.' },
+  { q: '¿Cuántos kilos son 10 libras menos?', a: 'Bajar 10 libras equivale a bajar 4.54 kg. Cada libra perdida son 454 gramos.' },
+];
+---
+<Base
+  title="Peso corporal en libras a kilos: tabla de 90 a 400 lb"
+  description="Convierte tu peso de libras a kilos con la tabla de peso corporal de 90 a 400 lb. Ejemplos: 150 lb = 68 kg, 180 lb = 81.6 kg, 200 lb = 90.7 kg."
+  crumbs={[{ name: 'Libras a kilos', href: '/' }, { name: 'Peso corporal', href: '/peso-corporal-libras-a-kilos/' }]}
+  schema={[faqSchema(faqs)]}
+  ogType="article"
+>
+  <h1 id="tool-h">Peso corporal: libras a kilos</h1>
+  <p class="lead">Si tu báscula, tu médico o tu app de ejercicio marcan el peso en <strong>libras</strong>, aquí lo pasas a <strong>kilos</strong> al instante. Escribe tu peso o búscalo en la tabla.</p>
+
+  <Converter client:load from="lb" to="kg" initial={150} decimals={1} popular={[110, 130, 150, 170, 180, 200, 220, 250]} headingId="tool-h" />
+
+  <h2>Tabla de peso corporal en libras y kilos</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+    <ConversionTable pair={lb} values={r(90, 245, 5)} caption="Peso de 90 a 245 libras" />
+    <ConversionTable pair={lb} values={r(250, 400, 5)} caption="Peso de 250 a 400 libras" />
+  </div>
+
+  <p>¿Por qué tanta gente necesita pasar su peso de libras a kilos? Porque muchas básculas que se venden en México vienen configuradas de fábrica en libras, y las apps de ejercicio o las consultas médicas suelen pedir el dato en kilos. Si ese es tu caso, la tabla de arriba te ahorra la cuenta.</p>
+
+  <h2>Cómo pesarte mejor (en libras o en kilos)</h2>
+  <ul>
+    <li>Pésate a la misma hora, de preferencia en la mañana y en ayunas.</li>
+    <li>Usa siempre la misma báscula sobre piso firme, no sobre alfombra.</li>
+    <li>El peso varía 1–2 kg (2–4 lb) a lo largo del día por agua y comida: compara tendencias semanales, no días sueltos.</li>
+  </ul>
+  <p class="note">Esta página sirve para convertir unidades. Para evaluar si tu peso es saludable, consulta a un profesional de la salud; el peso por sí solo no considera estatura, edad ni masa muscular.</p>
+
+  <Faq faqs={faqs} />
+</Base>

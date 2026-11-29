@@ -1,0 +1,45 @@
+---
+// Home = main money keyword "libras a kilos" (245K/mo MX). Kept as the single
+// canonical page for that query (no separate /libras-a-kilos/ duplicate).
+import PairHub from '../components/PairHub.astro';
+import ConversionTable from '../components/ConversionTable.astro';
+import { PAIR_BY_SLUG } from '../lib/units';
+
+const pair = PAIR_BY_SLUG['libras-a-kilos'];
+const range = (a: number, b: number, s = 1) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
+const t1 = range(1, 50);
+const t2 = range(55, 300, 5);
+
+const extraFaqs = [
+  { q: '¿Cuántas libras tiene un kilo?', a: 'Un kilo tiene 2.20462 libras. Por eso, para pasar de kilos a libras se multiplica por 2.2046. Más detalles en <a href="/cuantas-libras-es-un-kilo/">¿cuántas libras es un kilo?</a>' },
+  { q: '¿Por qué se divide entre 2.2 para pasar de libras a kilos?', a: 'Porque un kilo equivale a unas 2.2 libras. Dividir entre 2.2 da un resultado casi exacto; para máxima precisión multiplica por 0.45359237.' },
+  { q: '¿La libra de México es la misma que la de Estados Unidos?', a: 'Sí. Desde 1959 se usa la libra internacional de 453.59237 gramos en México, EE. UU. y el resto del mundo. La antigua libra castellana (unos 460 g) ya no se usa en comercio.' },
+  { q: '¿Qué pesa más, una libra o un kilo?', a: 'Un kilo pesa más: equivale a 2.2 libras. Una libra es menos de la mitad de un kilo (0.4536 kg).' },
+  { q: '¿Cómo se escribe libras abreviado?', a: 'La abreviatura de libra es <strong>lb</strong> (del latín <em>libra</em>); en plural también se usa lb o lbs. El kilogramo se abrevia <strong>kg</strong>, sin punto y en minúsculas.' },
+];
+---
+<PairHub pair={pair} isHome extraFaqs={extraFaqs}>
+  <div slot="table">
+    <p>Tabla rápida de libras a kilos. Toca cualquier valor para ver la conversión explicada.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+      <ConversionTable pair={pair} values={t1} caption="Libras a kilos de 1 a 50" />
+      <ConversionTable pair={pair} values={t2} caption="Libras a kilos de 55 a 300" />
+    </div>
+  </div>
+
+  <h2>¿Qué es una libra y qué es un kilo?</h2>
+  <p>La <strong>libra (lb)</strong> es la unidad de peso del sistema anglosajón que se usa en Estados Unidos. El <strong>kilogramo (kg)</strong> es la unidad del Sistema Internacional que usan México, España y casi toda Latinoamérica. Desde el acuerdo internacional de 1959, una libra mide exactamente <strong>0.45359237 kg</strong>, así que la conversión siempre es la misma, compres en Houston, Monterrey o Madrid.</p>
+
+  <h2>¿Por qué tanta gente convierte libras a kilos?</h2>
+  <p>Aunque en México y Centroamérica pensamos en kilos, muchas cosas llegan marcadas en libras: las <a href="/mancuernas-libras-a-kilos/">mancuernas y discos del gimnasio</a>, las básculas compradas en EE. UU., el <a href="/equipaje-libras-a-kilos/">límite de equipaje</a> de las aerolíneas, el <a href="/libras-a-kilos-bebes/">peso de los bebés</a> en hospitales estadounidenses y las recetas en inglés. También es común en Guatemala, Honduras, República Dominicana y Puerto Rico, donde en mercados aún se vende por libra.</p>
+
+  <h2>Guías prácticas</h2>
+  <ul class="grid-links">
+    <li><a href="/peso-corporal-libras-a-kilos/">Peso corporal<small>Tabla de 90 a 400 lb</small></a></li>
+    <li><a href="/mancuernas-libras-a-kilos/">Mancuernas y discos<small>Pesos de gimnasio</small></a></li>
+    <li><a href="/equipaje-libras-a-kilos/">Equipaje<small>50 lb = 23 kg</small></a></li>
+    <li><a href="/libras-a-kilos-bebes/">Peso de bebés<small>Libras y onzas</small></a></li>
+    <li><a href="/cuantas-libras-es-un-kilo/">¿Cuántas libras es un kilo?<small>2.2046 lb</small></a></li>
+    <li><a href="/tabla-libras-a-kilos/">Tabla completa<small>1 a 500 libras</small></a></li>
+  </ul>
+</PairHub>

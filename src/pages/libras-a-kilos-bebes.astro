@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import LbOzConverter from '../components/LbOzConverter.tsx';
+import Faq from '../components/Faq.astro';
+import { fmt } from '../lib/format';
+import { faqSchema } from '../lib/schema';
+
+const rows: { lb: number; oz: number }[] = [];
+for (let lb = 4; lb <= 11; lb++) for (const oz of [0, 4, 8, 12]) rows.push({ lb, oz });
+const g = (lb: number, oz: number) => lb * 453.59237 + oz * 28.349523125;
+const faqs = [
+  { q: '¿Cuánto es 7 libras 8 onzas en kilos?', a: '7 lb 8 oz son 3.402 kg (3,402 gramos), un peso al nacer muy común.' },
+  { q: '¿Cuántos kilos debe pesar un bebé al nacer?', a: 'La mayoría de los recién nacidos a término pesan entre 2.5 y 4 kg (5 lb 8 oz a 8 lb 13 oz). Tu pediatra es quien interpreta el peso de tu bebé según su edad gestacional y su curva de crecimiento.' },
+  { q: '¿Cómo convierto onzas a gramos para mi bebé?', a: 'Cada onza son 28.35 gramos. Ejemplo: 6 lb 4 oz = 6 × 453.6 + 4 × 28.35 = 2,835 g.' },
+  { q: '¿Por qué en el hospital me dieron el peso en libras y onzas?', a: 'En EE. UU. y Puerto Rico los hospitales registran el peso al nacer en libras y onzas (1 libra = 16 onzas). Para el registro en México o tu país usarás kilos o gramos.' },
+];
+---
+<Base
+  title="Libras a kilos para bebés: peso al nacer en lb y oz a kg"
+  description="Convierte el peso de tu bebé de libras y onzas a kilos y gramos. Tabla de peso al nacer de 4 a 11 lb: 7 lb 8 oz = 3.40 kg."
+  crumbs={[{ name: 'Libras a kilos', href: '/' }, { name: 'Bebés', href: '/libras-a-kilos-bebes/' }]}
+  schema={[faqSchema(faqs)]}
+  ogType="article"
+>
+  <h1>Libras a kilos para bebés</h1>
+  <p class="lead">Si tu bebé nació en EE. UU. o Puerto Rico, su peso viene en <strong>libras y onzas</strong> (por ejemplo, <em>7 lb 8 oz</em>). Escribe ambos números para obtener el peso exacto en kilos y gramos.</p>
+
+  <LbOzConverter client:load lb={7} oz={8} />
+
+  <h2>Tabla de peso al nacer: libras y onzas a kilos</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Libras y onzas</th><th>Kilos</th><th>Gramos</th></tr></thead>
+    <tbody>{rows.map((r) => <tr><td>{r.lb} lb {r.oz} oz</td><td>{fmt(g(r.lb, r.oz) / 1000, 2)} kg</td><td>{fmt(g(r.lb, r.oz), 0)} g</td></tr>)}</tbody>
+  </table></div>
+
+  <p class="note">Esta herramienta solo convierte unidades. Cualquier duda sobre el peso o crecimiento de tu bebé debe resolverla tu pediatra.</p>
+
+  <p>Para pesos sin onzas usa el <a href="/">convertidor de libras a kilos</a>, o mira directamente <a href="/7-libras-a-kilos/">7 libras a kilos</a> y <a href="/8-libras-a-kilos/">8 libras a kilos</a>. Para pasar onzas solas, usa <a href="/onzas-a-gramos/">onzas a gramos</a>.</p>
+
+  <Faq faqs={faqs} />
+</Base>

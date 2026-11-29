@@ -1,0 +1,111 @@
+---
+// Hub page for a conversion pair: tool + formula + table + links to every value page.
+import Base from '../layouts/Base.astro';
+import Converter from './Converter.tsx';
+import ConversionTable from './ConversionTable.astro';
+import Faq from './Faq.astro';
+import { PAIRS, PAIR_BY_SLUG, UNITS, convert, unitName, valueSlug, kw, type Pair } from '../lib/units';
+import { fmt, fmtExact, fmtSmart } from '../lib/format';
+import { hubHref } from '../lib/content';
+import type { Faq as FaqT } from '../lib/content';
+import { appSchema, faqSchema, howToSchema, websiteSchema, orgSchema } from '../lib/schema';
+
+interface Props { pair: Pair; isHome?: boolean; extraFaqs?: FaqT[] }
+const { pair, isHome = false, extraFaqs = [] } = Astro.props;
+const fu = UNITS[pair.from];
+const tu = UNITS[pair.to];
+const one = convert(1, pair.from, pair.to);
+const isTemp = fu.category === 'temperatura';
+const example = pair.popular[Math.floor(pair.popular.length / 2)] ?? 10;
+const exampleR = convert(example, pair.from, pair.to);
+const rev = pair.reverse ? PAIR_BY_SLUG[pair.reverse] : undefined;
+const related = PAIRS.filter((p) => p.slug !== pair.slug && UNITS[p.from].category === fu.category);
+const url = new URL(hubHref(pair), Astro.site).href;
+
+const steps = isTemp
+  ? [pair.formula, `Ejemplo: ${fmt(example)} ${fu.symbol} → ${fmtSmart(exampleR, pair.decimals)} ${tu.symbol}`]
+  : [
+      `Toma la cantidad en ${fu.plural}, por ejemplo ${fmt(example)} ${fu.symbol}.`,
+      `Multiplícala por ${fmtExact(one)}: ${fmt(example)} × ${fmtExact(one)} = ${fmtExact(exampleR)}.`,
+      `Redondea el resultado: ${fmtSmart(exampleR, pair.decimals)} ${tu.symbol}.`,
+    ];
+
+const faqs: FaqT[] = [
+  { q: `¿Cuánto es 1 ${fu.singular} en ${tu.plural}?`, a: isTemp ? `${fmtSmart(one, 2)} ${tu.symbol}. Para temperaturas no hay un factor fijo: usa ${pair.formula}.` : `1 ${fu.singular} equivale a ${fmtExact(one)} ${tu.plural}.` },
+  { q: `¿Cómo convertir ${fu.plural} a ${tu.plural}?`, a: isTemp ? `Usa la fórmula ${pair.formula}.` : `Multiplica los ${fu.plural} por ${fmtExact(one)}. Fórmula: ${pair.formula}.` },
+  { q: `¿Hay un truco para calcularlo de cabeza?`, a: pair.trick },
+  ...(rev ? [{ q: `¿Y para convertir ${tu.plural} a ${fu.plural}?`, a: `Haz la operación inversa o usa el <a href="${hubHref(rev)}">convertidor de ${kw(rev)}</a>.` }] : []),
+  ...extraFaqs,
+];
+
+const schema: Record<string, unknown>[] = [
+  appSchema(`Convertidor de ${kw(pair)}`, url, pair.description),
+  faqSchema(faqs),
+  howToSchema(`Cómo convertir ${kw(pair)}`, steps),
+];
+if (isHome) schema.push(websiteSchema(new URL('/', Astro.site).href), orgSchema(new URL('/', Astro.site).href));
+
+const boost = ['cm-a-pulgadas', 'km-a-millas', 'millas-a-km', 'nm-a-libras-pie', 'onzas-a-ml', 'pies-a-metros', 'pulgadas-a-cm'].includes(pair.slug);
+const imperial = ['lb', 'oz', 'floz', 'in', 'ft', 'yd', 'mi', 'gal', 'f', 'lbft'].includes(pair.from);
+const bigList = pair.values.length > 120;
+const gridValues = bigList ? pair.popular : pair.values;
+const tableValues = pair.values.length > 60 ? pair.popular : pair.values;
+---
+<Base title={pair.title} description={pair.description} crumbs={isHome ? [] : [{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: pair.h1, href: hubHref(pair) }]} schema={schema}>
+  <h1 id="tool-h">{isHome ? 'Convertidor de libras a kilos' : `Convertidor de ${kw(pair)}`}</h1>
+  <p class="lead" set:html={pair.intro} />
+
+  <Converter client:load from={pair.from} to={pair.to} initial={1} decimals={pair.decimals} popular={pair.popular.slice(0, 12)} swappable={isHome} headingId="tool-h" />
+
+  <div class="answer">
+    <span class="big">1 {fu.singular} = {isTemp ? fmtSmart(one, 2) : fmtExact(one)} {tu.symbol}</span>
+    <span class="exact">{isTemp ? pair.formula : `1 ${tu.singular} = ${fmtExact(convert(1, pair.to, pair.from))} ${fu.plural}`}</span>
+  </div>
+
+  <slot name="after-tool" />
+
+  <h2>Fórmula para convertir {kw(pair)}</h2>
+  <p><span class="formula">{pair.formula}</span></p>
+  <ol class="steps">{steps.map((s) => <li set:html={s} />)}</ol>
+  <p class="note"><strong>Truco rápido:</strong> {pair.trick}</p>
+
+  <h2>Tabla de equivalencias: {fu.plural} y {tu.plural}</h2>
+  <slot name="table">
+    <ConversionTable pair={pair} values={tableValues} caption={`Tabla de ${pair.h1}`} />
+  </slot>
+
+  <h2>{bigList ? 'Las conversiones más buscadas' : 'Todas las equivalencias con su explicación'}</h2>
+  <ul class="grid-links">
+    {gridValues.map((n) => <li><a href={`/${valueSlug(pair, n)}/`}>{fmt(n)} {unitName(pair.from, n)}<small>= {fmtSmart(convert(n, pair.from, pair.to), pair.decimals)} {tu.symbol}</small></a></li>)}
+  </ul>
+  {bigList && <p><a href={`/tabla-${pair.slug}/`}><strong>Ver la tabla completa, del 1 al {pair.values[pair.values.length - 1]} →</strong></a></p>}
+
+  <h2>Un ejemplo de la vida real</h2>
+  <p>Supongamos que tienes {fmt(example)} {unitName(pair.from, example)} y necesitas el dato en {tu.plural}.{boost && ` Es justo lo que la gente busca como “${fmt(example)} ${kw(pair)}”, y hay tres formas de resolverlo.`} Puedes escribirlo en el convertidor, buscarlo en la tabla o hacer la cuenta tú mismo: el resultado es <strong>{fmtSmart(exampleR, pair.decimals)} {tu.symbol}</strong>. Cualquiera de los tres caminos te lleva al mismo número, así que usa el que te quede más cómodo en ese momento.</p>
+
+  <h2>¿Dónde se usa esta conversión?</h2>
+  <ul>{pair.uses.map((u) => <li>{u.charAt(0).toUpperCase() + u.slice(1)}</li>)}</ul>
+
+  <h2>Consejos para no equivocarte</h2>
+  <ul>
+    <li><strong>Revisa la unidad de origen.</strong> Confundir {fu.plural} con {tu.plural} es el error más común, y el resultado puede salir al revés sin que te des cuenta.</li>
+    <li><strong>Redondea con criterio.</strong> Para el día a día bastan {pair.decimals} decimales. Si es para trabajo técnico, médico o de laboratorio, usa el valor exacto.</li>
+    <li><strong>Comprueba las cuentas de cabeza.</strong> Los trucos rápidos son muy prácticos, pero tienen un margen de error de 1 a 5 %. Si el dato importa, confírmalo aquí.</li>
+  </ul>
+  <p>{imperial
+    ? `Si alguna vez compraste algo en Estados Unidos o seguiste un tutorial en inglés, seguro te topaste con medidas en ${fu.plural}. En México y casi toda Latinoamérica pensamos en ${tu.plural}, así que esta es una conversión que hacemos más seguido de lo que creemos. Por eso la dejamos lo más simple posible: escribes el número y ya.`
+    : `A veces el camino es al revés: tienes el dato en ${fu.plural}, que es lo que usamos en México y Latinoamérica, pero alguien en Estados Unidos (una tienda, un formulario, un familiar) te lo pide en ${tu.plural}. Con el convertidor de arriba lo resuelves en segundos, sin fórmulas ni calculadora.`}</p>
+
+  <slot />
+
+  <Faq faqs={faqs} />
+
+  {related.length > 0 && (
+    <>
+      <h2>Otros convertidores de {UNITS[pair.from].category === 'peso' ? 'peso' : UNITS[pair.from].category}</h2>
+      <nav class="pill-nav" aria-label="Convertidores relacionados">
+        {related.map((p) => <a href={hubHref(p)}>{p.h1}</a>)}
+      </nav>
+    </>
+  )}
+</Base>

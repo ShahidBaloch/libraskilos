@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../lib/site';
+---
+<Base title={`Términos de uso | ${SITE_NAME}`} description={`Condiciones de uso de los convertidores de ${SITE_NAME}: alcance de los resultados, precisión y uso del contenido.`} crumbs={[{ name: 'Términos', href: '/terminos/' }]}>
+  <h1>Términos de uso</h1>
+  <p>Los convertidores de {SITE_NAME} se ofrecen gratis y con fines informativos. Usamos factores de conversión oficiales, pero no garantizamos que los resultados sean adecuados para usos médicos, legales, industriales o de seguridad. Para dosis de medicamentos, cargas estructurales o cálculos críticos, verifica con un profesional.</p>
+  <p>El contenido del sitio no puede copiarse de forma masiva sin permiso. Puedes enlazar a cualquier página libremente.</p>
+</Base>

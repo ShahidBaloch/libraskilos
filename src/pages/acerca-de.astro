@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../lib/site';
+---
+<Base title={`Acerca de ${SITE_NAME}`} description={`Qué es ${SITE_NAME}, cómo calculamos las conversiones y por qué puedes confiar en los resultados.`} crumbs={[{ name: 'Acerca de', href: '/acerca-de/' }]}>
+  <h1>Acerca de {SITE_NAME}</h1>
+  <p class="lead">{SITE_NAME} es un convertidor de unidades hecho en español para quienes viven entre el sistema de Estados Unidos y el sistema métrico: libras y kilos, pulgadas y centímetros, galones y litros.</p>
+  <h2>Cómo calculamos</h2>
+  <p>Todas las conversiones usan las definiciones exactas oficiales: 1 libra = 0.45359237 kg, 1 pulgada = 2.54 cm, 1 pie = 0.3048 m, 1 milla = 1,609.344 m, 1 galón (EE. UU.) = 3.785411784 L y 1 onza = 28.349523125 g. Los cálculos se hacen en tu navegador, al instante y sin enviar datos a ningún servidor.</p>
+  <h2>Redondeo</h2>
+  <p>Mostramos el resultado redondeado (normalmente a 2 decimales) y también el valor exacto. Puedes elegir cuántos decimales quieres en el convertidor.</p>
+  <h2>¿Encontraste un error?</h2>
+  <p>Escríbenos desde la página de <a href="/contacto/">contacto</a> y lo corregimos.</p>
+</Base>

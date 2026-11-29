@@ -1,0 +1,20 @@
+---
+// Generates every pair hub (/kilos-a-libras/) and value page (/25-libras-a-kilos/).
+// libras-a-kilos hub lives at "/" to avoid a duplicate of the home page.
+import type { GetStaticPaths } from 'astro';
+import PairHub from '../components/PairHub.astro';
+import ValuePage from '../components/ValuePage.astro';
+import { PAIRS, valueSlug, type Pair } from '../lib/units';
+
+export const getStaticPaths = (() => {
+  const paths: { params: { slug: string }; props: { pair: Pair; n?: number } }[] = [];
+  for (const pair of PAIRS) {
+    if (pair.slug !== 'libras-a-kilos') paths.push({ params: { slug: pair.slug }, props: { pair } });
+    for (const n of pair.values) paths.push({ params: { slug: valueSlug(pair, n) }, props: { pair, n } });
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { pair, n } = Astro.props;
+---
+{n === undefined ? <PairHub pair={pair} /> : <ValuePage pair={pair} n={n} />}

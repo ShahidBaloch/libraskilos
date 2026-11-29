@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../lib/site';
+---
+<Base
+  title={`Descargo de responsabilidad (Disclaimer) | ${SITE_NAME}`}
+  description={`Descargo de responsabilidad de ${SITE_NAME}: alcance de los resultados de los convertidores, uso informativo, enlaces externos y publicidad.`}
+  crumbs={[{ name: 'Descargo de responsabilidad', href: '/descargo-de-responsabilidad/' }]}
+>
+  <h1>Descargo de responsabilidad</h1>
+  <p class="updated">Última actualización: 29 de noviembre de 2026</p>
+  <p class="lead">Queremos que uses {SITE_NAME} con confianza, y para eso es importante que sepas qué puedes esperar de nuestras herramientas y qué no.</p>
+
+  <h2>Uso informativo</h2>
+  <p>Los convertidores, tablas y artículos de este sitio tienen fines <strong>informativos y educativos</strong>. Calculamos con los factores de conversión oficiales y revisamos el contenido con cuidado, pero no podemos garantizar que esté libre de errores en todos los casos ni que sea adecuado para un uso concreto.</p>
+
+  <h2>No es asesoría profesional</h2>
+  <p>Nada de lo publicado aquí sustituye la opinión de un profesional. En particular:</p>
+  <ul>
+    <li><strong>Salud:</strong> no uses estas conversiones para calcular dosis de medicamentos, fórmulas infantiles o tratamientos sin consultar a tu médico o farmacéutico. Las páginas sobre peso corporal o peso de bebés solo convierten unidades; no evalúan tu salud.</li>
+    <li><strong>Trabajo técnico:</strong> para ingeniería, construcción, torque de piezas críticas, laboratorio o comercio legal, verifica los valores con instrumentos calibrados y las normas aplicables.</li>
+    <li><strong>Viajes:</strong> los límites de equipaje cambian según aerolínea, ruta y tarifa. Confirma siempre con tu aerolínea.</li>
+  </ul>
+
+  <h2>Redondeo</h2>
+  <p>Los resultados se muestran redondeados para facilitar la lectura. Cuando la precisión importa, usa el valor exacto que aparece junto a cada resultado o ajusta los decimales en el convertidor.</p>
+
+  <h2>Enlaces externos</h2>
+  <p>Podemos enlazar a sitios de terceros. No controlamos su contenido ni somos responsables de él, y un enlace no implica que lo respaldemos.</p>
+
+  <h2>Publicidad y afiliados</h2>
+  <p>Este sitio puede mostrar anuncios y contener enlaces de afiliado (por ejemplo, a básculas o equipo de gimnasio). Si compras a través de ellos podríamos recibir una comisión, sin costo extra para ti. Esto no influye en los resultados de los convertidores. Más detalles en la <a href="/privacidad/">política de privacidad</a>.</p>
+
+  <h2>¿Encontraste un error?</h2>
+  <p>Agradecemos mucho los avisos. Escríbenos a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> o desde la página de <a href="/contacto/">contacto</a> y lo revisamos lo antes posible.</p>
+</Base>

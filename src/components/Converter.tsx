@@ -1,0 +1,124 @@
+/** @jsxImportSource preact */
+// Two-way live converter island. The server renders it with the initial value,
+// so the answer is in the static HTML before any JS runs.
+import { useState, useRef } from 'preact/hooks';
+import { UNITS, convert, unitName, type UnitId } from '../lib/units-core';
+import { fmt, parseInput, smartDecimals } from '../lib/format';
+
+interface Props {
+  from: UnitId;
+  to: UnitId;
+  initial?: number;
+  decimals?: number;
+  popular?: number[];
+  swappable?: boolean;   // swap direction in place (home page)
+  headingId?: string;
+}
+
+const toInputString = (n: number, d: number) =>
+  Number.isFinite(n) ? String(Number(n.toFixed(Math.max(d, smartDecimals(n, d))))) : '';
+
+export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2, popular = [], swappable = false, headingId }: Props) {
+  const [from, setFrom] = useState<UnitId>(f0);
+  const [to, setTo] = useState<UnitId>(t0);
+  const [a, setA] = useState(String(initial));
+  const [b, setB] = useState(toInputString(convert(initial, f0, t0), decimals));
+  const [prec, setPrec] = useState(decimals);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number>();
+
+  const fu = UNITS[from];
+  const tu = UNITS[to];
+  const aNum = parseInput(a);
+  const bNum = parseInput(b);
+
+  const onA = (v: string) => {
+    setA(v);
+    const n = parseInput(v);
+    setB(n === null ? '' : toInputString(convert(n, from, to), prec));
+  };
+  const onB = (v: string) => {
+    setB(v);
+    const n = parseInput(v);
+    setA(n === null ? '' : toInputString(convert(n, to, from), prec));
+  };
+  const setValue = (n: number) => onA(String(n));
+  const swap = () => {
+    setFrom(to);
+    setTo(from);
+    setA(b);
+    setB(a);
+  };
+  const changePrec = (d: number) => {
+    setPrec(d);
+    if (aNum !== null) setB(toInputString(convert(aNum, from, to), d));
+  };
+
+  const resultLine = aNum !== null && bNum !== null
+    ? `${fmt(aNum, 6)} ${unitName(from, aNum)} = ${fmt(convert(aNum, from, to), Math.max(prec, smartDecimals(convert(aNum, from, to), prec)))} ${unitName(to, 2)}`
+    : 'Escribe un número para convertir';
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(resultLine);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1500);
+    } catch { /* clipboard blocked: ignore */ }
+  };
+
+  return (
+    <div class="cv" role="group" aria-labelledby={headingId}>
+      <div class="cv-row">
+        <label class="cv-field">
+          <span class="cv-label">{cap(fu.plural)} <abbr title={fu.plural}>({fu.symbol})</abbr></span>
+          <input
+            class="cv-input" type="text" inputMode="decimal" autoComplete="off" enterKeyHint="done"
+            value={a} onInput={(e) => onA((e.target as HTMLInputElement).value)}
+            aria-label={`Cantidad en ${fu.plural}`}
+          />
+        </label>
+        {swappable ? (
+          <button type="button" class="cv-swap" onClick={swap} aria-label="Invertir conversión" title="Invertir">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 7h11l-3-3 1.4-1.4L21.8 8l-5.4 5.4L15 12l3-3H7V7zm10 10H6l3 3-1.4 1.4L2.2 16l5.4-5.4L9 12l-3 3h11v2z"/></svg>
+          </button>
+        ) : (
+          <span class="cv-eq" aria-hidden="true">=</span>
+        )}
+        <label class="cv-field">
+          <span class="cv-label">{cap(tu.plural)} <abbr title={tu.plural}>({tu.symbol})</abbr></span>
+          <input
+            class="cv-input cv-out" type="text" inputMode="decimal" autoComplete="off" enterKeyHint="done"
+            value={b} onInput={(e) => onB((e.target as HTMLInputElement).value)}
+            aria-label={`Cantidad en ${tu.plural}`}
+          />
+        </label>
+      </div>
+
+      <div class="cv-result" aria-live="polite">
+        <output>{resultLine}</output>
+        <button type="button" class="cv-copy" onClick={copy} disabled={aNum === null}>{copied ? '¡Copiado!' : 'Copiar'}</button>
+      </div>
+
+      <div class="cv-tools">
+        <label class="cv-prec">
+          Decimales
+          <select value={prec} onChange={(e) => changePrec(Number((e.target as HTMLSelectElement).value))}>
+            {[0, 1, 2, 3, 4, 6].map((d) => <option value={d}>{d}</option>)}
+          </select>
+        </label>
+        {popular.length > 0 && from === f0 && (
+          <div class="cv-chips" aria-label="Valores frecuentes">
+            {popular.map((n) => (
+              <button type="button" class={`chip${aNum === n ? ' on' : ''}`} onClick={() => setValue(n)}>{fmt(n)} {fu.symbol}</button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function cap(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import { SITE_NAME } from '../lib/site';
+
+export interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];          // excluding "Inicio"
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website' } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const allCrumbs: Crumb[] = [{ name: 'Inicio', href: '/' }, ...crumbs];
+const path = Astro.url.pathname;
+
+const ld: Record<string, unknown>[] = [...schema];
+if (crumbs.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: allCrumbs.map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site).href,
+    })),
+  });
+}
+
+const nav = [
+  { href: '/', label: 'Libras a kilos' },
+  { href: '/kilos-a-libras/', label: 'Kilos a libras' },
+  { href: '/tabla-libras-a-kilos/', label: 'Tabla', cls: 'hide-sm' },
+  { href: '/convertidor-de-unidades/', label: 'Más unidades' },
+  { href: '/blog/', label: 'Blog' },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="es" href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta name="theme-color" content="#0e7490" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.webp" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.webp', site).href} />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Libras a kilos: 1 lb = 0.4536 kg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />}
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label={`${SITE_NAME}, inicio`}>
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e7490"/><path d="M24 23a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M18 24h28l6 25a4 4 0 0 1-4 5H16a4 4 0 0 1-4-5z" fill="#fff"/><path d="M22 35h18m-4-4 4 4-4 4" fill="none" stroke="#0e7490" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 45H24m4-4-4 4 4 4" fill="none" stroke="#ea7a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kilos<b>A</b>Libras</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        {nav.map((n) => <a href={n.href} class={n.cls} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Ruta de navegación">
+        <ol>
+          {allCrumbs.map((c, i) => <li>{i === allCrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <main id="main">
+      <slot />
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <h2>Peso</h2>
+          <ul>
+            <li><a href="/">Libras a kilos</a></li>
+            <li><a href="/kilos-a-libras/">Kilos a libras</a></li>
+            <li><a href="/libras-a-gramos/">Libras a gramos</a></li>
+            <li><a href="/onzas-a-gramos/">Onzas a gramos</a></li>
+            <li><a href="/cuantas-libras-es-un-kilo/">¿Cuántas libras es un kilo?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guías</h2>
+          <ul>
+            <li><a href="/peso-corporal-libras-a-kilos/">Peso corporal</a></li>
+            <li><a href="/mancuernas-libras-a-kilos/">Mancuernas y discos</a></li>
+            <li><a href="/equipaje-libras-a-kilos/">Equipaje</a></li>
+            <li><a href="/libras-a-kilos-bebes/">Peso de bebés</a></li>
+            <li><a href="/tabla-libras-a-kilos/">Tabla 1–500 libras</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Otras unidades</h2>
+          <ul>
+            <li><a href="/pulgadas-a-cm/">Pulgadas a cm</a></li>
+            <li><a href="/pies-a-metros/">Pies a metros</a></li>
+            <li><a href="/millas-a-km/">Millas a km</a></li>
+            <li><a href="/galones-a-litros/">Galones a litros</a></li>
+            <li><a href="/fahrenheit-a-celsius/">Fahrenheit a Celsius</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{SITE_NAME}</h2>
+          <ul>
+            <li><a href="/acerca-de/">Acerca de</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/contacto/">Contacto</a></li>
+            <li><a href="/privacidad/">Privacidad</a></li>
+            <li><a href="/terminos/">Términos de uso</a></li>
+            <li><a href="/descargo-de-responsabilidad/">Descargo de responsabilidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:1.2rem">© {new Date().getFullYear()} {SITE_NAME}. Conversiones basadas en el Sistema Internacional (1 lb = 0.45359237 kg exactos).</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { PAIRS, UNITS, CATEGORY_LABEL, convert, type Category } from '../lib/units';
+import { hubHref } from '../lib/content';
+import { fmtSmart } from '../lib/format';
+
+const cats = Object.keys(CATEGORY_LABEL) as Category[];
+const byCat = cats.map((c) => ({ c, pairs: PAIRS.filter((p) => UNITS[p.from].category === c) })).filter((g) => g.pairs.length);
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: PAIRS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: new URL(hubHref(p), Astro.site).href })),
+};
+---
+<Base
+  title="Convertidor de unidades en español: peso, longitud y temperatura"
+  description="Convertidor de unidades gratis: libras a kilos, pulgadas a cm, pies a metros, millas a km, galones a litros, onzas a ml, Fahrenheit a Celsius y más."
+  crumbs={[{ name: 'Convertidores', href: '/convertidor-de-unidades/' }]}
+  schema={[itemList]}
+>
+  <h1>Convertidor de unidades</h1>
+  <p class="lead">Todas las conversiones entre el sistema de EE. UU. (libras, pulgadas, pies, millas, galones, °F) y el sistema métrico que usamos en México y Latinoamérica. Elige una conversión:</p>
+  <p>Armamos este convertidor de unidades pensando en las situaciones de todos los días: una receta en inglés, una TV que se anuncia en pulgadas, un límite de velocidad en millas o el pronóstico del clima en Fahrenheit. Cada herramienta te da el resultado al instante, la fórmula y una tabla para consultar sin hacer cuentas.</p>
+  {byCat.map(({ c, pairs }) => (
+    <section>
+      <h2>{CATEGORY_LABEL[c]}</h2>
+      <ul class="grid-links">
+        {pairs.map((p) => {
+          const one = convert(1, p.from, p.to);
+          return <li><a href={hubHref(p)}>{p.h1}<small>1 {UNITS[p.from].symbol} = {fmtSmart(one, 4)} {UNITS[p.to].symbol}</small></a></li>;
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

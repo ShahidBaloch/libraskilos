@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Converter from '../components/Converter.tsx';
+import ConversionTable from '../components/ConversionTable.astro';
+import Faq from '../components/Faq.astro';
+import { PAIR_BY_SLUG } from '../lib/units';
+import { faqSchema } from '../lib/schema';
+
+const kg = PAIR_BY_SLUG['kilos-a-libras'];
+const faqs = [
+  { q: '¿Cuántas libras tiene un kilo?', a: 'Un kilo tiene <strong>2.20462 libras</strong> (2.2046226218 lb exactamente).' },
+  { q: '¿Cuántas libras son medio kilo?', a: 'Medio kilo (500 g) son 1.10 libras, es decir, 1 libra y 1.6 onzas.' },
+  { q: '¿Cuántos kilos tiene una libra?', a: 'Una libra tiene 0.4536 kilos, o 453.6 gramos. Es menos de medio kilo.' },
+  { q: '¿Un cuarto de kilo cuántas libras es?', a: '250 gramos son 0.55 libras, un poco más de media libra.' },
+  { q: '¿Por qué se dice que un kilo son 2.2 libras?', a: 'Es el redondeo de 2.20462. Para la vida diaria 2.2 es suficiente; el error es menor al 0.03 %.' },
+];
+---
+<Base
+  title="¿Cuántas libras es un kilo? 1 kg = 2.2046 lb (respuesta exacta)"
+  description="Un kilo es igual a 2.20462 libras. Descubre cuántas libras tiene un kilo, medio kilo y un cuarto, con tabla de equivalencias y convertidor."
+  crumbs={[{ name: 'Kilos a libras', href: '/kilos-a-libras/' }, { name: '¿Cuántas libras es un kilo?', href: '/cuantas-libras-es-un-kilo/' }]}
+  schema={[faqSchema(faqs)]}
+  ogType="article"
+>
+  <h1 id="tool-h">¿Cuántas libras es un kilo?</h1>
+  <div class="answer">
+    <span class="big">1 kilo = 2.2046 libras</span>
+    <span class="exact">Exactamente 2.2046226218 lb · 1 libra = 0.4536 kg</span>
+  </div>
+  <p class="lead">Un kilogramo equivale a <strong>2.20462 libras</strong>. Dicho de otra forma: un kilo pesa un poco más que <strong>2 libras y 3 onzas</strong>. Si alguna vez te preguntaste por qué la báscula de EE. UU. marca "más", es porque cada kilo se convierte en 2.2 libras.</p>
+
+  <Converter client:load from="kg" to="lb" initial={1} decimals={4} swappable headingId="tool-h" />
+
+  <h2>Fracciones de kilo en libras</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Kilos</th><th>Gramos</th><th>Libras</th><th>Libras y onzas</th></tr></thead>
+      <tbody>
+        <tr><td>¼ kilo</td><td>250 g</td><td>0.55 lb</td><td>0 lb 8.8 oz</td></tr>
+        <tr><td>½ kilo</td><td>500 g</td><td>1.10 lb</td><td>1 lb 1.6 oz</td></tr>
+        <tr><td>¾ kilo</td><td>750 g</td><td>1.65 lb</td><td>1 lb 10.5 oz</td></tr>
+        <tr class="cur"><td>1 kilo</td><td>1,000 g</td><td>2.20 lb</td><td>2 lb 3.3 oz</td></tr>
+        <tr><td>1½ kilos</td><td>1,500 g</td><td>3.31 lb</td><td>3 lb 4.9 oz</td></tr>
+        <tr><td>2 kilos</td><td>2,000 g</td><td>4.41 lb</td><td>4 lb 6.5 oz</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>La pregunta de cuántas libras es un kilo aparece mucho en el súper, en el gimnasio y al leer recetas de EE. UU. La respuesta práctica es "un poco más de 2 libras", y si quieres afinar, 2.2.</p>
+
+  <h2>De dónde sale el 2.2046</h2>
+  <p>En 1959, Estados Unidos, Reino Unido y otros países firmaron el acuerdo de la <strong>libra internacional</strong>, que fijó su valor en exactamente 0.45359237 kg. Si divides 1 entre ese número obtienes 2.20462262… libras por kilo. Por eso todos los convertidores serios dan el mismo resultado.</p>
+
+  <h2>Tabla de kilos a libras</h2>
+  <ConversionTable pair={kg} values={[1, 2, 3, 4, 5, 10, 15, 20, 25, 50, 75, 100]} />
+
+  <p>¿Necesitas lo contrario? Usa el <a href="/">convertidor de libras a kilos</a> o mira cuánto es <a href="/1-libras-a-kilos/">1 libra en kilos</a>.</p>
+
+  <Faq faqs={faqs} />
+</Base>

@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const words = (post.body ?? '').split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 200));
+const fmtDate = (x: Date) => x.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const others = (await getCollection('blog')).filter((p) => p.id !== post.id);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: 'es',
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  image: new URL('/og.webp', Astro.site).href,
+  author: { '@type': 'Organization', name: `Equipo ${SITE_NAME}`, url: new URL('/acerca-de/', Astro.site).href },
+  publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: new URL('/logo.webp', Astro.site).href } },
+  wordCount: words,
+};
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={d.title} description={d.description} crumbs={[{ name: 'Blog', href: '/blog/' }, { name: d.title, href: `/blog/${post.id}/` }]} schema={[schema]} ogType="article">
+  <article class="prose" data-kw={d.keyword}>
+    <h1>{d.title}</h1>
+    <p class="updated">Por Equipo {SITE_NAME} · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time> · {minutes} min de lectura</p>
+    {toc.length > 2 && (
+      <nav class="card toc" aria-label="Contenido del artículo">
+        <strong>En este artículo</strong>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+    <Content />
+  </article>
+  {d.related.length > 0 && (
+    <aside>
+      <h2>Herramientas relacionadas</h2>
+      <nav class="pill-nav" aria-label="Herramientas relacionadas">
+        {d.related.map((href) => <a href={href}>{href === '/' ? 'Convertidor de libras a kilos' : href.replace(/\//g, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}</a>)}
+      </nav>
+    </aside>
+  )}
+  <h2>Sigue leyendo</h2>
+  <ul class="grid-links">{others.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+</Base>

@@ -1,0 +1,36 @@
+---
+// Full tables: /tabla-libras-a-kilos/ (1–500) and /tabla-kilos-a-libras/ (1–300).
+// They make every value page reachable within 2 clicks of the home page.
+import Base from '../layouts/Base.astro';
+import ConversionTable from '../components/ConversionTable.astro';
+import { PAIR_BY_SLUG, UNITS, kw, type Pair } from '../lib/units';
+import { hubHref } from '../lib/content';
+
+export function getStaticPaths() {
+  return ['libras-a-kilos', 'kilos-a-libras'].map((slug) => ({ params: { slug }, props: { pair: PAIR_BY_SLUG[slug] } }));
+}
+const { pair } = Astro.props as { pair: Pair };
+const max = pair.values[pair.values.length - 1];
+const fu = UNITS[pair.from];
+const tu = UNITS[pair.to];
+const chunks: number[][] = [];
+for (let i = 0; i < pair.values.length; i += 50) chunks.push(pair.values.slice(i, i + 50));
+const title = `Tabla de ${kw(pair)} del 1 al ${max} (${fu.symbol} a ${tu.symbol})`;
+---
+<Base
+  title={`${title} | Equivalencias exactas`}
+  description={`Tabla completa de ${kw(pair)} de 1 a ${max} ${fu.plural}, con equivalencias exactas en ${tu.plural}. Imprimible y con enlace a cada conversión explicada.`}
+  crumbs={[{ name: pair.h1, href: hubHref(pair) }, { name: 'Tabla', href: `/tabla-${pair.slug}/` }]}
+>
+  <h1>{title}</h1>
+  <p class="lead">Busca tu número en la tabla de equivalencias. Cada valor enlaza a su página con el cálculo paso a paso. ¿Prefieres escribir tu propio valor? Usa el <a href={hubHref(pair)}>convertidor de {kw(pair)}</a>.</p>
+  <nav class="pill-nav" aria-label="Saltar a rango">
+    {chunks.map((c) => <a href={`#r${c[0]}`}>{c[0]}–{c[c.length - 1]}</a>)}
+  </nav>
+  {chunks.map((c) => (
+    <section id={`r${c[0]}`}>
+      <h2>{fu.plural.charAt(0).toUpperCase() + fu.plural.slice(1)} de {c[0]} a {c[c.length - 1]}</h2>
+      <ConversionTable pair={pair} values={c} caption={`${pair.h1} de ${c[0]} a ${c[c.length - 1]}`} />
+    </section>
+  ))}
+</Base>

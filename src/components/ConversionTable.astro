@@ -1,0 +1,30 @@
+---
+// Static conversion table; every row that has its own page links to it
+// (core internal-linking structure for programmatic pages).
+import { convert, UNITS, valueSlug, type Pair } from '../lib/units';
+import { fmtSmart, fmt } from '../lib/format';
+
+interface Props { pair: Pair; values: number[]; current?: number; caption?: string; link?: boolean }
+const { pair, values, current, caption, link = true } = Astro.props;
+const fu = UNITS[pair.from];
+const tu = UNITS[pair.to];
+const linkable = new Set(pair.values);
+---
+<div class="tbl-wrap">
+  <table>
+    {caption && <caption class="skip">{caption}</caption>}
+    <thead><tr><th scope="col">{fu.plural.charAt(0).toUpperCase() + fu.plural.slice(1)} ({fu.symbol})</th><th scope="col">{tu.plural.charAt(0).toUpperCase() + tu.plural.slice(1)} ({tu.symbol})</th></tr></thead>
+    <tbody>
+      {values.map((n) => {
+        const r = fmtSmart(convert(n, pair.from, pair.to), pair.decimals);
+        const isCur = n === current;
+        return (
+          <tr class={isCur ? 'cur' : undefined}>
+            <td>{link && linkable.has(n) && !isCur ? <a href={`/${valueSlug(pair, n)}/`}>{fmt(n, 4)} {fu.symbol}</a> : <>{fmt(n, 4)} {fu.symbol}</>}</td>
+            <td>{r} {tu.symbol}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
