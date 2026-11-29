@@ -408,12 +408,18 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   torque: 'Torque',
 };
 
-/** Index only values with search demand (report data): 1–100, multiples of 5, plus listed odd values.
- *  Other value pages stay live for visitors but are noindex and left out of the sitemap. */
-const INDEX_EXTRA: Record<string, number[]> = { 'libras-a-kilos': [138, 168, 172, 365], 'kilos-a-libras': [] };
+/** Indexing rule for the two big number families (decision 2026-11-29).
+ *  The report lists only the top ~100 of 11,538 (Semrush MX) keywords, and even that top slice
+ *  contains exact body weights (138, 168, 172 lb; 72 kg) — people search their exact weight.
+ *  So every body-weight value is indexed: 1–300 lb and 1–150 kg, plus round values (multiples of 5)
+ *  above that. Only non-round values beyond normal body weights (e.g. 347 lb, 233 kg) are
+ *  noindex, follow: still live, linked and useful, but kept out of the index and sitemap.
+ *  Re-check in Search Console after ~3 months (Pages → "Crawled – currently not indexed"). */
+const INDEX_UP_TO: Record<string, number> = { 'libras-a-kilos': 300, 'kilos-a-libras': 150 };
 export function isIndexable(pair: Pair, n: number) {
-  if (!(pair.slug in INDEX_EXTRA)) return true;
-  return n <= 100 || n % 5 === 0 || INDEX_EXTRA[pair.slug].includes(n);
+  const max = INDEX_UP_TO[pair.slug];
+  if (max === undefined) return true;
+  return n <= max || n % 5 === 0;
 }
 
 export function valueSlug(pair: Pair, n: number) {
