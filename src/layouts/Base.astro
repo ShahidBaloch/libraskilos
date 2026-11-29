@@ -143,5 +143,15 @@ const nav = [
       <p style="margin-top:1.2rem">© {new Date().getFullYear()} {SITE_NAME}. Conversiones basadas en el Sistema Internacional (1 lb = 0.45359237 kg exactos).</p>
     </div>
   </footer>
+  <a href="#main" class="to-tool" id="to-tool" aria-label="Volver arriba">↑ <span>Arriba</span></a>
+  <script is:inline>
+    (function () {
+      var b = document.getElementById('to-tool'), cv = document.querySelector('.cv');
+      if (cv) { b.querySelector('span').textContent = 'Convertidor'; b.setAttribute('aria-label', 'Ir al convertidor'); }
+      b.addEventListener('click', function (e) { e.preventDefault(); (cv || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }); var i = cv && cv.querySelector('input'); if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 400); });
+      var on = function () { var y = window.scrollY, past = cv ? cv.getBoundingClientRect().bottom < 0 : y > 1200; b.classList.toggle('show', past && y > 600); };
+      window.addEventListener('scroll', on, { passive: true }); on();
+    })();
+  </script>
 </body>
 </html>

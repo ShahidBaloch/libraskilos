@@ -4,13 +4,13 @@
 import { convert, UNITS, valueSlug, type Pair } from '../lib/units';
 import { fmtSmart, fmt } from '../lib/format';
 
-interface Props { pair: Pair; values: number[]; current?: number; caption?: string; link?: boolean }
-const { pair, values, current, caption, link = true } = Astro.props;
+interface Props { pair: Pair; values: number[]; current?: number; caption?: string; link?: boolean; capped?: boolean }
+const { pair, values, current, caption, link = true, capped = false } = Astro.props;
 const fu = UNITS[pair.from];
 const tu = UNITS[pair.to];
 const linkable = new Set(pair.values);
 ---
-<div class="tbl-wrap">
+<div class={capped ? "tbl-wrap capped" : "tbl-wrap"} tabindex={capped ? 0 : undefined} role={capped ? "region" : undefined} aria-label={capped ? caption : undefined}>
   <table>
     {caption && <caption class="skip">{caption}</caption>}
     <thead><tr><th scope="col">{fu.plural.charAt(0).toUpperCase() + fu.plural.slice(1)} ({fu.symbol})</th><th scope="col">{tu.plural.charAt(0).toUpperCase() + tu.plural.slice(1)} ({tu.symbol})</th></tr></thead>

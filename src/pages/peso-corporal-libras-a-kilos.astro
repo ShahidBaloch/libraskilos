@@ -29,8 +29,8 @@ const faqs = [
 
   <h2>Tabla de peso corporal en libras y kilos</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-    <ConversionTable pair={lb} values={r(90, 245, 5)} caption="Peso de 90 a 245 libras" />
-    <ConversionTable pair={lb} values={r(250, 400, 5)} caption="Peso de 250 a 400 libras" />
+    <ConversionTable pair={lb} values={r(90, 245, 5)} caption="Peso de 90 a 245 libras" capped />
+    <ConversionTable pair={lb} values={r(250, 400, 5)} caption="Peso de 250 a 400 libras" capped />
   </div>
 
   <p>¿Por qué tanta gente necesita pasar su peso de libras a kilos? Porque muchas básculas que se venden en México vienen configuradas de fábrica en libras, y las apps de ejercicio o las consultas médicas suelen pedir el dato en kilos. Si ese es tu caso, la tabla de arriba te ahorra la cuenta. ¿Lo necesitas al revés? Usa la <a href="/peso-corporal-kilos-a-libras/">tabla de peso corporal de kilos a libras</a>, y si tu báscula marca libras, aprende <a href="/blog/como-cambiar-bascula-de-libras-a-kilos/">cómo cambiarla a kilos</a>.</p>

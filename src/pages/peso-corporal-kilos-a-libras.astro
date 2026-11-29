@@ -33,8 +33,8 @@ const faqs = [
 
   <h2>Tabla de peso corporal en kilos y libras</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-    <ConversionTable pair={kg} values={r(40, 79, 1)} caption="Peso de 40 a 79 kilos" />
-    <ConversionTable pair={kg} values={r(80, 150, 2)} caption="Peso de 80 a 150 kilos" />
+    <ConversionTable pair={kg} values={r(40, 79, 1)} caption="Peso de 40 a 79 kilos" capped />
+    <ConversionTable pair={kg} values={r(80, 150, 2)} caption="Peso de 80 a 150 kilos" capped />
   </div>
 
   <h2>Cómo leer tu peso en libras</h2>

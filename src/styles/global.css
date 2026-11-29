@@ -154,3 +154,53 @@ td a:hover { text-decoration: underline; }
 .prose li { margin: .3rem 0; }
 .toc ol { margin: .4rem 0 0; padding-left: 1.2rem; }
 .toc li { margin: .2rem 0; }
+
+/* ===== UX review fixes (Nov 2026) ===== */
+/* 1. Compact one-row header on mobile: logo + horizontally scrollable nav */
+.logo svg { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .top .wrap { gap: 8px; min-height: 52px; }
+  .logo { font-size: 1.02rem; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 85%, transparent); -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 18px; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; padding: 8px 9px; }
+  .nav .hide-sm { display: inline-block; }
+}
+/* 2. Converter stays side by side on phones so the result is visible while typing */
+@media (max-width: 480px) {
+  .cv { padding: 12px; }
+  .cv-row { grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .cv-swap, .cv-eq { justify-self: auto; width: 40px; height: 40px; }
+  .cv-input { font-size: 1.25rem; min-height: 52px; padding: 8px 10px; }
+  .cv-label { font-size: .82rem; }
+}
+@media (max-width: 340px) { .cv-row { grid-template-columns: 1fr; } .cv-swap, .cv-eq { justify-self: center; } }
+/* 5. Chips: one swipeable row */
+.cv-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); padding-right: 24px; }
+.cv-chips::-webkit-scrollbar { display: none; }
+.cv-tools { flex-wrap: wrap; }
+.cv-tools .cv-chips { flex: 1 1 100%; }
+.chip { flex: 0 0 auto; }
+/* 6. Long tables scroll inside a box with a sticky header */
+.tbl-wrap.capped { max-height: 460px; overflow: auto; }
+/* 7. Numbers never break across lines */
+td + td, th + th { white-space: nowrap; }
+@media (max-width: 480px) { th, td { padding: 9px 10px; } table { font-size: .93rem; } }
+/* 8. Back-to-converter button */
+.to-tool { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: none; align-items: center; gap: 6px;
+  padding: 0 16px; min-height: 46px; border-radius: 999px; background: var(--brand); color: var(--brand-ink);
+  font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+.to-tool.show { display: inline-flex; }
+/* 9. Previous / next value */
+.pager { display: flex; justify-content: space-between; gap: 10px; margin: -6px 0 16px; font-size: .95rem; }
+.pager a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; color: var(--ink-2); }
+.pager a:hover { border-color: var(--brand); color: var(--brand); }
+/* 10. Footer: 4 even columns on desktop, 2 on phones */
+.foot-cols { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(4, 1fr); } }
+/* 11. FAQ chevron */
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brand); transition: transform .2s; flex-shrink: 0; }
+.faq details[open] summary::after { transform: rotate(45deg); }

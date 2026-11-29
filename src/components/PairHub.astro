@@ -56,9 +56,9 @@ const metaDesc = pair.description;
 ---
 <Base title={pair.title} description={metaDesc} crumbs={isHome ? [] : [{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: pair.h1, href: hubHref(pair) }]} schema={schema}>
   <h1 id="tool-h">{isHome ? 'Convertidor de libras a kilos' : `Convertidor de ${kw(pair)}`}</h1>
-  <p class="lead" set:html={pair.intro} />
+  <Converter client:load from={pair.from} to={pair.to} initial={1} decimals={pair.decimals} popular={pair.popular.slice(0, 10)} swappable={isHome} headingId="tool-h" />
 
-  <Converter client:load from={pair.from} to={pair.to} initial={1} decimals={pair.decimals} popular={pair.popular.slice(0, 12)} swappable={isHome} headingId="tool-h" />
+  <p class="lead" set:html={pair.intro} />
 
   <div class="answer">
     <span class="big">1 {fu.singular} = {isTemp ? fmtSmart(one, 2) : fmtExact(one)} {tu.symbol}</span>

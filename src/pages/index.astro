@@ -21,10 +21,10 @@ const extraFaqs = [
 ---
 <PairHub pair={pair} isHome extraFaqs={extraFaqs}>
   <div slot="table">
-    <p>Tabla rápida de libras a kilos. Toca cualquier valor para ver la conversión explicada.</p>
+    <p>Tabla rápida de libras a kilos: desliza dentro de cada tabla y toca cualquier valor para ver la conversión explicada.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-      <ConversionTable pair={pair} values={t1} caption="Libras a kilos de 1 a 50" />
-      <ConversionTable pair={pair} values={t2} caption="Libras a kilos de 55 a 300" />
+      <ConversionTable pair={pair} values={t1} caption="Libras a kilos de 1 a 50" capped />
+      <ConversionTable pair={pair} values={t2} caption="Libras a kilos de 55 a 300" capped />
     </div>
   </div>
 

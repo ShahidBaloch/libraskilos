@@ -28,7 +28,7 @@ const faqs = [
   <LbOzConverter client:load lb={7} oz={8} />
 
   <h2>Tabla de peso al nacer: libras y onzas a kilos</h2>
-  <div class="tbl-wrap"><table>
+  <div class="tbl-wrap capped" tabindex="0" role="region" aria-label="Tabla de peso al nacer"><table>
     <thead><tr><th>Libras y onzas</th><th>Kilos</th><th>Gramos</th></tr></thead>
     <tbody>{rows.map((r) => <tr><td>{r.lb} lb {r.oz} oz</td><td>{fmt(g(r.lb, r.oz) / 1000, 2)} kg</td><td>{fmt(g(r.lb, r.oz), 0)} g</td></tr>)}</tbody>
   </table></div>
