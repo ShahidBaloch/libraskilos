@@ -215,7 +215,7 @@ td + td, th + th { white-space: nowrap; }
 /* Floating button: compact round icon on phones, with room at the page bottom */
 @media (max-width: 640px) {
   .to-tool { width: 48px; height: 48px; padding: 0; justify-content: center; font-size: 1.2rem; right: 12px; bottom: 12px; }
-  .to-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .to-tool .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   main { padding-bottom: 64px; }
 }
 /* Visible keyboard focus on converter inputs */
@@ -232,3 +232,24 @@ td + td, th + th { white-space: nowrap; }
 /* Heading structure: FAQ questions are H3 inside <summary>; footer titles are not headings */
 .faq-q { display: inline; margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.4; }
 .foot-h { font-size: .95rem; margin: 0 0 .4rem; color: var(--ink); font-weight: 700; }
+
+/* Accessibility (screen readers & motion) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 8px; }
+.faq-item .faq-q { display: block; margin: 0 0 6px; }
+.faq-item p { margin: 0; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Semantic tags: answer <p>, facts <dl>, labeled formula */
+p.answer { margin: 0 0 16px; }
+.answer .big, .answer .exact { display: block; }
+.answer strong.big { font-weight: 800; }
+p.formula { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: inline-block; font-size: 1.02rem; }
+p.formula strong { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 650; margin-right: 4px; }
+dl.facts { margin: 0 0 18px; }
+dl.facts > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+dl.facts dt { font-size: .85rem; color: var(--muted); }
+dl.facts dd { margin: 0; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }

@@ -37,14 +37,14 @@ const schema = [
 >
   <h1 id="tool-h">{p.h1}</h1>
 
-  <div class="answer">
-    <span class="big">{nText} {fu.symbol} = {p.resultText} {tu.symbol}</span>
+  <p class="answer">
+    <strong class="big">{nText} {fu.symbol} = {p.resultText} {tu.symbol}</strong>
     <span class="exact">{p.isExact ? 'Valor exacto' : 'Con más decimales'}: {p.exactText} {p.exactName}</span>
-  </div>
+  </p>
   {(prev !== undefined || next !== undefined) && (
     <nav class="pager" aria-label="Valor anterior y siguiente">
-      {prev !== undefined ? <a href={`/${valueSlug(pair, prev)}/`} rel="prev">← {fmt(prev, 4)} {fu.symbol}</a> : <span />}
-      {next !== undefined && <a href={`/${valueSlug(pair, next)}/`} rel="next">{fmt(next, 4)} {fu.symbol} →</a>}
+      {prev !== undefined ? <a href={`/${valueSlug(pair, prev)}/`} rel="prev"><span aria-hidden="true">← </span>{fmt(prev, 4)} {fu.symbol}<span class="sr-only"> (anterior)</span></a> : <span />}
+      {next !== undefined && <a href={`/${valueSlug(pair, next)}/`} rel="next">{fmt(next, 4)} {fu.symbol}<span class="sr-only"> (siguiente)</span><span aria-hidden="true"> →</span></a>}
     </nav>
   )}
 
@@ -53,13 +53,13 @@ const schema = [
   <p class="lead" set:html={p.lead} />
   <p>{p.intro}</p>
 
-  <ul class="facts">
-    {p.extras.map((e) => <li><span>{e.label}</span><strong>{e.value}</strong></li>)}
-  </ul>
+  <dl class="facts">
+    {p.extras.map((e) => <div><dt>{e.label}</dt><dd>{e.value}</dd></div>)}
+  </dl>
 
   <h2>¿Cómo convertir {nText} {keyName}?</h2>
   <ol class="steps">{p.steps.map((s) => <li set:html={s} />)}</ol>
-  <p><span class="formula">{pair.formula}</span></p>
+  <p class="formula"><strong>Fórmula:</strong> {pair.formula}</p>
   <p class="note" set:html={p.quick} />
 
   <h2>¿Para qué sirve saber cuánto es {nText} {fu.symbol} en {tu.symbol}?</h2>

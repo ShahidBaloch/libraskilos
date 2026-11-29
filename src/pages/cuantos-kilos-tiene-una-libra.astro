@@ -37,21 +37,21 @@ const faqs = [
   ogType="article"
 >
   <h1 id="tool-h">¿Cuántos kilos tiene una libra?</h1>
-  <div class="answer">
-    <span class="big">1 libra = 0.4536 kilos</span>
+  <p class="answer">
+    <strong class="big">1 libra = 0.4536 kilos</strong>
     <span class="exact">Exactamente 0.45359237 kg · 453.59 gramos</span>
-  </div>
+  </p>
   <p class="lead">Una libra tiene <strong>0.4536 kilos</strong>, o lo que es igual, <strong>453.6 gramos</strong>. Es un poco menos de medio kilo, así que si alguna vez te preguntaste cuántos kilos tiene una libra, la respuesta corta es “casi medio kilo”.</p>
 
   <Converter client:load from="lb" to="kg" initial={1} decimals={4} swappable headingId="tool-h" />
 
   <h2>Una libra en kilos, gramos y onzas</h2>
-  <ul class="facts">
-    <li><span>En kilos</span><strong>0.4536 kg</strong></li>
-    <li><span>En gramos</span><strong>453.6 g</strong></li>
-    <li><span>En onzas</span><strong>16 oz</strong></li>
-    <li><span>Comparado con medio kilo</span><strong>46 g menos</strong></li>
-  </ul>
+  <dl class="facts">
+    <div><dt>En kilos</dt><dd>0.4536 kg</dd></div>
+    <div><dt>En gramos</dt><dd>453.6 g</dd></div>
+    <div><dt>En onzas</dt><dd>16 oz</dd></div>
+    <div><dt>Comparado con medio kilo</dt><dd>46 g menos</dd></div>
+  </dl>
 
   <h2>Fracciones de libra en kilos</h2>
   <p>En mercados de Centroamérica y en recetas de EE. UU. es común pedir media libra o un cuarto de libra. Esta es su equivalencia:</p>

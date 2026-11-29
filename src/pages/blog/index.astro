@@ -36,7 +36,7 @@ const schema = {
         <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
         <p class="muted updated"><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></p>
         <p>{p.data.excerpt}</p>
-        <a href={`/blog/${p.id}/`} aria-label={`Leer: ${p.data.title}`}>Leer artículo →</a>
+        <a href={`/blog/${p.id}/`} aria-label={`Leer: ${p.data.title}`}>Leer artículo <span aria-hidden="true">→</span></a>
       </article>
     ))}
   </div>

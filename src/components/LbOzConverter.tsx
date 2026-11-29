@@ -26,7 +26,7 @@ export default function LbOzConverter({ lb: lb0 = 7, oz: oz0 = 8 }: { lb?: numbe
           <input class="cv-input" type="text" inputMode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={oz} onInput={(e) => setOz((e.target as HTMLInputElement).value)} />
         </label>
       </div>
-      <div class="cv-result" aria-live="polite">
+      <div class="cv-result" aria-live="polite" aria-atomic="true">
         <output>{line ?? 'Escribe libras y onzas'}</output>
         <CopyButton text={line} />
       </div>

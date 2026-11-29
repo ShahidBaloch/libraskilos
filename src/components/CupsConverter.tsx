@@ -64,7 +64,7 @@ export default function CupsConverter() {
             onInput={(e) => { setGrams((e.target as HTMLInputElement).value); setSrc('grams'); }} aria-label="Cantidad en gramos" />
         </label>
       </div>
-      <div class="cv-result" aria-live="polite">
+      <div class="cv-result" aria-live="polite" aria-atomic="true">
         <output>{line ?? 'Escribe una cantidad'}</output>
         <CopyButton text={line} />
       </div>

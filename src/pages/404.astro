@@ -43,7 +43,7 @@ const hubs = Object.fromEntries(PAIRS.map((p) => [p.slug, { href: hubHref(p), la
         })();
       } else {
         var p = document.getElementById('nf-link');
-        p.innerHTML = '<a class="pill-nav" href="' + hub.href + '"><strong>Convierte ' + n + ' en el convertidor de ' + hub.label.toLowerCase() + ' →</strong></a>';
+        p.innerHTML = '<a class="pill-nav" href="' + hub.href + '"><strong>Convierte ' + n + ' en el convertidor de ' + hub.label.toLowerCase() + ' <span aria-hidden="true">→</span></strong></a>';
         p.hidden = false;
       }
     })();

@@ -13,7 +13,7 @@ Te subes a la báscula nueva, ves "154.2" y por un segundo te asustas. Calma: no
 
 La mayoría de las básculas digitales de baño tienen un botón pequeño que no se ve a simple vista. Revisa estos lugares:
 
-- **Debajo de la báscula**, cerca del compartimento de las pilas. Suele decir **"UNIT"**, **"kg/lb"** o **"MODE"**.
+- **Debajo de la báscula**, cerca del compartimento de las pilas. Suele decir <strong lang="en">“UNIT”</strong>, **“kg/lb”** o <strong lang="en">“MODE”</strong>.
 - **En la parte trasera**, como un interruptor deslizable con las letras *kg* y *lb*.
 - **Dentro del compartimento de las pilas**, en algunos modelos económicos.
 

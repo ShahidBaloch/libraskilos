@@ -101,9 +101,10 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
         </label>
       </div>
 
-      <div class="cv-result" aria-live="polite">
+      <div class="cv-result" aria-live="polite" aria-atomic="true">
         <output>{resultLine}</output>
         <button type="button" class="cv-copy" onClick={copy} disabled={aNum === null}>{copied ? '¡Copiado!' : 'Copiar'}</button>
+        <span class="sr-only" role="status">{copied ? 'Resultado copiado al portapapeles' : ''}</span>
       </div>
 
       <div class="cv-tools">
@@ -114,9 +115,9 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
           </select>
         </label>
         {popular.length > 0 && from === f0 && (
-          <div class="cv-chips" aria-label="Valores frecuentes">
+          <div class="cv-chips" role="group" aria-label="Valores frecuentes">
             {popular.map((n) => (
-              <button type="button" class={`chip${aNum === n ? ' on' : ''}`} onClick={() => setValue(n)}>{fmt(n)} {fu.symbol}</button>
+              <button type="button" class={`chip${aNum === n ? ' on' : ''}`} aria-pressed={aNum === n} onClick={() => setValue(n)}>{fmt(n)} {fu.symbol}</button>
             ))}
           </div>
         )}

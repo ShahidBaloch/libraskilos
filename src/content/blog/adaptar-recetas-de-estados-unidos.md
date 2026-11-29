@@ -7,7 +7,7 @@ excerpt: "La receta dice 2 cups de harina y 1 stick de mantequilla. Aquí tienes
 related: ["/tazas-a-gramos/", "/onzas-a-gramos/", "/fahrenheit-a-celsius/"]
 ---
 
-Encontraste la receta perfecta de galletas en un blog de Estados Unidos. Todo se ve increíble, hasta que lees los ingredientes: *2 cups flour, 1 stick butter, 8 oz chocolate chips, bake at 350 °F*. Si tu cocina funciona en gramos y grados Celsius, como casi todas en México, esto puede ser un pequeño dolor de cabeza.
+Encontraste la receta perfecta de galletas en un blog de Estados Unidos. Todo se ve increíble, hasta que lees los ingredientes: <em lang="en">2 cups flour, 1 stick butter, 8 oz chocolate chips, bake at 350 °F</em>. Si tu cocina funciona en gramos y grados Celsius, como casi todas en México, esto puede ser un pequeño dolor de cabeza.
 
 La buena noticia es que adaptar recetas de Estados Unidos es sencillo una vez que entiendes un par de detalles. Vamos por partes: primero las tazas, luego las onzas y libras, y al final el horno.
 
@@ -63,4 +63,4 @@ Si necesitas otra temperatura, usa el convertidor de [Fahrenheit a Celsius](/fah
 
 Si cocinas o horneas seguido, una báscula digital es la mejor inversión que puedes hacer. Cuesta poco, ocupa menos espacio que un juego de tazas medidoras y te da resultados mucho más consistentes. Además, la mayoría permite cambiar entre gramos, onzas y libras con un botón.
 
-Mientras tanto, guarda esta guía en tus favoritos: con ella, cualquier receta de Estados Unidos se vuelve fácil. La próxima vez que una receta en inglés te pida "a cup and a half", ya sabrás exactamente qué poner en la báscula.
+Mientras tanto, guarda esta guía en tus favoritos: con ella, cualquier receta de Estados Unidos se vuelve fácil. La próxima vez que una receta en inglés te pida “<span lang="en">a cup and a half</span>”, ya sabrás exactamente qué poner en la báscula.
