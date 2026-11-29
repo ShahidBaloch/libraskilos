@@ -29,9 +29,10 @@ En las recetas de Estados Unidos, una taza (*cup*) equivale a unos **240 ml**. E
 | Arroz crudo | 190 g | 95 g | 48 g |
 | Avena en hojuelas | 90 g | 45 g | 23 g |
 | Cacao en polvo | 100 g | 50 g | 25 g |
-| Leche o agua | 240 g | 120 g | 60 g |
+| Leche | 245 g | 123 g | 61 g |
+| Agua | 240 g | 120 g | 60 g |
 
-Son valores promedio. La harina, por ejemplo, puede variar según cómo la midas: si la aprietas en la taza, pesa más. Por eso los reposteros profesionales prefieren la báscula, y muchas recetas de Estados Unidos más modernas ya incluyen los gramos entre paréntesis.
+Son valores promedio. La harina, por ejemplo, puede variar según cómo la midas: si la aprietas en la taza, pesa más. Por eso los reposteros profesionales prefieren la báscula, y muchas recetas estadounidenses recientes ya incluyen los gramos entre paréntesis.
 
 ## Otras medidas que vas a encontrar
 
@@ -39,7 +40,7 @@ Las recetas estadounidenses mezclan varias unidades. Estas son las más comunes:
 
 - **1 stick de mantequilla** = ½ taza = **113 g**
 - **1 onza (oz)** = 28.35 g. Si la receta pide 8 oz de chocolate, son 227 g. Más ejemplos en [onzas a gramos](/onzas-a-gramos/).
-- **1 libra (lb)** = 453.6 g. Muy común para carne o queso. Ve la tabla de [libras a gramos](/libras-a-gramos/).
+- **1 libra (lb)** = 453.6 g. Muy común para carne o queso. Consulta la tabla de [libras a gramos](/libras-a-gramos/).
 - **1 cucharada (tbsp)** = 15 ml
 - **1 cucharadita (tsp)** = 5 ml
 - **1 onza líquida (fl oz)** = 29.6 ml, para leche, crema o jugos.

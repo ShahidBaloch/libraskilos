@@ -42,7 +42,7 @@ const schema = [
     <span class="exact">{p.isExact ? 'Valor exacto' : 'Con más decimales'}: {p.exactText} {p.exactName}</span>
   </div>
   {(prev !== undefined || next !== undefined) && (
-    <nav class="pager" aria-label="Valores anterior y siguiente">
+    <nav class="pager" aria-label="Valor anterior y siguiente">
       {prev !== undefined ? <a href={`/${valueSlug(pair, prev)}/`} rel="prev">← {fmt(prev, 4)} {fu.symbol}</a> : <span />}
       {next !== undefined && <a href={`/${valueSlug(pair, next)}/`} rel="next">{fmt(next, 4)} {fu.symbol} →</a>}
     </nav>

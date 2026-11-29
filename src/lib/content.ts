@@ -246,7 +246,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
       ],
       [
         `Recuerda la equivalencia base: 1 ${fu.symbol} = ${factorText} ${tu.symbol}.`,
-        `Aplica la regla de tres: ${nText} ${fu.symbol} × ${factorText} = ${exactText} ${tu.symbol}.`,
+        `Haz la multiplicación: ${nText} ${fu.symbol} × ${factorText} = ${exactText} ${tu.symbol}.`,
         `Resultado redondeado: <strong>${resultText} ${tu.symbol}</strong>.`,
       ],
     ];
@@ -311,7 +311,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const faqs: Faq[] = [
     { q: `¿Cuánto es ${nText} ${fromName} en ${toPlural}?`, a: `${nText} ${fromName} ${one ? 'equivale' : 'equivalen'} a ${resultText} ${toPlural} (${exactText} ${tu.symbol}).` },
     { q: `¿${cuantos.charAt(0).toUpperCase() + cuantos.slice(1)} ${toPlural} ${one ? 'es' : 'son'} ${nText} ${fromName}?`, a: `Son ${resultText} ${toPlural}. ${isTemp ? `Se usa la fórmula ${pair.formula}.` : `Se obtiene multiplicando ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}.`}` },
-    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.replace(/\s*Ejemplo:[\s\S]*$/, '').split(':')[0].replace(/\.$/, '')}. ${Math.abs(approx - r) < 1e-9 ? `Aplicado a ${nText} te da exactamente ${resultText} ${tu.symbol}.` : `Aplicado a ${nText} te da unos ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.`}` },
+    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.replace(/\s*Ejemplo:[\s\S]*$/, '').split(':')[0].replace(/\.$/, '')}. ${Math.abs(approx - r) < 1e-9 ? `Aplicado a ${nText} te da exactamente ${resultText} ${tu.symbol}.` : `Aplicado a ${nText} te da ${tu.gender === 'f' ? 'unas' : 'unos'} ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.`}` },
   ];
   faqs.push(extraFaqs[idx % extraFaqs.length]);
   if (idx % 2 === 1) faqs.splice(1, 0, faqs.splice(2, 1)[0]); // vary question order

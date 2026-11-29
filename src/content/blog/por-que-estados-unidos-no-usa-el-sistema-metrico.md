@@ -11,7 +11,7 @@ Si alguna vez te preguntaste por qué tienes que convertir libras a kilos, pulga
 
 ## Un sistema heredado de Inglaterra
 
-Las libras, los pies y las millas llegaron con los colonos británicos. Cuando Estados Unidos se independizó en 1776, el metro y el kilo todavía no existían: nació en Francia unos años después, en la década de 1790. Para entonces, el país ya medía sus tierras, construía sus caminos y vendía sus cosechas en unidades inglesas.
+Las libras, los pies y las millas llegaron con los colonos británicos. Cuando Estados Unidos se independizó en 1776, el metro y el kilo todavía no existían: nacieron en Francia unos años después, en la década de 1790. Para entonces, el país ya medía sus tierras, construía sus caminos y vendía sus cosechas en unidades inglesas.
 
 Thomas Jefferson llegó a proponer un sistema decimal propio, pero el Congreso nunca lo aprobó. Y una vez que una economía entera funciona con ciertas medidas, cambiarlas cuesta muchísimo.
 
@@ -22,13 +22,13 @@ Hubo varios intentos serios:
 - **1866:** una ley hizo legal usar metros y kilos en el comercio.
 - **1893:** se decidió que la yarda y la libra se definirían oficialmente a partir del metro y del kilogramo. Desde entonces, la libra estadounidense depende del kilo.
 - **1975:** la Ley de Conversión Métrica creó un plan para cambiar… pero de forma **voluntaria**. Sin obligación, casi nadie cambió.
-- **1988:** el gobierno declaró las medidas métricas como las preferidas para el comercio, pero tampoco lo impuso a la población.
+- **1988:** el gobierno declaró las medidas métricas como las preferidas para el comercio, pero tampoco las impuso a la población.
 
 El resultado: un país oficialmente "métrico" en papel, pero que en la calle sigue hablando de libras, millas y galones.
 
 ## La sonda que se perdió por culpa de las unidades
 
-El ejemplo más famoso del problema ocurrió en 1999. La NASA perdió la sonda *Mars Climate Orbiter* porque un equipo calculó la fuerza de los motores en unidades inglesas (libras-fuerza) y otro esperaba newtons. La sonda se acercó demasiado a Marte y se perdió. Un error de conversión de unos cuantos números costó cientos de millones de dólares.
+El ejemplo más famoso del problema ocurrió en 1999. La NASA perdió la sonda *Mars Climate Orbiter* porque un equipo calculó la fuerza de los motores en unidades inglesas (libras-fuerza) y otro esperaba newtons. La sonda se acercó demasiado a Marte y se perdió. Un simple error de conversión costó cientos de millones de dólares.
 
 ## Dónde Estados Unidos sí usa el sistema métrico
 

@@ -24,7 +24,7 @@ const title = `Tabla de ${kw(pair)} del 1 al ${max} (${fu.symbol} a ${tu.symbol}
 >
   <h1>{title}</h1>
   <p class="lead">Busca tu número en la tabla de equivalencias. Cada valor enlaza a su página con el cálculo paso a paso. ¿Prefieres escribir tu propio valor? Usa el <a href={hubHref(pair)}>convertidor de {kw(pair)}</a>.</p>
-  <nav class="pill-nav" aria-label="Saltar a rango">
+  <nav class="pill-nav" aria-label="Ir a un rango">
     {chunks.map((c) => <a href={`#r${c[0]}`}>{c[0]}–{c[c.length - 1]}</a>)}
   </nav>
   {chunks.map((c) => (

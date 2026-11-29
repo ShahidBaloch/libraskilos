@@ -44,4 +44,4 @@ Porque está pensada para el mercado de Estados Unidos, donde el peso corporal s
 
 A veces pasa lo contrario: tu báscula está en kilos, pero un formulario de EE. UU., un trámite de visa o una app te pide el peso en libras. Para eso tenemos la [tabla de peso corporal de kilos a libras](/peso-corporal-kilos-a-libras/), de 40 a 150 kg. Y si solo quieres un número rápido, usa el [convertidor de libras a kilos](/), que funciona en ambas direcciones.
 
-Con esto, tu báscula de libras a kilos queda lista y no vuelves a llevarte sustos en las mañanas.
+Con esto, tu báscula de libras a kilos queda lista y ya no te llevarás más sustos en las mañanas.

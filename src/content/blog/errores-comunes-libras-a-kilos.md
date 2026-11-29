@@ -7,7 +7,7 @@ excerpt: "Dividir cuando tocaba multiplicar, leer 7.8 lb como 7 libras y 8 onzas
 related: ["/", "/libras-a-kilos-bebes/", "/equipaje-libras-a-kilos/"]
 ---
 
-Es una de las conversiones más buscadas en internet en español, y aun así es muy fácil equivocarse. No porque sea difícil, sino porque la hacemos con prisa: en el aeropuerto, en la consulta del pediatra o en medio de una rutina de pesas.
+Convertir libras en kilos es una de las cuentas más buscadas en internet en español, y aun así es muy fácil equivocarse. No porque sea difícil, sino porque la hacemos con prisa: en el aeropuerto, en la consulta del pediatra o en medio de una rutina de pesas.
 
 Estos son los cinco errores que más se repiten, y la forma sencilla de evitar cada uno.
 
@@ -15,7 +15,7 @@ Estos son los cinco errores que más se repiten, y la forma sencilla de evitar c
 
 Es el clásico. Alguien recuerda que "hay que usar el 2.2", pero no recuerda si multiplicar o dividir. Resultado: 150 libras se convierten en 330 kilos, y claro, algo no cuadra.
 
-**Cómo evitarlo:** piensa en cuál unidad es más grande. El kilo es más grande que la libra, así que siempre tendrás **menos kilos que libras**. Si el número en kilos te sale más grande, invertiste la operación.
+**Cómo evitarlo:** piensa en qué unidad es más grande. El kilo es más grande que la libra, así que siempre tendrás **menos kilos que libras**. Si el número en kilos te sale más grande, invertiste la operación.
 
 ## 2. Leer 7.8 libras como "7 libras y 8 onzas"
 
@@ -40,7 +40,7 @@ Suena gracioso, pero pasa. "Libras a pesos" es una búsqueda muy popular, y no t
 
 Este no es un error de cálculo, pero causa muchos sustos. Tu báscula de casa marca 50 libras, haces la cuenta y te da 22.7 kg, justo por debajo del límite de 23 kg. Llegas al aeropuerto y la maleta pesa 23.4 kg.
 
-**Cómo evitarlo:** deja siempre un margen de 1 a 2 libras (medio kilo, más o menos). En la guía de [equipaje en libras y kilos](/equipaje-libras-a-kilos/) tienes los límites más comunes.
+**Cómo evitarlo:** deja siempre un margen de una o dos libras (más o menos medio kilo). En la guía de [equipaje en libras y kilos](/equipaje-libras-a-kilos/) tienes los límites más comunes.
 
 ## La forma más segura de no equivocarte
 

@@ -51,7 +51,7 @@ Además, en varios países de Centroamérica y el Caribe, como Guatemala, Hondur
 | 10 libras | 10 lb | 4.54 kg |
 | 10 kilos | 22.05 lb | 10 kg |
 
-Fíjate en la última fila: 10 kilos son más del doble de 10 libras. Ahí se ve la diferencia entre libra y kilo con toda claridad. Mientras más grande es la cantidad, más se nota la diferencia entre libra y kilo, y más importa no confundirlas.
+Fíjate en la última fila: 10 kilos son más del doble de 10 libras. Ahí se ve la diferencia entre libra y kilo con toda claridad. Mientras más grande es la cantidad, más se nota, y más importa no confundirlas.
 
 ## ¿Cuál es mejor?
 
@@ -59,4 +59,4 @@ Ninguna es "mejor" en sí misma, pero el kilo tiene una gran ventaja: todo va de
 
 ## Cómo no confundirte nunca más
 
-Si te quedas con una sola idea, que sea esta: **un kilo es un poco más que dos libras**. Con eso puedes estimar casi cualquier cosa. Y cuando necesites el número exacto, usa el [convertidor de libras a kilos](/) o revisa [cuántas libras tiene un kilo](/cuantas-libras-tiene-un-kilo/) y [cuántos kilos tiene una libra](/cuantos-kilos-tiene-una-libra/) con todas sus fracciones.
+Si te quedas con una sola idea sobre la diferencia entre libra y kilo, que sea esta: **un kilo es un poco más que dos libras**. Con eso puedes estimar casi cualquier cosa. Y cuando necesites el número exacto, usa el [convertidor de libras a kilos](/) o revisa [cuántas libras tiene un kilo](/cuantas-libras-tiene-un-kilo/) y [cuántos kilos tiene una libra](/cuantos-kilos-tiene-una-libra/) con todas sus fracciones.

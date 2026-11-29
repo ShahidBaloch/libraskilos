@@ -76,7 +76,7 @@ const metaDesc = pair.description;
   <p><span class="formula">{pair.formula}</span></p>
   <ol class="steps">{steps.map((s) => <li set:html={s} />)}</ol>
   <p class="note"><strong>Truco rápido:</strong> {pair.trick}</p>
-  <p class="sources">Factores según las definiciones oficiales del NIST y el Sistema Internacional (BIPM). <a href="/acerca-de/#fuentes">Ver fuentes</a>.</p>
+  <p class="sources">Los factores de conversión siguen las definiciones oficiales del NIST y del Sistema Internacional (BIPM). <a href="/acerca-de/#fuentes">Ver fuentes</a>.</p>
 
   <h2>Tabla de equivalencias: {fu.plural} y {tu.plural}</h2>
   <slot name="table">
@@ -103,7 +103,7 @@ const metaDesc = pair.description;
   </ul>
   <p>{imperial
     ? `Si alguna vez compraste algo en Estados Unidos o seguiste un tutorial en inglés, seguro te topaste con medidas en ${fu.plural}. En México y casi toda Latinoamérica pensamos en ${tu.plural}, así que esta es una conversión que hacemos más seguido de lo que creemos. Por eso la dejamos lo más simple posible: escribes el número y ya.`
-    : `A veces el camino es al revés: tienes el dato en ${fu.plural}, que es lo que usamos en México y Latinoamérica, pero alguien en Estados Unidos (una tienda, un formulario, un familiar) te lo pide en ${tu.plural}. Con el convertidor de arriba lo resuelves en segundos, sin fórmulas ni calculadora.`}</p>
+    : `A veces el camino es al revés: tienes el dato en ${fu.plural}, que es lo que usamos en México y el resto de Latinoamérica, pero alguien en Estados Unidos (una tienda, un formulario, un familiar) te lo pide en ${tu.plural}. Con el convertidor de arriba lo resuelves en segundos, sin fórmulas ni calculadora.`}</p>
 
   <slot />
 
