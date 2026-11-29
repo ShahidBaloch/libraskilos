@@ -45,7 +45,7 @@ const toc = headings.filter((h) => h.depth === 2);
     <Content />
     <aside class="card author-box" aria-label="Sobre el autor">
       <strong>Sobre el autor</strong>
-      <p><a href={AUTHOR.url} rel="author">{AUTHOR.name}</a>, {AUTHOR.role.toLowerCase()}, creó y mantiene {SITE_NAME}. Programa los convertidores, comprueba cada factor con las <a href="/acerca-de/#fuentes">fuentes oficiales</a> y corrige cualquier error que le reporten. Más sobre él en <a href={AUTHOR.website} rel="me noopener" target="_blank">muhammadshahid.dev</a>.</p>
+      <p><a href={AUTHOR.url} rel="author">{AUTHOR.name}</a>, {AUTHOR.role.toLowerCase()}, creó y mantiene {SITE_NAME}. Programa los convertidores, toma cada factor de las <a href="/acerca-de/#fuentes">fuentes oficiales</a> (NIST y BIPM) y verifica todos los resultados con pruebas automáticas antes de publicarlos. Más sobre él en <a href={AUTHOR.website} rel="me noopener" target="_blank">muhammadshahid.dev</a>.</p>
     </aside>
   </article>
   {d.related.length > 0 && (
