@@ -38,6 +38,7 @@ export const websiteSchema = (url: string) => ({
   '@context': ctx,
   '@type': 'WebSite',
   name: SITE_NAME,
+  alternateName: ['Kilos a Libras', 'kilosalibras.com'],
   url,
   inLanguage: 'es',
 });
