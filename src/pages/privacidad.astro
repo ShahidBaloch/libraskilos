@@ -2,15 +2,32 @@
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, SITE_NAME } from '../lib/site';
 ---
-<Base title={`Política de privacidad | ${SITE_NAME}`} description={`Cómo ${SITE_NAME} trata tus datos: los cálculos se hacen en tu navegador.`} crumbs={[{ name: 'Privacidad', href: '/privacidad/' }]}>
+<Base title={`Política de privacidad | ${SITE_NAME}`} description={`Cómo ${SITE_NAME} trata tus datos: los cálculos se hacen en tu navegador y no pedimos registro. Cookies, anuncios y tus derechos.`} crumbs={[{ name: 'Privacidad', href: '/privacidad/' }]}>
   <h1>Política de privacidad</h1>
-  <p>En {SITE_NAME} respetamos tu privacidad. Esta política explica qué datos se recogen al usar el sitio.</p>
-  <h2>Datos que escribes</h2>
-  <p>Los números que escribes en los convertidores se procesan solo en tu navegador. No se envían ni se guardan en nuestros servidores.</p>
-  <h2>Cookies y publicidad</h2>
-  <p>Podemos usar servicios de terceros, como Google AdSense o Google Analytics, que utilizan cookies para mostrar anuncios relevantes y medir visitas de forma agregada. Google utiliza cookies para mostrar anuncios basados en tus visitas anteriores a este y otros sitios. Puedes desactivar la publicidad personalizada en la <a href="https://adssettings.google.com" rel="nofollow noopener">configuración de anuncios de Google</a>.</p>
+  <p class="updated">Última actualización: 29 de noviembre de 2026</p>
+  <p class="lead">En {SITE_NAME} respetamos tu privacidad. Esta política explica, sin letra chiquita, qué datos se recogen cuando usas el sitio y para qué.</p>
+
+  <h2>Datos que escribes en los convertidores</h2>
+  <p>Los números que escribes se procesan solo en tu navegador. No se envían a nuestros servidores ni se guardan. No necesitas crear una cuenta para usar ninguna herramienta.</p>
+
+  <h2>Datos técnicos</h2>
+  <p>Como cualquier sitio web, nuestro proveedor de alojamiento (Cloudflare) puede registrar datos técnicos de cada visita, como la dirección IP, el navegador y la página solicitada, para entregar el sitio y protegerlo contra abusos. No usamos estos datos para identificarte.</p>
+
+  <h2>Cookies, analítica y publicidad</h2>
+  <p>Podemos usar servicios de terceros, como Google AdSense o Google Analytics, que utilizan cookies para mostrar anuncios relevantes y medir visitas de forma agregada. Google utiliza cookies para mostrar anuncios basados en tus visitas anteriores a este y otros sitios. Puedes desactivar la publicidad personalizada en la <a href="https://adssettings.google.com" rel="nofollow noopener">configuración de anuncios de Google</a> y bloquear o borrar cookies desde tu navegador.</p>
+
   <h2>Enlaces de afiliado</h2>
-  <p>Algunas páginas pueden incluir enlaces a tiendas (por ejemplo, básculas o mancuernas). Si compras a través de ellos podemos recibir una comisión, sin costo adicional para ti.</p>
-  <h2>Contacto</h2>
-  <p>Para cualquier duda sobre privacidad escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <p>Algunas páginas pueden incluir enlaces a tiendas (por ejemplo, básculas o mancuernas). Si compras a través de ellos podemos recibir una comisión, sin costo adicional para ti. La tienda aplica su propia política de privacidad.</p>
+
+  <h2>Correos que nos envías</h2>
+  <p>Si nos escribes, usamos tu dirección solo para responderte. No la vendemos, no la compartimos y no te agregamos a listas de correo.</p>
+
+  <h2>Menores de edad</h2>
+  <p>El sitio es de uso general y no recoge a sabiendas datos personales de menores.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedirnos en cualquier momento que te digamos qué datos tuyos tenemos (normalmente solo un correo, si nos escribiste) o que los borremos.</p>
+
+  <h2>Cambios y contacto</h2>
+  <p>Si esta política cambia, actualizaremos la fecha de arriba. Para cualquier duda escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Consulta también los <a href="/terminos/">términos de uso</a>.</p>
 </Base>

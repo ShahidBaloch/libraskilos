@@ -1,9 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE_NAME } from '../lib/site';
+import { CONTACT_EMAIL, SITE_NAME } from '../lib/site';
 ---
 <Base title={`Términos de uso | ${SITE_NAME}`} description={`Condiciones de uso de los convertidores de ${SITE_NAME}: alcance de los resultados, precisión y uso del contenido.`} crumbs={[{ name: 'Términos', href: '/terminos/' }]}>
   <h1>Términos de uso</h1>
-  <p>Los convertidores de {SITE_NAME} se ofrecen gratis y con fines informativos. Usamos factores de conversión oficiales, pero no garantizamos que los resultados sean adecuados para usos médicos, legales, industriales o de seguridad. Para dosis de medicamentos, cargas estructurales o cálculos críticos, verifica con un profesional.</p>
-  <p>El contenido del sitio no puede copiarse de forma masiva sin permiso. Puedes enlazar a cualquier página libremente.</p>
+  <p class="updated">Última actualización: 29 de noviembre de 2026</p>
+  <p class="lead">Al usar {SITE_NAME} aceptas estas condiciones. Las escribimos en lenguaje sencillo para que sepas exactamente qué puedes esperar del sitio.</p>
+
+  <h2>1. El servicio</h2>
+  <p>{SITE_NAME} ofrece convertidores de unidades, tablas de equivalencias y artículos informativos, de forma gratuita y sin necesidad de registro. Los cálculos se realizan en tu propio navegador.</p>
+
+  <h2>2. Precisión de los resultados</h2>
+  <p>Usamos los factores de conversión oficiales (por ejemplo, 1 libra = 0.45359237 kg) y revisamos el contenido con cuidado. Aun así, los resultados se muestran redondeados y pueden existir errores. No garantizamos que sean adecuados para usos médicos, legales, industriales, comerciales o de seguridad. Para dosis de medicamentos, cargas estructurales o cálculos críticos, verifica siempre con un profesional y con instrumentos calibrados.</p>
+
+  <h2>3. Uso permitido</h2>
+  <ul>
+    <li>Puedes usar las herramientas para fines personales, educativos o laborales.</li>
+    <li>Puedes enlazar a cualquier página del sitio y citar fragmentos breves indicando la fuente.</li>
+    <li>No está permitido copiar el sitio de forma masiva, automatizar consultas que afecten su funcionamiento ni presentar nuestro contenido como propio.</li>
+  </ul>
+
+  <h2>4. Propiedad del contenido</h2>
+  <p>Los textos, el diseño, el logotipo y las herramientas de {SITE_NAME} son de nuestra autoría. Los factores de conversión y las fórmulas son de dominio público.</p>
+
+  <h2>5. Enlaces, anuncios y afiliados</h2>
+  <p>El sitio puede incluir enlaces a otros sitios, anuncios y enlaces de afiliado. No controlamos el contenido de terceros ni respondemos por sus productos o servicios.</p>
+
+  <h2>6. Limitación de responsabilidad</h2>
+  <p>El sitio se ofrece "tal cual". En la medida que lo permita la ley, {SITE_NAME} no será responsable de daños derivados del uso de los resultados o de la imposibilidad de acceder al sitio.</p>
+
+  <h2>7. Cambios</h2>
+  <p>Podemos actualizar estos términos cuando cambie el sitio. La fecha de arriba indica la última versión.</p>
+
+  <h2>8. Contacto</h2>
+  <p>Para cualquier duda sobre estas condiciones escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Consulta también la <a href="/privacidad/">política de privacidad</a> y el <a href="/descargo-de-responsabilidad/">descargo de responsabilidad</a>.</p>
 </Base>

@@ -2,13 +2,30 @@
 import Base from '../layouts/Base.astro';
 import { SITE_NAME } from '../lib/site';
 ---
-<Base title={`Acerca de ${SITE_NAME}`} description={`Qué es ${SITE_NAME}, cómo calculamos las conversiones y por qué puedes confiar en los resultados.`} crumbs={[{ name: 'Acerca de', href: '/acerca-de/' }]}>
+<Base title={`Acerca de ${SITE_NAME}`} description={`Qué es ${SITE_NAME}, cómo calculamos las conversiones y por qué puedes confiar en los resultados de nuestros convertidores.`} crumbs={[{ name: 'Acerca de', href: '/acerca-de/' }]}>
   <h1>Acerca de {SITE_NAME}</h1>
-  <p class="lead">{SITE_NAME} es un convertidor de unidades hecho en español para quienes viven entre el sistema de Estados Unidos y el sistema métrico: libras y kilos, pulgadas y centímetros, galones y litros.</p>
+  <p class="lead">{SITE_NAME} es un convertidor de unidades hecho en español para quienes viven entre el sistema de Estados Unidos y el sistema métrico: libras y kilos, pulgadas y centímetros, galones y litros, Fahrenheit y Celsius.</p>
+
+  <h2>Por qué existe este sitio</h2>
+  <p>En México, Centroamérica y entre la comunidad hispana de Estados Unidos convivimos con dos sistemas de medida. Las mancuernas del gimnasio vienen en libras, la báscula a veces también, las recetas en inglés piden tazas y onzas, y las aerolíneas marcan el equipaje en libras o en kilos según la ruta. Queríamos una herramienta rápida, clara y pensada en español, sin anuncios que tapen el resultado ni pasos de más.</p>
+
   <h2>Cómo calculamos</h2>
-  <p>Todas las conversiones usan las definiciones exactas oficiales: 1 libra = 0.45359237 kg, 1 pulgada = 2.54 cm, 1 pie = 0.3048 m, 1 milla = 1,609.344 m, 1 galón (EE. UU.) = 3.785411784 L y 1 onza = 28.349523125 g. Los cálculos se hacen en tu navegador, al instante y sin enviar datos a ningún servidor.</p>
-  <h2>Redondeo</h2>
-  <p>Mostramos el resultado redondeado (normalmente a 2 decimales) y también el valor exacto. Puedes elegir cuántos decimales quieres en el convertidor.</p>
-  <h2>¿Encontraste un error?</h2>
-  <p>Escríbenos desde la página de <a href="/contacto/">contacto</a> y lo corregimos.</p>
+  <p>Todas las conversiones usan las definiciones exactas oficiales:</p>
+  <ul>
+    <li>1 libra = 0.45359237 kg (libra internacional, acuerdo de 1959)</li>
+    <li>1 onza = 28.349523125 g · 1 onza líquida (EE. UU.) = 29.5735 ml</li>
+    <li>1 pulgada = 2.54 cm · 1 pie = 0.3048 m · 1 yarda = 0.9144 m</li>
+    <li>1 milla = 1,609.344 m · 1 galón (EE. UU.) = 3.785411784 L</li>
+    <li>°C = (°F − 32) × 5 ÷ 9</li>
+  </ul>
+  <p>Los cálculos se hacen en tu navegador, al instante y sin enviar los números que escribes a ningún servidor.</p>
+
+  <h2>Cómo cuidamos la calidad</h2>
+  <p>Cada página muestra el resultado redondeado y también el valor exacto, explica la fórmula paso a paso y ofrece una tabla de valores cercanos para comprobarlo. Revisamos automáticamente que los resultados de todas las páginas coincidan con un cálculo independiente, y corregimos cualquier error que nos reporten.</p>
+
+  <h2>Independencia</h2>
+  <p>El sitio es gratuito y puede mostrar publicidad o enlaces de afiliado para cubrir sus costos. Eso nunca cambia los resultados de los convertidores.</p>
+
+  <h2>¿Encontraste un error o tienes una idea?</h2>
+  <p>Escríbenos desde la página de <a href="/contacto/">contacto</a>. Si quieres empezar a usar las herramientas, prueba el <a href="/">convertidor de libras a kilos</a> o visita el <a href="/blog/">blog</a>.</p>
 </Base>

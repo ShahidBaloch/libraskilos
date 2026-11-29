@@ -4,7 +4,32 @@ import { CONTACT_EMAIL, SITE_NAME } from '../lib/site';
 ---
 <Base title={`Contacto | ${SITE_NAME}`} description={`Contacta con ${SITE_NAME} para enviar sugerencias, reportar un error o proponer una nueva conversión de unidades.`} crumbs={[{ name: 'Contacto', href: '/contacto/' }]}>
   <h1>Contacto</h1>
-  <p class="lead">¿Tienes una sugerencia, encontraste un error o quieres proponer una nueva conversión? Escríbenos:</p>
+  <p class="lead">¿Tienes una sugerencia, encontraste un error o quieres proponer una nueva conversión? Nos encanta recibir mensajes de quienes usan el sitio todos los días. Escríbenos a:</p>
   <p><a href={`mailto:${CONTACT_EMAIL}`}><strong>{CONTACT_EMAIL}</strong></a></p>
-  <p class="muted">Respondemos normalmente en 2–3 días hábiles.</p>
+  <p>Leemos todos los correos y procuramos responder en pocos días hábiles. Si tu mensaje es sobre un error en un resultado, lo revisamos con prioridad.</p>
+
+  <h2>¿Sobre qué nos puedes escribir?</h2>
+  <ul>
+    <li><strong>Errores:</strong> un resultado que no cuadra, un enlace roto, una tabla que se ve mal en tu celular o una falta de ortografía.</li>
+    <li><strong>Sugerencias:</strong> una conversión que te gustaría ver (por ejemplo, otra unidad de cocina o de construcción) o una mejora en el convertidor.</li>
+    <li><strong>Contenido:</strong> una duda que no encontraste en las preguntas frecuentes y que podría servirle a más gente.</li>
+    <li><strong>Colaboraciones y publicidad:</strong> propuestas de enlaces, artículos o patrocinio relacionadas con medidas, cocina, fitness o viajes.</li>
+  </ul>
+
+  <h2>Cómo reportar un error para que lo arreglemos rápido</h2>
+  <ol>
+    <li>Copia la dirección de la página donde viste el problema.</li>
+    <li>Dinos qué número escribiste y qué resultado esperabas.</li>
+    <li>Si puedes, menciona tu dispositivo y navegador (por ejemplo, Android con Chrome).</li>
+  </ol>
+
+  <h2>Idioma y tiempos de respuesta</h2>
+  <p>Puedes escribirnos en español o en inglés. Respondemos por orden de llegada; los reportes de errores en resultados van primero, porque afectan a todos los que usan esa página. Si no recibes respuesta en una semana, revisa tu carpeta de spam o vuelve a escribirnos.</p>
+
+  <h2>Antes de escribir</h2>
+  <p>Muchas dudas se resuelven en segundos con nuestras herramientas: prueba el <a href="/">convertidor de libras a kilos</a>, la <a href="/tabla-libras-a-kilos/">tabla de 1 a 500 libras</a> o el listado completo de <a href="/convertidor-de-unidades/">convertidores de unidades</a>. También tenemos guías para el <a href="/peso-corporal-libras-a-kilos/">peso corporal</a>, el <a href="/equipaje-libras-a-kilos/">equipaje</a> y el <a href="/libras-a-kilos-bebes/">peso de bebés</a>.</p>
+
+  <p class="note">No ofrecemos asesoría médica, nutricional ni legal. Para dosis de medicamentos o temas de salud, consulta siempre a un profesional. Más información en el <a href="/descargo-de-responsabilidad/">descargo de responsabilidad</a>.</p>
+
+  <p class="muted">Usamos tu correo solo para responderte. No lo compartimos ni lo agregamos a listas de envío. Detalles en la <a href="/privacidad/">política de privacidad</a>.</p>
 </Base>
