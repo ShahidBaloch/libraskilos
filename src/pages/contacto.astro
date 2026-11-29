@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, SITE_NAME } from '../lib/site';
 ---
-<Base title={`Contacto | ${SITE_NAME}`} description={`Contacta con ${SITE_NAME} para enviar sugerencias, reportar un error o proponer una nueva conversión de unidades.`} crumbs={[{ name: 'Contacto', href: '/contacto/' }]}>
+<Base title={`Contacto: sugerencias, errores y propuestas | ${SITE_NAME}`} description={`Contacta con ${SITE_NAME} para enviar sugerencias, reportar un error o proponer una nueva conversión de unidades.`} crumbs={[{ name: 'Contacto', href: '/contacto/' }]}>
   <h1>Contacto</h1>
   <p class="lead">¿Tienes una sugerencia, encontraste un error o quieres proponer una nueva conversión? Nos encanta recibir mensajes de quienes usan el sitio todos los días. Escríbenos a:</p>
   <p><a href={`mailto:${CONTACT_EMAIL}`}><strong>{CONTACT_EMAIL}</strong></a></p>

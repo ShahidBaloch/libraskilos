@@ -18,7 +18,7 @@ for (let i = 0; i < pair.values.length; i += 50) chunks.push(pair.values.slice(i
 const title = `Tabla de ${kw(pair)} del 1 al ${max} (${fu.symbol} a ${tu.symbol})`;
 ---
 <Base
-  title={`${title} | Equivalencias exactas`}
+  title={title}
   description={`Tabla completa de ${kw(pair)} de 1 a ${max} ${fu.plural}, con equivalencias exactas en ${tu.plural}. Imprimible y con enlace a cada conversión explicada.`}
   crumbs={[{ name: pair.h1, href: hubHref(pair) }, { name: 'Tabla', href: `/tabla-${pair.slug}/` }]}
 >

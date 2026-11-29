@@ -1,23 +1,23 @@
 ---
-title: "Tazas a gramos: cómo adaptar recetas de Estados Unidos sin fallar"
-description: "Convierte tazas a gramos, onzas y libras para usar recetas de EE. UU. en tu cocina. Tabla de harina, azúcar, mantequilla y más, con temperaturas de horno."
-keyword: "tazas a gramos"
+title: "Cómo adaptar recetas de Estados Unidos: tazas, onzas y °F"
+description: "Guía para adaptar recetas de Estados Unidos a tu cocina: tazas, sticks, onzas, libras y grados Fahrenheit, con tablas y los errores más comunes."
+keyword: "recetas de estados unidos"
 date: 2026-11-29
 excerpt: "La receta dice 2 cups de harina y 1 stick de mantequilla. Aquí tienes la tabla para pasarlo todo a gramos y que el pastel salga bien."
-related: ["/onzas-a-gramos/", "/libras-a-gramos/", "/fahrenheit-a-celsius/"]
+related: ["/tazas-a-gramos/", "/onzas-a-gramos/", "/fahrenheit-a-celsius/"]
 ---
 
 Encontraste la receta perfecta de galletas en un blog de Estados Unidos. Todo se ve increíble, hasta que lees los ingredientes: *2 cups flour, 1 stick butter, 8 oz chocolate chips, bake at 350 °F*. Si tu cocina funciona en gramos y grados Celsius, como casi todas en México, esto puede ser un pequeño dolor de cabeza.
 
-La buena noticia es que pasar tazas a gramos es sencillo una vez que entiendes un detalle clave.
+La buena noticia es que adaptar recetas de Estados Unidos es sencillo una vez que entiendes un par de detalles. Vamos por partes: primero las tazas, luego las onzas y libras, y al final el horno.
 
 ## El detalle clave: una taza no pesa siempre lo mismo
 
-Una taza es una medida de **volumen**, no de peso. Una taza de harina pesa mucho menos que una taza de azúcar, porque la harina es más ligera y esponjosa. Por eso no existe un número único para convertir tazas a gramos: depende del ingrediente.
+Una taza es una medida de **volumen**, no de peso. Una taza de harina pesa mucho menos que una taza de azúcar, porque la harina es más ligera y esponjosa. Por eso no existe un número único: depende del ingrediente.
 
-Para recetas de Estados Unidos, una taza (*cup*) equivale a unos **240 ml**. Con eso en mente, esta es la tabla que más vas a usar.
+En las recetas de Estados Unidos, una taza (*cup*) equivale a unos **240 ml**. Estos son los ingredientes que más vas a encontrar (para otros, usa nuestro [convertidor de tazas a gramos](/tazas-a-gramos/), que trae 16 ingredientes y también convierte cucharadas):
 
-## Tabla de tazas a gramos por ingrediente
+## Los ingredientes más comunes en gramos
 
 | Ingrediente | 1 taza | ½ taza | ¼ taza |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Para recetas de Estados Unidos, una taza (*cup*) equivale a unos **240 ml**. Con
 | Cacao en polvo | 100 g | 50 g | 25 g |
 | Leche o agua | 240 g | 120 g | 60 g |
 
-Son valores promedio. La harina, por ejemplo, puede variar según cómo la midas: si la aprietas en la taza, pesa más. Por eso los reposteros profesionales prefieren la báscula.
+Son valores promedio. La harina, por ejemplo, puede variar según cómo la midas: si la aprietas en la taza, pesa más. Por eso los reposteros profesionales prefieren la báscula, y muchas recetas de Estados Unidos más modernas ya incluyen los gramos entre paréntesis.
 
 ## Otras medidas que vas a encontrar
 
@@ -62,4 +62,4 @@ Si necesitas otra temperatura, usa el convertidor de [Fahrenheit a Celsius](/fah
 
 Si cocinas o horneas seguido, una báscula digital es la mejor inversión que puedes hacer. Cuesta poco, ocupa menos espacio que un juego de tazas medidoras y te da resultados mucho más consistentes. Además, la mayoría permite cambiar entre gramos, onzas y libras con un botón.
 
-Mientras tanto, guarda esta tabla en tus favoritos. La próxima vez que una receta en inglés te pida "a cup and a half", ya sabrás exactamente qué poner en la báscula.
+Mientras tanto, guarda esta guía en tus favoritos: con ella, cualquier receta de Estados Unidos se vuelve fácil. La próxima vez que una receta en inglés te pida "a cup and a half", ya sabrás exactamente qué poner en la báscula.

@@ -45,13 +45,16 @@ const schema: Record<string, unknown>[] = [
 ];
 if (isHome) schema.push(websiteSchema(new URL('/', Astro.site).href), orgSchema(new URL('/', Astro.site).href));
 
-const boost = ['cm-a-pulgadas', 'km-a-millas', 'millas-a-km', 'nm-a-libras-pie', 'onzas-a-ml', 'pies-a-metros', 'pulgadas-a-cm'].includes(pair.slug);
+const boost = ['kilogramos-a-gramos', 'ml-a-onzas', 'cm-a-pulgadas', 'km-a-millas', 'millas-a-km', 'nm-a-libras-pie', 'onzas-a-ml', 'pies-a-metros', 'pulgadas-a-cm'].includes(pair.slug);
 const imperial = ['lb', 'oz', 'floz', 'in', 'ft', 'yd', 'mi', 'gal', 'f', 'lbft'].includes(pair.from);
 const bigList = pair.values.length > 120;
 const gridValues = bigList ? pair.popular : pair.values;
 const tableValues = pair.values.length > 60 ? pair.popular : pair.values;
+
+// Meta descriptions in units.ts are hand-written: exact keyword first, 120–158 chars
+const metaDesc = pair.description;
 ---
-<Base title={pair.title} description={pair.description} crumbs={isHome ? [] : [{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: pair.h1, href: hubHref(pair) }]} schema={schema}>
+<Base title={pair.title} description={metaDesc} crumbs={isHome ? [] : [{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: pair.h1, href: hubHref(pair) }]} schema={schema}>
   <h1 id="tool-h">{isHome ? 'Convertidor de libras a kilos' : `Convertidor de ${kw(pair)}`}</h1>
   <p class="lead" set:html={pair.intro} />
 
@@ -63,6 +66,10 @@ const tableValues = pair.values.length > 60 ? pair.popular : pair.values;
   </div>
 
   <slot name="after-tool" />
+
+  {pair.aliases && <p>{pair.aliases}</p>}
+  {pair.slug === 'kilos-a-libras' && <p>¿Lo necesitas para tu peso? Mira la <a href="/peso-corporal-kilos-a-libras/">tabla de peso corporal de kilos a libras</a>, de 40 a 150 kg.</p>}
+  {['onzas-a-gramos', 'gramos-a-onzas', 'libras-a-gramos'].includes(pair.slug) && <p>¿Tu receta viene en tazas? Usa el <a href="/tazas-a-gramos/">convertidor de tazas a gramos</a> por ingrediente.</p>}
 
   <h2>Fórmula para convertir {kw(pair)}</h2>
   <p><span class="formula">{pair.formula}</span></p>

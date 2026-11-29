@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     preact(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !/\/404(\.html|\/)?$/.test(new URL(page).pathname),
       serialize(item) {
         const path = new URL(item.url).pathname;
         item.changefreq = 'monthly';

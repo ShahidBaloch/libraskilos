@@ -1,0 +1,59 @@
+---
+// Tool page for "tazas a gramos" (1.6K MX, report 4b: informational / tool).
+import Base from '../layouts/Base.astro';
+import CupsConverter from '../components/CupsConverter.tsx';
+import Faq from '../components/Faq.astro';
+import { INGREDIENTS, FRACTIONS } from '../lib/cups';
+import { fmt } from '../lib/format';
+import { faqSchema, appSchema } from '../lib/schema';
+
+const faqs = [
+  { q: '¿Cuántos gramos tiene una taza de harina?', a: 'Una taza de harina de trigo pesa unos <strong>125 gramos</strong> si la ciernes y nivelas. Si la aprietas, puede llegar a 150 g, por eso conviene pesarla.' },
+  { q: '¿Cuántos gramos es una taza de azúcar?', a: 'Una taza de azúcar blanca son unos 200 gramos; de azúcar morena compactada, 220 g; y de azúcar glass, 120 g.' },
+  { q: '¿Cuántos gramos tiene una barra de mantequilla?', a: 'Una barra (stick) de mantequilla de EE. UU. pesa 113 g y equivale a ½ taza. Dos barras son una taza: 227 g.' },
+  { q: '¿Una taza de leche cuántos gramos son?', a: 'Unos 245 gramos. La leche pesa un poco más que el agua (240 g por taza) porque es ligeramente más densa.' },
+  { q: '¿Por qué una taza de harina y una de azúcar no pesan lo mismo?', a: 'Porque la taza mide volumen, no peso. Cada ingrediente tiene una densidad distinta: la harina es ligera y esponjosa, el azúcar es más compacta.' },
+  { q: '¿La taza mexicana es igual a la de Estados Unidos?', a: 'Casi. La taza de recetas de EE. UU. mide unos 240 ml, igual que la mayoría de tazas medidoras que se venden en México. Una taza de café cualquiera puede ser más grande o más chica, así que usa una taza medidora.' },
+];
+const url = new URL('/tazas-a-gramos/', Astro.site).href;
+---
+<Base
+  title="Tazas a gramos: convertidor por ingrediente (harina, azúcar…)"
+  description="Tazas a gramos por ingrediente: 1 taza de harina = 125 g, de azúcar = 200 g, de mantequilla = 227 g. Convertidor y tabla para recetas de EE. UU."
+  crumbs={[{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: 'Tazas a gramos', href: '/tazas-a-gramos/' }]}
+  schema={[appSchema('Convertidor de tazas a gramos', url, 'Convierte tazas, cucharadas y cucharaditas a gramos según el ingrediente.'), faqSchema(faqs)]}
+>
+  <h1>Tazas a gramos</h1>
+  <p class="lead">Elige el ingrediente, escribe cuántas tazas, cucharadas o cucharaditas pide tu receta y obtén el peso en <strong>gramos</strong>. También funciona al revés: escribe los gramos y te dice cuántas tazas son.</p>
+
+  <CupsConverter client:load />
+
+  <p>Pasar de tazas a gramos no tiene un número único, porque una taza mide volumen y cada ingrediente pesa distinto. Una taza de harina pesa 125 g, pero una de miel, 340 g. Por eso este convertidor de tazas a gramos te pide primero qué estás midiendo.</p>
+
+  <h2>Tabla de tazas a gramos por ingrediente</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Ingrediente</th>{FRACTIONS.map((f) => <th>{f.label}</th>)}</tr></thead>
+    <tbody>{INGREDIENTS.map((i) => <tr><td>{i.name}{i.note && <small class="muted"> ({i.note})</small>}</td>{FRACTIONS.map((f) => <td>{fmt(i.g * f.cups, 0)} g</td>)}</tr>)}</tbody>
+  </table></div>
+  <p class="muted">Valores promedio para ingredientes medidos con cuchara y nivelados con un cuchillo. Pueden variar unos gramos según la marca y la humedad.</p>
+
+  <h2>Cucharadas y cucharaditas</h2>
+  <ul>
+    <li><strong>1 cucharada</strong> (tbsp) = 15 ml = 1/16 de taza. Una cucharada de azúcar pesa unos 12.5 g; de harina, unos 8 g.</li>
+    <li><strong>1 cucharadita</strong> (tsp) = 5 ml = 1/3 de cucharada. Una cucharadita de sal fina pesa unos 6 g.</li>
+    <li><strong>1 barra de mantequilla</strong> (stick) = ½ taza = 113 g.</li>
+  </ul>
+
+  <h2>Cómo medir bien una taza</h2>
+  <ol class="steps">
+    <li>Usa una taza medidora, no una taza de café: su tamaño varía mucho.</li>
+    <li>Llena la taza con cuchara, sin apretar ni golpearla.</li>
+    <li>Nivela con el lado plano de un cuchillo.</li>
+    <li>Para resultados de pastelería profesional, pesa en gramos con una báscula de cocina.</li>
+  </ol>
+
+  <h2>Otras medidas de recetas de Estados Unidos</h2>
+  <p>Las recetas en inglés mezclan varias unidades. Para el resto usa: <a href="/onzas-a-gramos/">onzas a gramos</a> (chocolate, queso), <a href="/libras-a-gramos/">libras a gramos</a> (carne, harina por libra), <a href="/onzas-a-ml/">onzas a ml</a> (líquidos) y <a href="/fahrenheit-a-celsius/">Fahrenheit a Celsius</a> para la temperatura del horno. Si quieres una guía completa, lee <a href="/blog/adaptar-recetas-de-estados-unidos/">cómo adaptar recetas de Estados Unidos</a>.</p>
+
+  <Faq faqs={faqs} />
+</Base>

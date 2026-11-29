@@ -12,6 +12,7 @@ export interface ValuePage {
   result: number;
   resultText: string;   // "11.34"
   exactText: string;    // "11.339809"
+  exactName: string;    // unit name agreeing with exactText
   title: string;
   h1: string;
   description: string;
@@ -101,7 +102,7 @@ function kgToLbContexts(n: number, lb: number): string[] {
   if (n === 23) out.push('<strong>Equipaje:</strong> 23 kg es el límite habitual de la maleta documentada; en libras son 50.71 lb, que las aerolíneas de EE. UU. redondean a 50 lb.');
   if (n === 32) out.push('<strong>Equipaje:</strong> 32 kg es el máximo por maleta en la mayoría de aerolíneas; equivale a 70.55 lb.');
   if (n >= 10 && n <= 30 && n !== 23) out.push(`<strong>Equipaje:</strong> una maleta de ${n} kg pesa ${l} lb. El límite común es 23 kg (50 lb).`);
-  if (n >= 40 && n <= 200) out.push(`<strong>Peso corporal:</strong> si pesas ${n} kilos, en libras son <strong>${l} lb</strong>. Es el dato que te piden en formularios médicos, visas o apps de fitness de EE. UU.`);
+  if (n >= 40 && n <= 200) out.push(`<strong>Peso corporal:</strong> si pesas ${n} kilos, en libras son <strong>${l} lb</strong>. Es el dato que te piden en formularios médicos, visas o apps de fitness de EE. UU. Consulta la <a href="/peso-corporal-kilos-a-libras/">tabla de peso corporal de kilos a libras</a>.`);
   if (out.length === 0) out.push(`${n} kilos equivalen a ${lbAndOz(lb)}.`);
   return out;
 }
@@ -201,8 +202,9 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const nText = fmt(n, 4);
   const resultText = fmtSmart(r, pair.decimals);
   const exactText = fmtExact(r);
+  const exactName = exactText === '1' ? tu.singular : tu.plural;
   const fromName = unitName(pair.from, n);
-  const toPlural = tu.plural;
+  const toPlural = fmtSmart(r, pair.decimals) === '1' ? tu.singular : tu.plural; // "1 kilo", "2 kilos"
   const isTemp = fu.category === 'temperatura';
   const one = Math.abs(n) === 1;
   const factorFull = fmt(Number(convert(1, pair.from, pair.to).toPrecision(12)), 10);
@@ -214,7 +216,9 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
 
   const title = `${nText} ${keyName} = ${resultText} ${tu.symbol} | ¿Cuánto es ${nText} ${fu.symbol} en ${tu.symbol}?`;
   const h1 = `${nText} ${keyName}`;
-  const description = `${nText} ${fromName} son ${resultText} ${toPlural} (${exactText} ${tu.symbol} exactos). Fórmula, cómo calcularlo paso a paso y tabla de valores cercanos.`;
+  const descBase = `${nText} ${keyName}: ${nText} ${fromName} ${one ? 'es' : 'son'} ${resultText} ${toPlural} (${exactText} ${tu.symbol} ${exactText === '1' ? 'exacto' : 'exactos'}).`;
+  const tails = [' Fórmula, cálculo paso a paso, truco mental y tabla de valores cercanos.', ' Fórmula, cálculo paso a paso y tabla de valores cercanos.', ' Fórmula y tabla de valores cercanos.', ''];
+  const description = descBase + (tails.find((t) => (descBase + t).length <= 158) ?? '');
 
   let steps: string[];
   if (isTemp) {
@@ -298,7 +302,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const faqs: Faq[] = [
     { q: `¿Cuánto es ${nText} ${fromName} en ${toPlural}?`, a: `${nText} ${fromName} ${one ? 'equivale' : 'equivalen'} a ${resultText} ${toPlural} (${exactText} ${tu.symbol}).` },
     { q: `¿${cuantos.charAt(0).toUpperCase() + cuantos.slice(1)} ${toPlural} ${one ? 'es' : 'son'} ${nText} ${fromName}?`, a: `Son ${resultText} ${toPlural}. ${isTemp ? `Se usa la fórmula ${pair.formula}.` : `Se obtiene multiplicando ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}.`}` },
-    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.split(':')[0]}. Aplicado a ${nText} te da unos ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.` },
+    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.split(':')[0].replace(/\.$/, '')}. Aplicado a ${nText} te da unos ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.` },
   ];
   faqs.push(extraFaqs[idx % extraFaqs.length]);
   if (idx % 2 === 1) faqs.splice(1, 0, faqs.splice(2, 1)[0]); // vary question order
@@ -326,7 +330,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const intro = variants[idx % variants.length];
 
   return {
-    n, result: r, resultText, exactText, title, h1, description, lead, intro, quick, steps, extras, contexts, faqs,
+    n, result: r, resultText, exactText, exactName, title, h1, description, lead, intro, quick, steps, extras, contexts, faqs,
     nearby: nearbyValues(pair, n), reverseHref, reverseLabel,
   };
 }

@@ -1,0 +1,51 @@
+---
+// Body weight in kilos → libras. The report shows "kilos a libras" beats the reverse in
+// Guatemala (49.5K vs 22.2K), driven by body-weight values (60, 70, 72 kilos en libras).
+import Base from '../layouts/Base.astro';
+import Converter from '../components/Converter.tsx';
+import ConversionTable from '../components/ConversionTable.astro';
+import Faq from '../components/Faq.astro';
+import { PAIR_BY_SLUG } from '../lib/units';
+import { faqSchema } from '../lib/schema';
+
+const kg = PAIR_BY_SLUG['kilos-a-libras'];
+const r = (a: number, b: number, s: number) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
+const faqs = [
+  { q: '¿Cuánto es 70 kilos en libras?', a: '70 kilos son 154.32 libras. Ver <a href="/70-kilos-a-libras/">70 kilos a libras</a>.' },
+  { q: '¿60 kilos cuántas libras son?', a: '60 kilos son 132.28 libras, unas 132 lb en una báscula de EE. UU.' },
+  { q: '¿Cómo paso mi peso de kilos a libras sin calculadora?', a: 'Duplica tus kilos y súmale el 10 %: 72 kg → 144 + 14.4 ≈ 158 lb (exacto: 158.73 lb).' },
+  { q: '¿Por qué me piden el peso en libras?', a: 'En EE. UU. los formularios médicos, de visa, de gimnasios y muchas apps de ejercicio usan libras. También algunas básculas compradas allá vienen configuradas en libras.' },
+];
+---
+<Base
+  title="Peso corporal en kilos a libras: tabla de 40 a 150 kg"
+  description="Pasa tu peso de kilos a libras con la tabla de peso corporal de 40 a 150 kg: 60 kg = 132.3 lb, 70 kg = 154.3 lb, 80 kg = 176.4 lb. Convertidor incluido."
+  crumbs={[{ name: 'Kilos a libras', href: '/kilos-a-libras/' }, { name: 'Peso corporal', href: '/peso-corporal-kilos-a-libras/' }]}
+  schema={[faqSchema(faqs)]}
+  ogType="article"
+>
+  <h1 id="tool-h">Peso corporal: kilos a libras</h1>
+  <p class="lead">¿Te piden tu peso en <strong>libras</strong> y tú lo sabes en <strong>kilos</strong>? Escríbelo aquí o búscalo en la tabla. Es la conversión que más se usa para formularios médicos, trámites de visa, gimnasios y apps de ejercicio de Estados Unidos.</p>
+
+  <Converter client:load from="kg" to="lb" initial={70} decimals={1} popular={[50, 55, 60, 65, 70, 72, 75, 80, 90, 100]} headingId="tool-h" />
+
+  <p>En Guatemala, Honduras y entre la comunidad hispana en EE. UU. esta es una duda de todos los días: el doctor anota tu peso en kilos, pero la báscula del gimnasio, el formulario de la aseguradora o la app del celular lo quieren en libras. Pasar tu peso de kilos a libras es tan fácil como multiplicar por 2.2046.</p>
+
+  <h2>Tabla de peso corporal en kilos y libras</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+    <ConversionTable pair={kg} values={r(40, 79, 1)} caption="Peso de 40 a 79 kilos" />
+    <ConversionTable pair={kg} values={r(80, 150, 2)} caption="Peso de 80 a 150 kilos" />
+  </div>
+
+  <h2>Cómo leer tu peso en libras</h2>
+  <ul>
+    <li><strong>Redondea sin miedo:</strong> en formularios basta con el número entero. 154.32 lb se anota como 154 lb.</li>
+    <li><strong>Las básculas suelen marcar de 0.2 en 0.2 lb</strong>, así que es normal ver números como 154.2 o 154.4.</li>
+    <li><strong>Para la estatura</strong> te pedirán pies y pulgadas: usa <a href="/cm-a-pulgadas/">cm a pulgadas</a> o <a href="/pies-a-cm/">pies a cm</a>.</li>
+  </ul>
+  <p class="note">Esta página solo convierte unidades. Para saber si tu peso es saludable, consulta a un profesional de la salud: el peso por sí solo no considera estatura, edad ni masa muscular.</p>
+
+  <p>¿Tienes el dato al revés, en libras? Usa la <a href="/peso-corporal-libras-a-kilos/">tabla de peso corporal de libras a kilos</a> o el <a href="/kilos-a-libras/">convertidor de kilos a libras</a> para cualquier otra cantidad.</p>
+
+  <Faq faqs={faqs} />
+</Base>

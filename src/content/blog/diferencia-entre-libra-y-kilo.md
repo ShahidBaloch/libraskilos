@@ -1,10 +1,10 @@
 ---
-title: "Diferencia entre libra y kilo: qué pesa más y por qué existen ambas"
+title: "Diferencia entre libra y kilo: qué pesa más y por qué"
 description: "¿Qué pesa más, una libra o un kilo? Te explicamos la diferencia entre libra y kilo, de dónde viene cada unidad y por qué en México todavía vemos libras."
 keyword: "diferencia entre libra y kilo"
 date: 2026-11-29
 excerpt: "Una libra no es medio kilo, aunque casi. Te contamos la historia de ambas unidades y por qué seguimos usando las dos."
-related: ["/", "/cuantas-libras-es-un-kilo/", "/kilos-a-libras/"]
+related: ["/", "/cuantas-libras-tiene-un-kilo/", "/kilos-a-libras/"]
 ---
 
 Seguro has escuchado a alguien decir que "una libra es medio kilo". Es una de esas frases que se repiten en mercados, cocinas y gimnasios de toda Latinoamérica. Y la verdad es que no está tan lejos de la realidad… pero tampoco es exacta. Vamos a ver la diferencia entre libra y kilo con calma, sin tecnicismos.
@@ -41,7 +41,7 @@ Porque vivimos al lado del país que más usa la libra en el mundo. Muchísimos 
 
 Además, en varios países de Centroamérica y el Caribe, como Guatemala, Honduras o República Dominicana, la libra todavía se usa en mercados para vender frutas, verduras o granos.
 
-## La diferencia entre libra y kilo en números
+## Kilo y libra: la diferencia en números
 
 | Cantidad | En libras | En kilos |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Además, en varios países de Centroamérica y el Caribe, como Guatemala, Hondur
 | 10 libras | 10 lb | 4.54 kg |
 | 10 kilos | 22.05 lb | 10 kg |
 
-Fíjate en la última fila: 10 kilos son más del doble de 10 libras. Mientras más grande es la cantidad, más se nota la diferencia entre libra y kilo, y más importa no confundirlas.
+Fíjate en la última fila: 10 kilos son más del doble de 10 libras. Ahí se ve la diferencia entre libra y kilo con toda claridad. Mientras más grande es la cantidad, más se nota la diferencia entre libra y kilo, y más importa no confundirlas.
 
 ## ¿Cuál es mejor?
 
@@ -59,4 +59,4 @@ Ninguna es "mejor" en sí misma, pero el kilo tiene una gran ventaja: todo va de
 
 ## Cómo no confundirte nunca más
 
-Si te quedas con una sola idea, que sea esta: **un kilo es un poco más que dos libras**. Con eso puedes estimar casi cualquier cosa. Y cuando necesites el número exacto, usa el [convertidor de libras a kilos](/) o revisa [cuántas libras es un kilo](/cuantas-libras-es-un-kilo/) con todas sus fracciones.
+Si te quedas con una sola idea, que sea esta: **un kilo es un poco más que dos libras**. Con eso puedes estimar casi cualquier cosa. Y cuando necesites el número exacto, usa el [convertidor de libras a kilos](/) o revisa [cuántas libras tiene un kilo](/cuantas-libras-tiene-un-kilo/) y [cuántos kilos tiene una libra](/cuantos-kilos-tiene-una-libra/) con todas sus fracciones.

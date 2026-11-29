@@ -1,5 +1,5 @@
 ---
-title: "Cómo convertir libras a kilos de cabeza: 3 trucos que sí funcionan"
+title: "Cómo convertir libras a kilos de cabeza: 3 trucos fáciles"
 description: "Aprende a convertir libras a kilos sin calculadora con tres trucos fáciles: dividir entre 2.2, la mitad menos el 10 % y la regla del 45. Con ejemplos."
 keyword: "convertir libras a kilos"
 date: 2026-11-29
