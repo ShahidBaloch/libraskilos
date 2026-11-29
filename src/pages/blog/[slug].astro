@@ -26,7 +26,7 @@ const schema = {
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
   image: new URL('/og.webp', Astro.site).href,
-  author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, Astro.site).href },
+  author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, Astro.site).href, sameAs: AUTHOR.sameAs },
   publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: new URL('/logo.webp', Astro.site).href } },
   wordCount: words,
 };
@@ -45,7 +45,7 @@ const toc = headings.filter((h) => h.depth === 2);
     <Content />
     <aside class="card author-box" aria-label="Sobre el autor">
       <strong>Sobre el autor</strong>
-      <p><a href={AUTHOR.url} rel="author">{AUTHOR.name}</a>, {AUTHOR.role.toLowerCase()}, creó y mantiene {SITE_NAME}. Programa los convertidores, comprueba cada factor con las <a href="/acerca-de/#fuentes">fuentes oficiales</a> y corrige cualquier error que le reporten.</p>
+      <p><a href={AUTHOR.url} rel="author">{AUTHOR.name}</a>, {AUTHOR.role.toLowerCase()}, creó y mantiene {SITE_NAME}. Programa los convertidores, comprueba cada factor con las <a href="/acerca-de/#fuentes">fuentes oficiales</a> y corrige cualquier error que le reporten. Más sobre él en <a href={AUTHOR.website} rel="me noopener" target="_blank">muhammadshahid.dev</a>.</p>
     </aside>
   </article>
   {d.related.length > 0 && (

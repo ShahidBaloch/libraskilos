@@ -32,7 +32,7 @@ if (ogType === 'article' && !schema.some((x) => x['@type'] === 'BlogPosting')) {
     datePublished: new Date(CONTENT_UPDATED).toISOString(),
     dateModified: new Date(CONTENT_UPDATED).toISOString(),
     image: new URL('/og.webp', site).href,
-    author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, site).href },
+    author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, site).href, sameAs: AUTHOR.sameAs },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: new URL('/logo.webp', site).href } },
   });
 }

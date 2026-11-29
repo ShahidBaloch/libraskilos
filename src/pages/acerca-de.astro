@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE_NAME, AUTHOR } from '../lib/site';
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, Astro.site).href, worksFor: { '@type': 'Organization', name: SITE_NAME, url: new URL('/', Astro.site).href } };
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, Astro.site).href, sameAs: AUTHOR.sameAs, worksFor: { '@type': 'Organization', name: SITE_NAME, url: new URL('/', Astro.site).href } };
 ---
 <Base title={`Acerca de ${SITE_NAME}: quiénes somos y cómo calculamos`} description={`Qué es ${SITE_NAME}, cómo calculamos las conversiones y por qué puedes confiar en los resultados de nuestros convertidores.`} crumbs={[{ name: 'Acerca de', href: '/acerca-de/' }]} schema={[person]}>
   <h1>Acerca de {SITE_NAME}</h1>
@@ -37,7 +37,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: AUTH
   <p>El sitio es gratuito y puede mostrar publicidad o enlaces de afiliado para cubrir sus costos. Eso nunca cambia los resultados de los convertidores.</p>
 
   <h2 id="autor">Quién está detrás</h2>
-  <p><strong>{AUTHOR.name}</strong> es {AUTHOR.role.toLowerCase()} y el creador de {SITE_NAME}. Diseñó y programó los convertidores, las tablas y las calculadoras del sitio, y revisa que cada resultado coincida con las definiciones oficiales de las fuentes de arriba.</p>
+  <p><strong>{AUTHOR.name}</strong> es {AUTHOR.role.toLowerCase()} y el creador de {SITE_NAME}. Diseñó y programó los convertidores, las tablas y las calculadoras del sitio, y revisa que cada resultado coincida con las definiciones oficiales de las fuentes de arriba. Puedes conocer más sobre su trabajo en <a href={AUTHOR.website} rel="me noopener" target="_blank">muhammadshahid.dev</a>.</p>
 
   <h2>¿Encontraste un error o tienes una idea?</h2>
   <p>Escríbenos desde la página de <a href="/contacto/">contacto</a>. Si quieres empezar a usar las herramientas, prueba el <a href="/">convertidor de libras a kilos</a> o visita el <a href="/blog/">blog</a>.</p>
