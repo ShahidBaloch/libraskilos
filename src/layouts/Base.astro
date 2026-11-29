@@ -15,7 +15,8 @@ interface Props {
 const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website' } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
-const allCrumbs: Crumb[] = [{ name: 'Inicio', href: '/' }, ...crumbs];
+// "Inicio" is the home (/), so drop any crumb that points to / again (e.g. "Libras a kilos")
+const allCrumbs: Crumb[] = [{ name: 'Inicio', href: '/' }, ...crumbs.filter((c) => c.href !== '/')];
 const path = Astro.url.pathname;
 
 const ld: Record<string, unknown>[] = [...schema];
@@ -62,13 +63,10 @@ const nav = [
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang="es" href={canonical} />
-  <link rel="alternate" hreflang="x-default" href={canonical} />
   <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
   <meta name="theme-color" content="#0e7490" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.webp" />
-  <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:type" content={ogType} />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content={SITE_NAME} />

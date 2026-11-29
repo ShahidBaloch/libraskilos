@@ -7,7 +7,7 @@ import Faq from './Faq.astro';
 import { UNITS, unitName, valueSlug, isIndexable, kw, type Pair } from '../lib/units';
 import { buildValuePage, hubHref, singularKeyword } from '../lib/content';
 import { fmt } from '../lib/format';
-import { faqSchema, howToSchema } from '../lib/schema';
+import { faqSchema } from '../lib/schema';
 
 interface Props { pair: Pair; n: number }
 const { pair, n } = Astro.props;
@@ -23,10 +23,7 @@ const i = pair.values.indexOf(n);
 const prev = pair.values[i - 1];
 const next = pair.values[i + 1];
 
-const schema = [
-  faqSchema(p.faqs),
-  howToSchema(`Cómo convertir ${nText} ${unitName(pair.from, n)} a ${tu.plural}`, p.steps),
-];
+const schema = [faqSchema(p.faqs)];
 ---
 <Base
   title={p.title}

@@ -20,12 +20,12 @@ export default function LbOzConverter({ lb: lb0 = 7, oz: oz0 = 8 }: { lb?: numbe
       <div class="cv-row">
         <label class="cv-field">
           <span class="cv-label">Libras (lb)</span>
-          <input class="cv-input" type="text" inputMode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={lb} onInput={(e) => setLb((e.target as HTMLInputElement).value)} />
+          <input class="cv-input" type="text" inputmode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={lb} onInput={(e) => setLb((e.target as HTMLInputElement).value)} />
         </label>
         <span class="cv-eq" aria-hidden="true">+</span>
         <label class="cv-field">
           <span class="cv-label">Onzas (oz)</span>
-          <input class="cv-input" type="text" inputMode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={oz} onInput={(e) => setOz((e.target as HTMLInputElement).value)} />
+          <input class="cv-input" type="text" inputmode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={oz} onInput={(e) => setOz((e.target as HTMLInputElement).value)} />
         </label>
       </div>
       <div class="cv-result" aria-live="polite" aria-atomic="true">

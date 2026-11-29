@@ -49,12 +49,12 @@ const toc = headings.filter((h) => h.depth === 2);
     </aside>
   </article>
   {d.related.length > 0 && (
-    <aside>
+    <section>
       <h2>Herramientas relacionadas</h2>
       <nav class="pill-nav" aria-label="Herramientas relacionadas">
         {d.related.map((href) => <a href={href}>{href === '/' ? 'Convertidor de libras a kilos' : href.replace(/\//g, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}</a>)}
       </nav>
-    </aside>
+    </section>
   )}
   <h2>Sigue leyendo</h2>
   <ul class="grid-links">{others.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>

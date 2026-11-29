@@ -6,17 +6,11 @@ import { fmtSmart } from '../lib/format';
 
 const cats = Object.keys(CATEGORY_LABEL) as Category[];
 const byCat = cats.map((c) => ({ c, pairs: PAIRS.filter((p) => UNITS[p.from].category === c) })).filter((g) => g.pairs.length);
-const itemList = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  itemListElement: PAIRS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: new URL(hubHref(p), Astro.site).href })),
-};
 ---
 <Base
   title="Convertidor de unidades: peso, longitud y temperatura"
   description="Convertidor de unidades gratis: libras a kilos, pulgadas a cm, pies a metros, millas a km, galones a litros, onzas a ml, Fahrenheit a Celsius y más."
   crumbs={[{ name: 'Convertidores', href: '/convertidor-de-unidades/' }]}
-  schema={[itemList]}
 >
   <h1>Convertidor de unidades</h1>
   <p class="lead">Todas las conversiones entre el sistema de EE. UU. (libras, pulgadas, pies, millas, galones, °F) y el sistema métrico que usamos en México y el resto de Latinoamérica. Elige una conversión:</p>

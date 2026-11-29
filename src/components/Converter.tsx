@@ -79,7 +79,7 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
         <label class="cv-field">
           <span class="cv-label">{cap(fu.plural)} <abbr title={fu.plural}>({fu.symbol})</abbr></span>
           <input
-            class="cv-input" type="text" inputMode="decimal" autoComplete="off" enterKeyHint="done"
+            class="cv-input" type="text" inputmode="decimal" autoComplete="off" enterkeyhint="done"
             value={a} onInput={(e) => onA((e.target as HTMLInputElement).value)} onFocus={selectAll}
             aria-label={`Cantidad en ${fu.plural}`}
           />
@@ -94,7 +94,7 @@ export default function Converter({ from: f0, to: t0, initial = 1, decimals = 2,
         <label class="cv-field">
           <span class="cv-label">{cap(tu.plural)} <abbr title={tu.plural}>({tu.symbol})</abbr></span>
           <input
-            class="cv-input cv-out" type="text" inputMode="decimal" autoComplete="off" enterKeyHint="done"
+            class="cv-input cv-out" type="text" inputmode="decimal" autoComplete="off" enterkeyhint="done"
             value={b} onInput={(e) => onB((e.target as HTMLInputElement).value)} onFocus={selectAll}
             aria-label={`Cantidad en ${tu.plural}`}
           />

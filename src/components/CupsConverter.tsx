@@ -54,13 +54,13 @@ export default function CupsConverter() {
       <div class="cv-row" style="margin-top:10px">
         <label class="cv-field">
           <span class="cv-label">Cantidad ({m.plural})</span>
-          <input class="cv-input" type="text" inputMode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={shownQty}
+          <input class="cv-input" type="text" inputmode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={shownQty}
             onInput={(e) => { setQty((e.target as HTMLInputElement).value); setSrc('qty'); }} aria-label={`Cantidad en ${m.plural}`} />
         </label>
         <span class="cv-eq" aria-hidden="true">=</span>
         <label class="cv-field">
           <span class="cv-label">Gramos (g)</span>
-          <input class="cv-input cv-out" type="text" inputMode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={shownGrams}
+          <input class="cv-input cv-out" type="text" inputmode="decimal" onFocus={(e) => (e.target as HTMLInputElement).select()} value={shownGrams}
             onInput={(e) => { setGrams((e.target as HTMLInputElement).value); setSrc('grams'); }} aria-label="Cantidad en gramos" />
         </label>
       </div>

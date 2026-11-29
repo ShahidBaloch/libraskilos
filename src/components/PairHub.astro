@@ -8,7 +8,7 @@ import { PAIRS, PAIR_BY_SLUG, UNITS, convert, unitName, valueSlug, kw, type Pair
 import { fmt, fmtExact, fmtSmart } from '../lib/format';
 import { hubHref } from '../lib/content';
 import type { Faq as FaqT } from '../lib/content';
-import { appSchema, faqSchema, howToSchema, websiteSchema, orgSchema } from '../lib/schema';
+import { faqSchema, websiteSchema, orgSchema } from '../lib/schema';
 
 interface Props { pair: Pair; isHome?: boolean; extraFaqs?: FaqT[] }
 const { pair, isHome = false, extraFaqs = [] } = Astro.props;
@@ -38,11 +38,7 @@ const faqs: FaqT[] = [
   ...extraFaqs,
 ];
 
-const schema: Record<string, unknown>[] = [
-  appSchema(`Convertidor de ${kw(pair)}`, url, pair.description),
-  faqSchema(faqs),
-  howToSchema(`Cómo convertir ${kw(pair)}`, steps),
-];
+const schema: Record<string, unknown>[] = [faqSchema(faqs)];
 if (isHome) schema.push(websiteSchema(new URL('/', Astro.site).href), orgSchema(new URL('/', Astro.site).href));
 
 const boost = ['pies-a-cm', 'kilogramos-a-gramos', 'ml-a-onzas', 'cm-a-pulgadas', 'km-a-millas', 'millas-a-km', 'nm-a-libras-pie', 'onzas-a-ml', 'pies-a-metros', 'pulgadas-a-cm'].includes(pair.slug);

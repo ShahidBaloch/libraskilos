@@ -5,7 +5,7 @@ import CupsConverter from '../components/CupsConverter.tsx';
 import Faq from '../components/Faq.astro';
 import { INGREDIENTS, FRACTIONS } from '../lib/cups';
 import { fmt } from '../lib/format';
-import { faqSchema, appSchema } from '../lib/schema';
+import { faqSchema } from '../lib/schema';
 
 const faqs = [
   { q: '¿Cuántos gramos tiene una taza de harina?', a: 'Una taza de harina de trigo pesa unos <strong>125 gramos</strong> si la ciernes y nivelas. Si la aprietas, puede llegar a 150 g, por eso conviene pesarla.' },
@@ -15,13 +15,12 @@ const faqs = [
   { q: '¿Por qué una taza de harina y una de azúcar no pesan lo mismo?', a: 'Porque la taza mide volumen, no peso. Cada ingrediente tiene una densidad distinta: la harina es ligera y esponjosa; el azúcar, mucho más compacto.' },
   { q: '¿La taza mexicana es igual a la de Estados Unidos?', a: 'Casi. La taza de recetas de EE. UU. mide unos 240 ml, igual que la mayoría de tazas medidoras que se venden en México. Una taza de café cualquiera puede ser más grande o más chica, así que usa una taza medidora.' },
 ];
-const url = new URL('/tazas-a-gramos/', Astro.site).href;
 ---
 <Base
   title="Tazas a gramos: harina, azúcar, mantequilla y más"
   description="Tazas a gramos por ingrediente: 1 taza de harina = 125 g, de azúcar = 200 g, de mantequilla = 227 g. Convertidor y tabla para recetas de EE. UU."
   crumbs={[{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: 'Tazas a gramos', href: '/tazas-a-gramos/' }]}
-  schema={[appSchema('Convertidor de tazas a gramos', url, 'Convierte tazas, cucharadas y cucharaditas a gramos según el ingrediente.'), faqSchema(faqs)]}
+  schema={[faqSchema(faqs)]}
 >
   <h1>Tazas a gramos</h1>
   <p class="lead">Elige el ingrediente, escribe cuántas tazas, cucharadas o cucharaditas pide tu receta y obtén el peso en <strong>gramos</strong>. También funciona al revés: escribe los gramos y te dice cuántas tazas son.</p>
