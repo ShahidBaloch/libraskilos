@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME } from '../lib/site';
+import { SITE_NAME, AUTHOR } from '../lib/site';
 
 export interface Crumb { name: string; href: string }
 interface Props {
@@ -141,7 +141,7 @@ const nav = [
           </ul>
         </div>
       </div>
-      <p style="margin-top:1.2rem">© {new Date().getFullYear()} {SITE_NAME}. Conversiones basadas en el Sistema Internacional (1 lb = 0.45359237 kg exactos).</p>
+      <p style="margin-top:1.2rem">© {new Date().getFullYear()} {SITE_NAME} · Desarrollado por <a href={AUTHOR.url}>{AUTHOR.name}</a>. Conversiones basadas en el Sistema Internacional (1 lb = 0.45359237 kg exactos).</p>
     </div>
   </footer>
   <a href="#main" class="to-tool" id="to-tool" aria-label="Volver arriba">↑ <span>Arriba</span></a>

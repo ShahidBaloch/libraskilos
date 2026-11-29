@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { SITE_NAME } from '../../lib/site';
+import { SITE_NAME, AUTHOR } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -26,7 +26,7 @@ const schema = {
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
   image: new URL('/og.webp', Astro.site).href,
-  author: { '@type': 'Organization', name: `Equipo ${SITE_NAME}`, url: new URL('/acerca-de/', Astro.site).href },
+  author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, Astro.site).href },
   publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: new URL('/logo.webp', Astro.site).href } },
   wordCount: words,
 };
@@ -35,7 +35,7 @@ const toc = headings.filter((h) => h.depth === 2);
 <Base title={d.title} description={d.description} crumbs={[{ name: 'Blog', href: '/blog/' }, { name: d.title, href: `/blog/${post.id}/` }]} schema={[schema]} ogType="article">
   <article class="prose" data-kw={d.keyword}>
     <h1>{d.title}</h1>
-    <p class="updated">Por Equipo {SITE_NAME} · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time> · {minutes} min de lectura</p>
+    <p class="updated">Por <a href={AUTHOR.url} rel="author">{AUTHOR.name}</a> · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time> · {minutes} min de lectura</p>
     {toc.length > 2 && (
       <nav class="card toc" aria-label="Contenido del artículo">
         <strong>En este artículo</strong>
@@ -43,6 +43,10 @@ const toc = headings.filter((h) => h.depth === 2);
       </nav>
     )}
     <Content />
+    <aside class="card author-box" aria-label="Sobre el autor">
+      <strong>Sobre el autor</strong>
+      <p><a href={AUTHOR.url} rel="author">{AUTHOR.name}</a>, {AUTHOR.role.toLowerCase()}, creó y mantiene {SITE_NAME}. Programa los convertidores, comprueba cada factor con las <a href="/acerca-de/#fuentes">fuentes oficiales</a> y corrige cualquier error que le reporten.</p>
+    </aside>
   </article>
   {d.related.length > 0 && (
     <aside>

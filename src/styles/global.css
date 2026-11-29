@@ -225,3 +225,6 @@ td + td, th + th { white-space: nowrap; }
 /* Small helper link under the home converter */
 .alt-link { margin: -6px 0 14px; font-size: .97rem; }
 .sources { font-size: .9rem; color: var(--muted); }
+
+.author-box { margin-top: 2rem; }
+.author-box p { margin: .4rem 0 0; }
