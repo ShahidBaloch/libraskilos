@@ -33,7 +33,7 @@ const schema = {
   <div class="post-list">
     {posts.map((p) => (
       <article class="card">
-        <h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+        <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
         <p class="muted updated"><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></p>
         <p>{p.data.excerpt}</p>
         <a href={`/blog/${p.id}/`} aria-label={`Leer: ${p.data.title}`}>Leer artículo →</a>
