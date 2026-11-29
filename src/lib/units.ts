@@ -416,7 +416,15 @@ export const CATEGORY_LABEL: Record<Category, string> = {
  *  noindex, follow: still live, linked and useful, but kept out of the index and sitemap.
  *  Re-check in Search Console after ~3 months (Pages → "Crawled – currently not indexed"). */
 const INDEX_UP_TO: Record<string, number> = { 'libras-a-kilos': 300, 'kilos-a-libras': 150 };
+/** Pairs whose head term is too small (< ~5K/mo in the report, or absent) to spread demand across
+ *  individual numbers. Their hub stays indexed (it answers "1 X = Y"); their number pages are
+ *  noindex, follow — live, linked, out of the sitemap. Revisit with Search Console data. */
+const LOW_DEMAND_PAIRS = new Set([
+  'libras-a-onzas', 'onzas-a-libras', 'gramos-a-libras', 'libras-a-gramos',
+  'nm-a-libras-pie', 'kilogramos-a-gramos', 'gramos-a-kilos', 'ml-a-onzas',
+]);
 export function isIndexable(pair: Pair, n: number) {
+  if (LOW_DEMAND_PAIRS.has(pair.slug)) return false;
   const max = INDEX_UP_TO[pair.slug];
   if (max === undefined) return true;
   return n <= max || n % 5 === 0;
