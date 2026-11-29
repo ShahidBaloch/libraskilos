@@ -1,5 +1,5 @@
 ---
-title: "5 errores comunes al pasar de libras a kilos (y cómo evitarlos)"
+title: "5 errores comunes al pasar de libras a kilos"
 description: "Confundir la dirección, redondear de más o mezclar onzas con decimales: los errores más comunes al pasar de libras a kilos y cómo evitarlos con ejemplos."
 keyword: "libras a kilos"
 date: 2026-11-29

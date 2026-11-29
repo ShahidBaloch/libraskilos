@@ -4,6 +4,13 @@
 import { useState } from 'preact/hooks';
 import { INGREDIENTS, MEASURES } from '../lib/cups';
 import { fmt, parseInput } from '../lib/format';
+import CopyButton from './CopyButton';
+
+const CUP_SIZES = [
+  { ml: 240, label: 'Taza de EE. UU. (240 ml)' },
+  { ml: 236.6, label: 'Taza estándar de EE. UU. (236.6 ml)' },
+  { ml: 250, label: 'Taza métrica (250 ml)' },
+];
 
 export default function CupsConverter() {
   const [ing, setIng] = useState('harina');
@@ -11,10 +18,13 @@ export default function CupsConverter() {
   const [qty, setQty] = useState('1');
   const [grams, setGrams] = useState('');
   const [src, setSrc] = useState<'qty' | 'grams'>('qty');
+  const [cupMl, setCupMl] = useState(240);
 
   const g = INGREDIENTS.find((i) => i.id === ing)!.g;
   const m = MEASURES.find((x) => x.id === measure)!;
-  const per = g * m.cups; // grams per one unit of the chosen measure
+  // grams per one unit of the chosen measure; table values are for a 240 ml cup,
+  // spoons are fixed (15 ml / 5 ml) whatever the cup size
+  const per = measure === 'taza' ? g * (cupMl / 240) : g * m.cups;
 
   const q = parseInput(qty);
   const gr = parseInput(grams);
@@ -23,6 +33,7 @@ export default function CupsConverter() {
   const qn = parseInput(shownQty);
   const gn = parseInput(shownGrams);
   const name = INGREDIENTS.find((i) => i.id === ing)!.name.toLowerCase();
+  const line = qn !== null && gn !== null ? `${fmt(qn, 2)} ${qn === 1 ? m.name : m.plural} de ${name} = ${fmt(gn, 1)} g` : null;
 
   return (
     <div class="cv" role="group" aria-label="Convertidor de tazas a gramos">
@@ -54,9 +65,19 @@ export default function CupsConverter() {
         </label>
       </div>
       <div class="cv-result" aria-live="polite">
-        <output>{qn !== null && gn !== null ? `${fmt(qn, 2)} ${qn === 1 ? m.name : m.plural} de ${name} = ${fmt(gn, 1)} g` : 'Escribe una cantidad'}</output>
+        <output>{line ?? 'Escribe una cantidad'}</output>
+        <CopyButton text={line} />
       </div>
-      <div class="cv-tools"><span>Valores promedio: medida con cuchara y nivelada, taza de EE. UU. (≈240 ml).</span></div>
+      <div class="cv-tools">
+        {measure === 'taza' && (
+          <label class="cv-prec">Tamaño de taza
+            <select value={cupMl} onChange={(e) => setCupMl(Number((e.target as HTMLSelectElement).value))}>
+              {CUP_SIZES.map((c) => <option value={c.ml}>{c.label}</option>)}
+            </select>
+          </label>
+        )}
+        <span>Valores promedio, medidos con cuchara y nivelados.</span>
+      </div>
     </div>
   );
 }

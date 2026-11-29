@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import Converter from './Converter.tsx';
 import ConversionTable from './ConversionTable.astro';
 import Faq from './Faq.astro';
-import { UNITS, unitName, valueSlug, type Pair } from '../lib/units';
-import { buildValuePage, hubHref } from '../lib/content';
+import { UNITS, unitName, valueSlug, isIndexable, kw, type Pair } from '../lib/units';
+import { buildValuePage, hubHref, singularKeyword } from '../lib/content';
 import { fmt } from '../lib/format';
 import { faqSchema, howToSchema } from '../lib/schema';
 
@@ -16,6 +16,8 @@ const fu = UNITS[pair.from];
 const tu = UNITS[pair.to];
 const nText = fmt(n, 4);
 const keyName = p.h1.slice(nText.length + 1); // "libras a kilos"
+const pluralKw = kw(pair);
+const singularKw = singularKeyword(pair);
 const otherPopular = pair.popular.filter((v) => v !== n).slice(0, 14);
 const i = pair.values.indexOf(n);
 const prev = pair.values[i - 1];
@@ -31,6 +33,7 @@ const schema = [
   description={p.description}
   crumbs={[{ name: pair.h1, href: hubHref(pair) }, { name: p.h1, href: `/${valueSlug(pair, n)}/` }]}
   schema={schema}
+  noindex={!isIndexable(pair, n)}
 >
   <h1 id="tool-h">{p.h1}</h1>
 
@@ -73,7 +76,7 @@ const schema = [
 
   <h2>Otras conversiones populares</h2>
   <nav class="pill-nav" aria-label="Conversiones populares">
-    {otherPopular.map((v) => <a href={`/${valueSlug(pair, v)}/`}>{fmt(v)} {keyName}</a>)}
+    {otherPopular.map((v) => <a href={`/${valueSlug(pair, v)}/`}>{fmt(v)} {v === 1 ? singularKw : pluralKw}</a>)}
     <a href={hubHref(pair)}><strong>Convertidor de {keyName}</strong></a>
   </nav>
 </Base>

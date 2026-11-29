@@ -18,7 +18,7 @@ const faqs = [
 const url = new URL('/tazas-a-gramos/', Astro.site).href;
 ---
 <Base
-  title="Tazas a gramos: convertidor por ingrediente (harina, azúcar…)"
+  title="Tazas a gramos: harina, azúcar, mantequilla y más"
   description="Tazas a gramos por ingrediente: 1 taza de harina = 125 g, de azúcar = 200 g, de mantequilla = 227 g. Convertidor y tabla para recetas de EE. UU."
   crumbs={[{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: 'Tazas a gramos', href: '/tazas-a-gramos/' }]}
   schema={[appSchema('Convertidor de tazas a gramos', url, 'Convierte tazas, cucharadas y cucharaditas a gramos según el ingrediente.'), faqSchema(faqs)]}
@@ -36,6 +36,9 @@ const url = new URL('/tazas-a-gramos/', Astro.site).href;
     <tbody>{INGREDIENTS.map((i) => <tr><td>{i.name}{i.note && <small class="muted"> ({i.note})</small>}</td>{FRACTIONS.map((f) => <td>{fmt(i.g * f.cups, 0)} g</td>)}</tr>)}</tbody>
   </table></div>
   <p class="muted">Valores promedio para ingredientes medidos con cuchara y nivelados con un cuchillo. Pueden variar unos gramos según la marca y la humedad.</p>
+
+  <h2>¿Qué tamaño de taza usa tu receta?</h2>
+  <p>Las recetas de EE. UU. usan una taza de unos <strong>240 ml</strong> (la taza estándar mide exactamente 236.6 ml). Muchas recetas de México y Latinoamérica usan la <strong>taza métrica de 250 ml</strong>. Elige el tamaño en el convertidor: la diferencia es de un 4 %, poca para cocinar, pero se nota en repostería.</p>
 
   <h2>Cucharadas y cucharaditas</h2>
   <ul>

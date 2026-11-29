@@ -45,7 +45,7 @@ const schema: Record<string, unknown>[] = [
 ];
 if (isHome) schema.push(websiteSchema(new URL('/', Astro.site).href), orgSchema(new URL('/', Astro.site).href));
 
-const boost = ['kilogramos-a-gramos', 'ml-a-onzas', 'cm-a-pulgadas', 'km-a-millas', 'millas-a-km', 'nm-a-libras-pie', 'onzas-a-ml', 'pies-a-metros', 'pulgadas-a-cm'].includes(pair.slug);
+const boost = ['pies-a-cm', 'kilogramos-a-gramos', 'ml-a-onzas', 'cm-a-pulgadas', 'km-a-millas', 'millas-a-km', 'nm-a-libras-pie', 'onzas-a-ml', 'pies-a-metros', 'pulgadas-a-cm'].includes(pair.slug);
 const imperial = ['lb', 'oz', 'floz', 'in', 'ft', 'yd', 'mi', 'gal', 'f', 'lbft'].includes(pair.from);
 const bigList = pair.values.length > 120;
 const gridValues = bigList ? pair.popular : pair.values;
@@ -57,6 +57,7 @@ const metaDesc = pair.description;
 <Base title={pair.title} description={metaDesc} crumbs={isHome ? [] : [{ name: 'Convertidores', href: '/convertidor-de-unidades/' }, { name: pair.h1, href: hubHref(pair) }]} schema={schema}>
   <h1 id="tool-h">{isHome ? 'Convertidor de libras a kilos' : `Convertidor de ${kw(pair)}`}</h1>
   <Converter client:load from={pair.from} to={pair.to} initial={1} decimals={pair.decimals} popular={pair.popular.slice(0, 10)} swappable={isHome} headingId="tool-h" />
+  {isHome && <p class="alt-link">¿Necesitas lo contrario? <a href="/kilos-a-libras/"><strong>Convierte kilos a libras →</strong></a></p>}
 
   <p class="lead" set:html={pair.intro} />
 
@@ -75,6 +76,7 @@ const metaDesc = pair.description;
   <p><span class="formula">{pair.formula}</span></p>
   <ol class="steps">{steps.map((s) => <li set:html={s} />)}</ol>
   <p class="note"><strong>Truco rápido:</strong> {pair.trick}</p>
+  <p class="sources">Factores según las definiciones oficiales del NIST y el Sistema Internacional (BIPM). <a href="/acerca-de/#fuentes">Ver fuentes</a>.</p>
 
   <h2>Tabla de equivalencias: {fu.plural} y {tu.plural}</h2>
   <slot name="table">

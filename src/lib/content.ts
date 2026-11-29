@@ -215,12 +215,11 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
 
   // Spanish search phrasing: "cuánto es 25 libras en kilos", "cuántos kilos son 25 libras"
   const cuantos = tu.gender === 'f' ? 'cuántas' : 'cuántos';
-  const SING: Record<string, string> = { libras: 'libra', kilos: 'kilo', gramos: 'gramo', onzas: 'onza', pulgadas: 'pulgada', pies: 'pie', metros: 'metro', yardas: 'yarda', millas: 'milla', galones: 'galón', litros: 'litro', kilogramos: 'kilogramo' };
-  const kwFull = kw(pair);
-  const firstWord = kwFull.split(' ')[0];
-  const keyName = one && SING[firstWord] ? SING[firstWord] + kwFull.slice(firstWord.length) : kwFull; // "libras a kilos" / "libra a kilos"
+  const keyName = one ? singularKeyword(pair) : kw(pair); // "libras a kilos" / "libra a kilos"
 
-  const title = `${nText} ${keyName} = ${resultText} ${tu.symbol} | ¿Cuánto es ${nText} ${fu.symbol} en ${tu.symbol}?`;
+  const titleBase = `${nText} ${keyName} = ${resultText} ${tu.symbol}`;
+  const titleQ = ` | ¿Cuánto es ${nText} ${fu.symbol} en ${tu.symbol}?`;
+  const title = (titleBase + titleQ).length <= 60 ? titleBase + titleQ : (titleBase + ' | Convertidor').length <= 60 ? titleBase + ' | Convertidor' : titleBase;
   const h1 = `${nText} ${keyName}`;
   const descBase = `${nText} ${keyName}: ${nText} ${fromName} ${one ? 'es' : 'son'} ${resultText} ${toPlural} (${isExact ? `${exactText} ${tu.symbol} ${exactText === '1' ? 'exacto' : 'exactos'}` : `${exactText} ${tu.symbol} con más precisión`}).`;
   const tails = [' Fórmula, cálculo paso a paso, truco mental y tabla de valores cercanos.', ' Fórmula, cálculo paso a paso y tabla de valores cercanos.', ' Fórmula y tabla de valores cercanos.', ''];
@@ -343,6 +342,13 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
     n, result: r, resultText, exactText, exactName, isExact, title, h1, description, lead, intro, quick, steps, extras, contexts, faqs,
     nearby: nearbyValues(pair, n), reverseHref, reverseLabel,
   };
+}
+
+const SING: Record<string, string> = { libras: 'libra', kilos: 'kilo', gramos: 'gramo', onzas: 'onza', pulgadas: 'pulgada', pies: 'pie', metros: 'metro', yardas: 'yarda', millas: 'milla', galones: 'galón', litros: 'litro', kilogramos: 'kilogramo' };
+/** Keyword with a singular first unit, for the number 1: "libra a kilos". */
+export function singularKeyword(pair: Pair) {
+  const k = kw(pair); const w = k.split(' ')[0];
+  return SING[w] ? SING[w] + k.slice(w.length) : k;
 }
 
 export function hubHref(pair: Pair) {

@@ -132,6 +132,7 @@ const nav = [
           <h2>{SITE_NAME}</h2>
           <ul>
             <li><a href="/acerca-de/">Acerca de</a></li>
+            <li><a href="/acerca-de/#fuentes">Fuentes y método</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/contacto/">Contacto</a></li>
             <li><a href="/privacidad/">Privacidad</a></li>
@@ -149,8 +150,9 @@ const nav = [
       var b = document.getElementById('to-tool'), cv = document.querySelector('.cv');
       if (cv) { b.querySelector('span').textContent = 'Convertidor'; b.setAttribute('aria-label', 'Ir al convertidor'); }
       b.addEventListener('click', function (e) { e.preventDefault(); (cv || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }); var i = cv && cv.querySelector('input'); if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 400); });
-      var on = function () { var y = window.scrollY, past = cv ? cv.getBoundingClientRect().bottom < 0 : y > 1200; b.classList.toggle('show', past && y > 600); };
-      window.addEventListener('scroll', on, { passive: true }); on();
+      var target = cv;
+      if (!target) { target = document.createElement('div'); target.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1200px;pointer-events:none'; document.body.appendChild(target); }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var e = es[0]; b.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(target);
     })();
   </script>
 </body>

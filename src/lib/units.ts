@@ -408,6 +408,14 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   torque: 'Torque',
 };
 
+/** Index only values with search demand (report data): 1–100, multiples of 5, plus listed odd values.
+ *  Other value pages stay live for visitors but are noindex and left out of the sitemap. */
+const INDEX_EXTRA: Record<string, number[]> = { 'libras-a-kilos': [138, 168, 172, 365], 'kilos-a-libras': [] };
+export function isIndexable(pair: Pair, n: number) {
+  if (!(pair.slug in INDEX_EXTRA)) return true;
+  return n <= 100 || n % 5 === 0 || INDEX_EXTRA[pair.slug].includes(n);
+}
+
 export function valueSlug(pair: Pair, n: number) {
   return `${String(n).replace('.', '-')}-${pair.slug}`;
 }
