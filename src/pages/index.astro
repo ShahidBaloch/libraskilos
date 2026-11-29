@@ -3,6 +3,7 @@
 // canonical page for that query (no separate /libras-a-kilos/ duplicate).
 import PairHub from '../components/PairHub.astro';
 import ConversionTable from '../components/ConversionTable.astro';
+import LbOzConverter from '../components/LbOzConverter.tsx';
 import { PAIR_BY_SLUG } from '../lib/units';
 
 const pair = PAIR_BY_SLUG['libras-a-kilos'];
@@ -27,6 +28,11 @@ const extraFaqs = [
       <ConversionTable pair={pair} values={t2} caption="Libras a kilos de 55 a 300" capped />
     </div>
   </div>
+
+  <h2>Libras y onzas a kilos</h2>
+  <p>En EE. UU. muchas etiquetas no dicen "1.25 lb" sino <strong>1 lb 4 oz</strong>: pasa con la carne del súper, los paquetes de paquetería y el peso al nacer. Escribe las libras y las onzas por separado y obtén el total en kilos y gramos.</p>
+  <LbOzConverter client:visible lb={1} oz={4} />
+  <p class="muted">Recuerda: 1 libra tiene 16 onzas, así que 8 oz es media libra. Para el peso de un bebé tenemos una <a href="/libras-a-kilos-bebes/">tabla de peso al nacer en libras y onzas</a>.</p>
 
   <h2>¿Qué es una libra y qué es un kilo?</h2>
   <p>La <strong>libra (lb)</strong> es la unidad de peso del sistema anglosajón que se usa en Estados Unidos. El <strong>kilogramo (kg)</strong> es la unidad del Sistema Internacional que usan México, España y casi toda Latinoamérica. Desde el acuerdo internacional de 1959, una libra mide exactamente <strong>0.45359237 kg</strong>, así que la conversión siempre es la misma, compres en Houston, Monterrey o Madrid.</p>

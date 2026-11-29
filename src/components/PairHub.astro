@@ -32,7 +32,7 @@ const steps = isTemp
 
 const faqs: FaqT[] = [
   { q: `¿Cuánto es 1 ${fu.singular} en ${tu.plural}?`, a: isTemp ? `${fmtSmart(one, 2)} ${tu.symbol}. Para temperaturas no hay un factor fijo: usa ${pair.formula}.` : `1 ${fu.singular} equivale a ${fmtExact(one)} ${tu.plural}.` },
-  { q: `¿Cómo convertir ${fu.plural} a ${tu.plural}?`, a: isTemp ? `Usa la fórmula ${pair.formula}.` : `Multiplica los ${fu.plural} por ${fmtExact(one)}. Fórmula: ${pair.formula}.` },
+  { q: `¿Cómo convertir ${fu.plural} a ${tu.plural}?`, a: isTemp ? `Usa la fórmula ${pair.formula}.` : `Multiplica ${fu.gender === 'f' ? 'las' : 'los'} ${fu.plural} por ${fmtExact(one)}. Fórmula: ${pair.formula}.` },
   { q: `¿Hay un truco para calcularlo de cabeza?`, a: pair.trick },
   ...(rev ? [{ q: `¿Y para convertir ${tu.plural} a ${fu.plural}?`, a: `Haz la operación inversa o usa el <a href="${hubHref(rev)}">convertidor de ${kw(rev)}</a>.` }] : []),
   ...extraFaqs,
@@ -97,7 +97,7 @@ const metaDesc = pair.description;
   <ul>
     <li><strong>Revisa la unidad de origen.</strong> Confundir {fu.plural} con {tu.plural} es el error más común, y el resultado puede salir al revés sin que te des cuenta.</li>
     <li><strong>Redondea con criterio.</strong> Para el día a día {pair.decimals === 1 ? 'basta 1 decimal' : `bastan ${pair.decimals} decimales`}. Si es para trabajo técnico, médico o de laboratorio, usa el valor exacto.</li>
-    <li><strong>Comprueba las cuentas de cabeza.</strong> Los trucos rápidos son muy prácticos, pero tienen un margen de error de 1 a 5 %. Si el dato importa, confírmalo aquí.</li>
+    <li><strong>Comprueba las cuentas de cabeza.</strong> Los trucos rápidos son muy prácticos, pero tienen un margen de error del 1 al 5 %. Si el dato importa, confírmalo aquí.</li>
   </ul>
   <p>{imperial
     ? `Si alguna vez compraste algo en Estados Unidos o seguiste un tutorial en inglés, seguro te topaste con medidas en ${fu.plural}. En México y casi toda Latinoamérica pensamos en ${tu.plural}, así que esta es una conversión que hacemos más seguido de lo que creemos. Por eso la dejamos lo más simple posible: escribes el número y ya.`

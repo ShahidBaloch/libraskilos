@@ -36,7 +36,7 @@ const schema = [
 
   <div class="answer">
     <span class="big">{nText} {fu.symbol} = {p.resultText} {tu.symbol}</span>
-    <span class="exact">Valor exacto: {p.exactText} {p.exactName}</span>
+    <span class="exact">{p.isExact ? 'Valor exacto' : 'Con más decimales'}: {p.exactText} {p.exactName}</span>
   </div>
   {(prev !== undefined || next !== undefined) && (
     <nav class="pager" aria-label="Valores anterior y siguiente">

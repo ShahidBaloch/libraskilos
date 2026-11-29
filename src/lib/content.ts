@@ -13,6 +13,7 @@ export interface ValuePage {
   resultText: string;   // "11.34"
   exactText: string;    // "11.339809"
   exactName: string;    // unit name agreeing with exactText
+  isExact: boolean;     // exactText is the true value (not truncated)
   title: string;
   h1: string;
   description: string;
@@ -96,7 +97,7 @@ function lbToKgContexts(n: number, kg: number): string[] {
 function kgToLbContexts(n: number, lb: number): string[] {
   const out: string[] = [];
   const l = fmt(lb, 2);
-  if (n <= 5) out.push(`<strong>Bebés y cocina:</strong> ${n} ${unitName('kg', n)} equivale a ${lbAndOz(lb)}, la forma en que en EE. UU. se expresa el peso de un bebé o un paquete pequeño.`);
+  if (n <= 5) out.push(`<strong>Bebés y cocina:</strong> ${n} ${unitName('kg', n)} ${n === 1 ? 'equivale' : 'equivalen'} a ${lbAndOz(lb)}, la forma en que en EE. UU. se expresa el peso de un bebé o un paquete pequeño.`);
   const plates = [1, 2, 5, 10, 15, 20, 25];
   if (plates.includes(n)) out.push(`<strong>En el gimnasio:</strong> un disco de ${n} kg pesa ${l} lb.${n === 20 ? ' La barra olímpica de 20 kg equivale a 44.09 lb (casi la barra de 45 lb).' : ''}`);
   if (n === 23) out.push('<strong>Equipaje:</strong> 23 kg es el límite habitual de la maleta documentada; en libras son 50.71 lb, que las aerolíneas de EE. UU. redondean a 50 lb.');
@@ -179,7 +180,7 @@ const RULES: Record<string, Rule> = {
   },
   'onzas-a-ml': (n, r) => {
     const out: string[] = [];
-    if (n <= 9) out.push(`<strong>Biberón:</strong> ${n} ${n === 1 ? 'onza' : 'onzas'} de leche o fórmula son ${fmt(r, 0)} ml.`);
+    if (n <= 9) out.push(`<strong>Biberón:</strong> ${n} ${n === 1 ? 'onza' : 'onzas'} de leche o fórmula ${n === 1 ? 'equivale' : 'equivalen'} a ${fmt(r, 0)} ml.`);
     if (n === 12) out.push('Una <strong>lata de refresco</strong> de 12 oz contiene 355 ml.');
     if (n === 16) out.push('Un vaso o botella de 16 oz son 473 ml (una pinta de EE. UU.).');
     out.push(`${n} ${unitName('floz', n)} = ${fmt(r, 1)} ml = ${fmt(r / 1000, 3)} litros.`);
@@ -189,8 +190,9 @@ const RULES: Record<string, Rule> = {
 
 function genericContexts(pair: Pair, n: number, r: number): string[] {
   const from = unitName(pair.from, n);
-  const to = UNITS[pair.to].plural;
-  return [`${fmt(n, 4)} ${from} equivalen a ${fmtSmart(r, pair.decimals)} ${to}. Esta conversión se usa sobre todo en: ${pair.uses.join(', ')}.`];
+  const rText = fmtSmart(r, pair.decimals);
+  const to = rText === '1' ? UNITS[pair.to].singular : UNITS[pair.to].plural;
+  return [`${fmt(n, 4)} ${from} ${n === 1 ? 'equivale' : 'equivalen'} a ${rText} ${to}. Esta conversión se usa sobre todo en: ${pair.uses.join(', ')}.`];
 }
 
 // ---------- page builder ----------
@@ -203,6 +205,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const resultText = fmtSmart(r, pair.decimals);
   const exactText = fmtExact(r);
   const exactName = exactText === '1' ? tu.singular : tu.plural;
+  const isExact = Math.abs(Number(exactText.replace(/,/g, '')) - r) < 1e-9;
   const fromName = unitName(pair.from, n);
   const toPlural = fmtSmart(r, pair.decimals) === '1' ? tu.singular : tu.plural; // "1 kilo", "2 kilos"
   const isTemp = fu.category === 'temperatura';
@@ -212,11 +215,14 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
 
   // Spanish search phrasing: "cuánto es 25 libras en kilos", "cuántos kilos son 25 libras"
   const cuantos = tu.gender === 'f' ? 'cuántas' : 'cuántos';
-  const keyName = kw(pair); // "libras a kilos"
+  const SING: Record<string, string> = { libras: 'libra', kilos: 'kilo', gramos: 'gramo', onzas: 'onza', pulgadas: 'pulgada', pies: 'pie', metros: 'metro', yardas: 'yarda', millas: 'milla', galones: 'galón', litros: 'litro', kilogramos: 'kilogramo' };
+  const kwFull = kw(pair);
+  const firstWord = kwFull.split(' ')[0];
+  const keyName = one && SING[firstWord] ? SING[firstWord] + kwFull.slice(firstWord.length) : kwFull; // "libras a kilos" / "libra a kilos"
 
   const title = `${nText} ${keyName} = ${resultText} ${tu.symbol} | ¿Cuánto es ${nText} ${fu.symbol} en ${tu.symbol}?`;
   const h1 = `${nText} ${keyName}`;
-  const descBase = `${nText} ${keyName}: ${nText} ${fromName} ${one ? 'es' : 'son'} ${resultText} ${toPlural} (${exactText} ${tu.symbol} ${exactText === '1' ? 'exacto' : 'exactos'}).`;
+  const descBase = `${nText} ${keyName}: ${nText} ${fromName} ${one ? 'es' : 'son'} ${resultText} ${toPlural} (${isExact ? `${exactText} ${tu.symbol} ${exactText === '1' ? 'exacto' : 'exactos'}` : `${exactText} ${tu.symbol} con más precisión`}).`;
   const tails = [' Fórmula, cálculo paso a paso, truco mental y tabla de valores cercanos.', ' Fórmula, cálculo paso a paso y tabla de valores cercanos.', ' Fórmula y tabla de valores cercanos.', ''];
   const description = descBase + (tails.find((t) => (descBase + t).length <= 158) ?? '');
 
@@ -264,8 +270,9 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
       { label: 'Cálculo rápido (× 2.2)', value: `≈ ${fmt(n * 2.2, 1)} lb` },
     );
   } else {
-    extras.push({ label: 'Valor exacto', value: `${exactText} ${tu.symbol}` });
-    extras.push({ label: 'Redondeado', value: `${fmt(r, 0)} ${tu.symbol}` });
+    extras.push({ label: isExact ? 'Valor exacto' : 'Con más decimales', value: `${exactText} ${tu.symbol}` });
+    if (isTemp || Math.abs(r) >= 10) extras.push({ label: 'Redondeado', value: `${fmt(r, 0)} ${tu.symbol}` });
+    else extras.push({ label: 'Al revés', value: `1 ${tu.symbol} = ${fmtExact(convert(1, pair.to, pair.from))} ${fu.symbol}` });
   }
 
   const contexts = (RULES[pair.slug] ?? ((a, b) => genericContexts(pair, a, b)))(n, r);
@@ -282,15 +289,18 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   else {
     const f = convert(1, pair.from, pair.to);
     const rough = Number(f.toPrecision(f >= 1 && f < 10 ? 2 : 1));
-    approx = n * rough; how = `${nText} × ${fmt(rough, 6)} (el factor redondeado) da`;
+    approx = n * rough; how = rough === f ? `${nText} × ${fmt(rough, 6)} da` : `${nText} × ${fmt(rough, 6)} (el factor redondeado) da`;
   }
   const err = r === 0 ? 0 : Math.abs((approx - r) / r) * 100;
-  const quick = `Para comprobarlo de cabeza: ${how} <strong>≈ ${fmtSmart(approx, pair.decimals)} ${tu.symbol}</strong>. El valor real es ${resultText} ${tu.symbol}, así que el truco ${err < 0.5 ? 'acierta prácticamente de lleno' : `se desvía solo un ${fmt(err, 1)} %`}${err >= 6 ? '; sirve para estimar, pero para el dato final usa el resultado exacto' : ''}.`;
-  const lead = `<strong>${nText} ${fromName} = ${resultText} ${toPlural}</strong>. ${isTemp ? `Para calcularlo se usa ${pair.formula}.` : `Para calcularlo multiplica ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}, que es el valor de 1 ${fu.singular} en ${tu.plural}.`}`;
+  const off = isTemp ? `se aleja unos ${fmt(Math.abs(approx - r), 1)} ${tu.symbol}: sirve para estimar, pero para el dato final usa el resultado exacto` : err < 0.5 ? 'acierta prácticamente de lleno' : `se desvía solo un ${fmt(err, 1)} %${err >= 6 ? '; sirve para estimar, pero para el dato final usa el resultado exacto' : ''}`;
+  const quick = Math.abs(approx - r) < 1e-9
+    ? `Para comprobarlo de cabeza: ${how} <strong>exactamente ${resultText} ${tu.symbol}</strong>, el mismo resultado.`
+    : `Para comprobarlo de cabeza: ${how} <strong>≈ ${fmtSmart(approx, pair.decimals)} ${tu.symbol}</strong>. El valor real es ${resultText} ${tu.symbol}, así que el truco ${off}.`;
+  const lead = `<strong>${nText} ${fromName} = ${resultText} ${toPlural}</strong>. ${isTemp ? `Para calcularlo se usa ${pair.formula}.` : `Para calcularlo, multiplica ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}, que es el valor de 1 ${fu.singular} en ${tu.plural}.`}`;
 
   const nextVal = pair.values[idx + 1];
   const extraFaqs: Faq[] = [
-    { q: '¿El resultado es exacto?', a: `Sí. Usamos la definición oficial (${isTemp ? pair.formula : `1 ${fu.singular} = ${factorFull} ${tu.plural}`}). Mostramos ${resultText} ${tu.symbol} redondeado y ${exactText} ${tu.symbol} como valor exacto.` },
+    { q: '¿El resultado es exacto?', a: `Sí. Usamos la definición oficial (${isTemp ? pair.formula : `1 ${fu.singular} = ${factorFull} ${tu.plural}`}). Mostramos ${resultText} ${tu.symbol} redondeado y ${exactText} ${tu.symbol} como valor ${isExact ? 'exacto' : 'más preciso'}.` },
     nextVal !== undefined
       ? { q: `¿Y cuánto son ${fmt(nextVal, 4)} ${unitName(pair.from, nextVal)}?`, a: `${fmt(nextVal, 4)} ${unitName(pair.from, nextVal)} son ${fmtSmart(convert(nextVal, pair.from, pair.to), pair.decimals)} ${tu.symbol}. Lo tienes explicado en <a href="/${valueSlug(pair, nextVal)}/">${fmt(nextVal, 4)} ${keyName}</a>.` }
       : { q: '¿Puedo convertir cantidades con decimales?', a: `Sí. Escribe el número con punto o coma decimal en el convertidor (por ejemplo ${fmt(n + 0.5, 1)}) y verás el resultado al instante.` },
@@ -302,7 +312,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const faqs: Faq[] = [
     { q: `¿Cuánto es ${nText} ${fromName} en ${toPlural}?`, a: `${nText} ${fromName} ${one ? 'equivale' : 'equivalen'} a ${resultText} ${toPlural} (${exactText} ${tu.symbol}).` },
     { q: `¿${cuantos.charAt(0).toUpperCase() + cuantos.slice(1)} ${toPlural} ${one ? 'es' : 'son'} ${nText} ${fromName}?`, a: `Son ${resultText} ${toPlural}. ${isTemp ? `Se usa la fórmula ${pair.formula}.` : `Se obtiene multiplicando ${nText} por ${fmtExact(convert(1, pair.from, pair.to))}.`}` },
-    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.split(':')[0].replace(/\.$/, '')}. Aplicado a ${nText} te da unos ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.` },
+    { q: `¿Cómo convertir ${nText} ${fu.symbol} a ${tu.symbol} sin calculadora?`, a: `${pair.trick.replace(/\s*Ejemplo:[\s\S]*$/, '').split(':')[0].replace(/\.$/, '')}. ${Math.abs(approx - r) < 1e-9 ? `Aplicado a ${nText} te da exactamente ${resultText} ${tu.symbol}.` : `Aplicado a ${nText} te da unos ${fmtSmart(approx, pair.decimals)} ${tu.symbol}; el valor exacto es ${resultText} ${tu.symbol}.`}` },
   ];
   faqs.push(extraFaqs[idx % extraFaqs.length]);
   if (idx % 2 === 1) faqs.splice(1, 0, faqs.splice(2, 1)[0]); // vary question order
@@ -330,7 +340,7 @@ export function buildValuePage(pair: Pair, n: number): ValuePage {
   const intro = variants[idx % variants.length];
 
   return {
-    n, result: r, resultText, exactText, exactName, title, h1, description, lead, intro, quick, steps, extras, contexts, faqs,
+    n, result: r, resultText, exactText, exactName, isExact, title, h1, description, lead, intro, quick, steps, extras, contexts, faqs,
     nearby: nearbyValues(pair, n), reverseHref, reverseLabel,
   };
 }

@@ -22,8 +22,8 @@ const fractions = [
 ];
 const faqs = [
   { q: '¿Cuántos kilos tiene una libra?', a: 'Una libra tiene <strong>0.4536 kilos</strong> (0.45359237 kg exactamente), es decir, 453.6 gramos.' },
-  { q: '¿A cuánto equivale una libra en kilos?', a: 'Equivale a 0.45 kg redondeando. Es un poco menos de medio kilo: le faltan unos 46 gramos.' },
-  { q: '¿Media libra cuántos kilos es?', a: 'Media libra son 0.227 kg, o 227 gramos. Es la medida típica de una porción de carne para hamburguesa en EE. UU.' },
+  { q: '¿A cuánto equivale una libra en kilos?', a: 'Equivale a unos 0.45 kg. Es un poco menos de medio kilo: le faltan unos 46 gramos.' },
+  { q: '¿Cuántos kilos es media libra?', a: 'Media libra equivale a 0.227 kg, o 227 gramos. Y un cuarto de libra, 113 g: es la medida clásica de la carne de una hamburguesa en EE. UU.' },
   { q: '¿Una libra es lo mismo que medio kilo?', a: 'No exactamente. Medio kilo son 500 g y una libra 453.6 g. Si pides “medio kilo” y te dan una libra, te faltan 46 gramos.' },
   { q: '¿La libra de los mercados de Centroamérica pesa lo mismo?', a: 'Sí, hoy se usa la libra internacional de 453.6 g. La antigua libra castellana (unos 460 g) ya no es oficial, aunque a veces se mencione en recetas viejas.' },
   { q: '¿Y cuántas libras tiene un kilo?', a: 'Un kilo tiene 2.2046 libras. Lo explicamos en <a href="/cuantas-libras-tiene-un-kilo/">¿cuántas libras tiene un kilo?</a>' },
@@ -41,7 +41,7 @@ const faqs = [
     <span class="big">1 libra = 0.4536 kilos</span>
     <span class="exact">Exactamente 0.45359237 kg · 453.59 gramos</span>
   </div>
-  <p class="lead">Una libra tiene <strong>0.4536 kilos</strong>, o lo que es igual, <strong>453.6 gramos</strong>. Es un poco menos de medio kilo, así que si alguna vez te preguntaste cuántos kilos tiene una libra, la respuesta corta es "casi medio".</p>
+  <p class="lead">Una libra tiene <strong>0.4536 kilos</strong>, o lo que es igual, <strong>453.6 gramos</strong>. Es un poco menos de medio kilo, así que si alguna vez te preguntaste cuántos kilos tiene una libra, la respuesta corta es “casi medio kilo”.</p>
 
   <Converter client:load from="lb" to="kg" initial={1} decimals={4} swappable headingId="tool-h" />
 
@@ -61,13 +61,13 @@ const faqs = [
   </table></div>
 
   <h2>¿Por qué una libra no es medio kilo?</h2>
-  <p>Porque son unidades de sistemas distintos. El kilo pertenece al sistema métrico decimal y la libra al sistema anglosajón. Desde 1959 la libra internacional mide exactamente 0.45359237 kg. El redondeo "una libra es medio kilo" funciona para estimar, pero en compras grandes la diferencia se nota: 10 libras no son 5 kilos sino 4.54 kg.</p>
+  <p>Porque son unidades de sistemas distintos. El kilo pertenece al sistema métrico decimal y la libra al sistema anglosajón. Desde 1959 la libra internacional mide exactamente 0.45359237 kg. El redondeo “una libra es medio kilo” funciona para estimar, pero en compras grandes la diferencia se nota: 10 libras no son 5 kilos sino 4.54 kg.</p>
 
   <h2>Cuándo te sirve saberlo</h2>
   <ul>
     <li><strong>En el mercado:</strong> en Guatemala, Honduras o República Dominicana muchas frutas, granos y carnes se venden por libra.</li>
     <li><strong>En la cocina:</strong> las recetas de EE. UU. piden carne, mantequilla o harina por libra. Más en <a href="/libras-a-gramos/">libras a gramos</a>.</li>
-    <li><strong>En el gimnasio:</strong> un disco de 1 libra no existe, pero sí de 2.5 lb (1.13 kg). Mira la <a href="/mancuernas-libras-a-kilos/">tabla de mancuernas</a>.</li>
+    <li><strong>En el gimnasio:</strong> los discos pequeños más comunes son de 2.5 lb (1.13 kg) y de 5 lb (2.27 kg). Mira la <a href="/mancuernas-libras-a-kilos/">tabla de mancuernas</a>.</li>
   </ul>
 
   <p>Para cualquier otra cantidad usa el <a href="/">convertidor de libras a kilos</a> o consulta directamente <a href="/1-libras-a-kilos/">1 libra a kilos</a> paso a paso.</p>

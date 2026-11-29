@@ -1,13 +1,51 @@
 ---
+// 404 that still answers: a visitor who mistypes a URL like /7-5-libras-a-kilos/
+// gets the converter pre-filled with 7.5 lb (or a link to the right converter).
 import Base from '../layouts/Base.astro';
+import Converter from '../components/Converter.tsx';
+import { PAIRS } from '../lib/units';
+import { hubHref } from '../lib/content';
+
+const hubs = Object.fromEntries(PAIRS.map((p) => [p.slug, { href: hubHref(p), label: p.h1 }]));
 ---
-<Base title="Página no encontrada | KilosALibras" description="La página que buscas no existe." noindex>
-  <h1>Página no encontrada</h1>
-  <p class="lead">Esta página no existe o cambió de dirección. Prueba con:</p>
+<Base title="Página no encontrada | KilosALibras" description="La página que buscas no existe, pero puedes hacer tu conversión aquí mismo con el convertidor de libras a kilos." noindex>
+  <h1 id="tool-h">Página no encontrada</h1>
+  <p class="lead" id="nf-msg">Esta página no existe o cambió de dirección, pero puedes hacer tu conversión aquí mismo:</p>
+  <p id="nf-link" hidden></p>
+
+  <Converter client:load from="lb" to="kg" initial={1} decimals={2} swappable headingId="tool-h" />
+
+  <h2>Páginas más visitadas</h2>
   <ul class="grid-links">
     <li><a href="/">Libras a kilos</a></li>
     <li><a href="/kilos-a-libras/">Kilos a libras</a></li>
     <li><a href="/tabla-libras-a-kilos/">Tabla de libras a kilos</a></li>
+    <li><a href="/cuantas-libras-tiene-un-kilo/">¿Cuántas libras tiene un kilo?</a></li>
+    <li><a href="/tazas-a-gramos/">Tazas a gramos</a></li>
     <li><a href="/convertidor-de-unidades/">Todos los convertidores</a></li>
   </ul>
+
+  <script is:inline define:vars={{ hubs }}>
+    (function () {
+      var m = decodeURIComponent(location.pathname).match(/^\/(\d+(?:[-.,]\d+)?)-([a-z-]+?)\/?$/);
+      if (!m) return;
+      var n = m[1].replace(/[-,]/, '.'), slug = m[2], hub = hubs[slug];
+      if (!hub) return;
+      var msg = document.getElementById('nf-msg');
+      if (slug === 'libras-a-kilos' || slug === 'kilos-a-libras') {
+        msg.textContent = 'No tenemos una página para ' + n + ' ' + (slug === 'libras-a-kilos' ? 'libras' : 'kilos') + ', pero aquí tienes el resultado:';
+        var tries = 0;
+        (function fill() {
+          var cv = document.querySelector('.cv'), inp = cv && cv.querySelector('input');
+          if (!inp || !cv.closest('astro-island:not([ssr])')) { if (tries++ < 50) return setTimeout(fill, 60); return; }
+          if (slug === 'kilos-a-libras') cv.querySelector('.cv-swap').click();
+          setTimeout(function () { inp.value = n; inp.dispatchEvent(new Event('input', { bubbles: true })); }, 30);
+        })();
+      } else {
+        var p = document.getElementById('nf-link');
+        p.innerHTML = '<a class="pill-nav" href="' + hub.href + '"><strong>Convierte ' + n + ' en el convertidor de ' + hub.label.toLowerCase() + ' →</strong></a>';
+        p.hidden = false;
+      }
+    })();
+  </script>
 </Base>

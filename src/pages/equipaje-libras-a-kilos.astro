@@ -10,7 +10,7 @@ const lb = PAIR_BY_SLUG['libras-a-kilos'];
 const faqs = [
   { q: '¿50 libras cuántos kilos son para la maleta?', a: '50 libras son 22.68 kg. Las aerolíneas lo redondean a 23 kg, el límite habitual de la maleta documentada en clase económica.' },
   { q: '¿70 libras cuántos kilos son?', a: '70 libras son 31.75 kg, que se redondea a 32 kg: el máximo por pieza que aceptan casi todas las aerolíneas.' },
-  { q: '¿Cuánto puede pesar la maleta de mano?', a: 'Depende de la aerolínea: muchas permiten entre 7 y 10 kg (15 a 22 lb). Algunas aerolíneas de EE. UU. no pesan la maleta de mano, pero sí limitan su tamaño. Revisa siempre las condiciones de tu boleto.' },
+  { q: '¿Cuánto puede pesar la maleta de mano?', a: 'Depende de la aerolínea: muchas permiten entre 7 y 10 kg (de 15 a 22 lb). Algunas aerolíneas de EE. UU. no pesan la maleta de mano, pero sí limitan su tamaño. Revisa siempre las condiciones de tu boleto.' },
   { q: '¿Qué pasa si mi maleta pesa 52 libras?', a: '52 lb son 23.6 kg: supera el límite de 50 lb / 23 kg y la aerolínea puede cobrar sobrepeso. Pasa algo de peso a la maleta de mano o a otra maleta.' },
 ];
 ---
@@ -22,7 +22,7 @@ const faqs = [
   ogType="article"
 >
   <h1 id="tool-h">Equipaje: libras a kilos</h1>
-  <p class="lead">Las aerolíneas de EE. UU. expresan el límite de equipaje en <strong>libras</strong> y las de México, España y Latinoamérica en <strong>kilos</strong>. Estas son las equivalencias que importan antes de llegar al mostrador.</p>
+  <p class="lead">Las aerolíneas de EE. UU. expresan el límite de equipaje en <strong>libras</strong> y las de México, España y el resto de Latinoamérica en <strong>kilos</strong>. Estas son las equivalencias que importan antes de llegar al mostrador.</p>
   <p>Nos ha pasado a todos: haces la maleta con calma, la pesas en casa con una báscula que marca libras y luego, en el aeropuerto, el límite aparece en kilos. Con esta guía de libras a kilos para equipaje sabrás de antemano si tu maleta pasa o si toca sacar un par de cosas.</p>
 
   <Converter client:load from="lb" to="kg" initial={50} decimals={1} popular={[15, 22, 40, 50, 62, 70, 100]} headingId="tool-h" />
@@ -38,7 +38,7 @@ const faqs = [
       <tr><td>Máximo con cargo por sobrepeso (muchas aerolíneas)</td><td>100 lb</td><td>45 kg</td></tr>
     </tbody>
   </table></div>
-  <p class="muted">Los límites cambian según aerolínea, ruta y tarifa. Confirma siempre en el sitio de tu aerolínea.</p>
+  <p class="muted">Los límites cambian según aerolínea, ruta y tarifa. Confírmalo siempre en el sitio web de tu aerolínea.</p>
 
   <h2>Tabla de pesos de maleta</h2>
   <ConversionTable pair={lb} values={[20, 25, 30, 35, 40, 44, 45, 46, 48, 49, 50, 51, 52, 55, 60, 65, 70, 75, 80]} />
@@ -49,7 +49,7 @@ const faqs = [
   <ul>
     <li>Usa una <strong>báscula de equipaje</strong> digital: pesa en libras y kilos, y cuesta menos que un cargo por sobrepeso.</li>
     <li>Apunta a 48 lb (21.8 kg) para tener margen: las básculas de aeropuerto pueden variar.</li>
-    <li>Lleva lo más pesado (zapatos, libros, cargadores) en la maleta de mano si su peso no se controla.</li>
+    <li>Lleva lo más pesado (zapatos, libros, cargadores) en la maleta de mano si tu aerolínea no la pesa.</li>
   </ul>
 
   <Faq faqs={faqs} />

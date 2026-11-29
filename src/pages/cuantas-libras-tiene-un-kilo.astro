@@ -13,8 +13,8 @@ const faqs = [
   { q: '¿Cuántas libras tiene un kilo?', a: 'Un kilo tiene <strong>2.20462 libras</strong> (2.2046226218 lb exactamente).' },
   { q: '¿Un kilo son cuántas libras?', a: 'Son 2.2 libras redondeando, o 2 libras y 3.3 onzas si lo quieres en libras y onzas.' },
   { q: '¿Cuántas libras son medio kilo?', a: 'Medio kilo (500 g) son 1.10 libras, es decir, 1 libra y 1.6 onzas.' },
-  { q: '¿Un cuarto de kilo cuántas libras es?', a: '250 gramos son 0.55 libras, un poco más de media libra.' },
-  { q: '¿Por qué se dice que un kilo son 2.2 libras?', a: 'Es el redondeo de 2.20462. Para la vida diaria 2.2 es suficiente; el error es menor al 0.03 %.' },
+  { q: '¿Cuántas libras es un cuarto de kilo?', a: '250 gramos son 0.55 libras, un poco más de media libra.' },
+  { q: '¿Por qué se dice que un kilo son 2.2 libras?', a: 'Es el redondeo de 2.20462. Para la vida diaria 2.2 es suficiente; el error es inferior al 0.03 %.' },
   { q: '¿Y al revés, cuántos kilos tiene una libra?', a: 'Una libra tiene 0.4536 kilos (453.6 gramos). Lo explicamos en <a href="/cuantos-kilos-tiene-una-libra/">¿cuántos kilos tiene una libra?</a>' },
 ];
 ---
@@ -30,7 +30,7 @@ const faqs = [
     <span class="big">1 kilo = 2.2046 libras</span>
     <span class="exact">Exactamente 2.2046226218 lb · 1 libra = 0.4536 kg</span>
   </div>
-  <p class="lead">Un kilogramo tiene <strong>2.20462 libras</strong>. Dicho de otra forma: un kilo pesa un poco más que <strong>2 libras y 3 onzas</strong>. Si alguna vez te preguntaste por qué la báscula de EE. UU. marca "más", es porque cada kilo se convierte en 2.2 libras.</p>
+  <p class="lead">Un kilogramo tiene <strong>2.20462 libras</strong>. Dicho de otra forma: un kilo pesa un poco más que <strong>2 libras y 3 onzas</strong>. Si alguna vez te preguntaste por qué la báscula de EE. UU. marca “más”, es porque cada kilo se convierte en 2.2 libras.</p>
 
   <Converter client:load from="kg" to="lb" initial={1} decimals={4} swappable headingId="tool-h" />
 
@@ -49,7 +49,7 @@ const faqs = [
     </table>
   </div>
 
-  <p>Cuántas libras tiene un kilo es una de las dudas más comunes en el súper, en el gimnasio y al leer recetas de EE. UU. La respuesta práctica es "un poco más de 2 libras", y si quieres afinar, 2.2. En España lo verás buscado como "libras en un kilo"; en EE. UU., como "un kilo son cuántas libras" o "cuántas libras es un kilo". Es la misma pregunta y la misma respuesta.</p>
+  <p>Cuántas libras tiene un kilo es una de las dudas más comunes en el súper, en el gimnasio y al leer recetas de EE. UU. La respuesta práctica es “un poco más de 2 libras”, y si quieres afinar, 2.2. En España lo verás buscado como “libras en un kilo”; en EE. UU., como “un kilo son cuántas libras” o “cuántas libras es un kilo”. Es la misma pregunta y la misma respuesta.</p>
 
   <h2>De dónde sale el 2.2046</h2>
   <p>En 1959, Estados Unidos, Reino Unido y otros países firmaron el acuerdo de la <strong>libra internacional</strong>, que fijó su valor en exactamente 0.45359237 kg. Si divides 1 entre ese número obtienes 2.20462262… libras por kilo. Por eso todos los convertidores serios dan el mismo resultado.</p>
