@@ -29,6 +29,7 @@ Spanish-first converter site built from the niche report (29 Nov 2026).
 - Guides: peso corporal, mancuernas, equipaje, bebés, cuántas libras es un kilo.
 - Blog: Markdown posts in `src/content/blog/` (frontmatter: title, description, keyword, date, excerpt, related).
 - Trust pages: acerca-de, contacto, privacidad, terminos, descargo-de-responsabilidad.
+- `public/ga.js` (included from `src/layouts/Base.astro`): Google Analytics 4 (`G-8RBJ5B0DRH`), only on the production domain.
 
 ## Content rules
 - Focus-keyword density 0.45–0.95 % (exact phrase ÷ words in `<main>`); all pages were checked at build time.
