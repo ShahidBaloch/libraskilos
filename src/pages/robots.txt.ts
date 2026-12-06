@@ -1,6 +1,44 @@
 import type { APIRoute } from 'astro';
 
-export const GET: APIRoute = ({ site }) =>
-  new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap-index.xml', site).href}\n`, {
+// Allow search engines, ChatGPT/OpenAI and social link-preview bots; disallow everyone else.
+// Hard enforcement happens in the Cloudflare WAF rule "Block bots (allow search engines + ChatGPT)".
+const allowGroups: { comment: string; agents: string[] }[] = [
+  {
+    comment: 'Search engines',
+    agents: [
+      'Googlebot',
+      'Googlebot-Image',
+      'Googlebot-Mobile',
+      'Google-InspectionTool',
+      'AdsBot-Google',
+      'Mediapartners-Google',
+      'Bingbot',
+      'BingPreview',
+      'Slurp',
+      'DuckDuckBot',
+      'YandexBot',
+      'Applebot',
+      'Baiduspider',
+      'Yeti',
+      'Seznambot',
+      'Qwantbot',
+    ],
+  },
+  { comment: 'ChatGPT / OpenAI', agents: ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot'] },
+  {
+    comment: 'Social link previews',
+    agents: ['facebookexternalhit', 'WhatsApp', 'Twitterbot', 'TelegramBot', 'LinkedInBot', 'Slackbot'],
+  },
+];
+
+export const GET: APIRoute = ({ site }) => {
+  const groups = allowGroups
+    .map((g) => [`# ${g.comment}`, ...g.agents.map((a) => `User-agent: ${a}`), 'Allow: /'].join('\n'))
+    .join('\n\n');
+
+  const body = `${groups}\n\n# Everyone else\nUser-agent: *\nDisallow: /\n\nSitemap: ${new URL('/sitemap-index.xml', site).href}\n`;
+
+  return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
+};
