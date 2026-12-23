@@ -19,18 +19,23 @@ En las recetas de Estados Unidos, una taza (*cup*) equivale a unos **240 ml**. E
 
 ## Los ingredientes más comunes en gramos
 
-| Ingrediente | 1 taza | ½ taza | ¼ taza |
-| --- | --- | --- | --- |
-| Harina de trigo | 125 g | 63 g | 31 g |
-| Azúcar blanca | 200 g | 100 g | 50 g |
-| Azúcar morena (compactada) | 220 g | 110 g | 55 g |
-| Azúcar glass | 120 g | 60 g | 30 g |
-| Mantequilla | 227 g | 113 g | 57 g |
-| Arroz crudo | 190 g | 95 g | 48 g |
-| Avena en hojuelas | 90 g | 45 g | 23 g |
-| Cacao en polvo | 100 g | 50 g | 25 g |
-| Leche | 245 g | 123 g | 61 g |
-| Agua | 240 g | 120 g | 60 g |
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de ingredientes comunes de tazas a gramos">
+<table>
+<thead><tr><th scope="col">Ingrediente</th><th scope="col">1 taza</th><th scope="col">½ taza</th><th scope="col">¼ taza</th></tr></thead>
+<tbody>
+<tr><td>Harina de trigo</td><td>125 g</td><td>63 g</td><td>31 g</td></tr>
+<tr><td>Azúcar blanca</td><td>200 g</td><td>100 g</td><td>50 g</td></tr>
+<tr><td>Azúcar morena (compactada)</td><td>220 g</td><td>110 g</td><td>55 g</td></tr>
+<tr><td>Azúcar glass</td><td>120 g</td><td>60 g</td><td>30 g</td></tr>
+<tr><td>Mantequilla</td><td>227 g</td><td>113 g</td><td>57 g</td></tr>
+<tr><td>Arroz crudo</td><td>190 g</td><td>95 g</td><td>48 g</td></tr>
+<tr><td>Avena en hojuelas</td><td>90 g</td><td>45 g</td><td>23 g</td></tr>
+<tr><td>Cacao en polvo</td><td>100 g</td><td>50 g</td><td>25 g</td></tr>
+<tr><td>Leche</td><td>245 g</td><td>123 g</td><td>61 g</td></tr>
+<tr><td>Agua</td><td>240 g</td><td>120 g</td><td>60 g</td></tr>
+</tbody>
+</table>
+</div>
 
 Son valores promedio. La harina, por ejemplo, puede variar según cómo la midas: si la aprietas en la taza, pesa más. Por eso los reposteros profesionales prefieren la báscula, y muchas recetas estadounidenses recientes ya incluyen los gramos entre paréntesis.
 
@@ -49,13 +54,18 @@ Las recetas estadounidenses mezclan varias unidades. Estas son las más comunes:
 
 Casi todas las recetas de EE. UU. dan la temperatura en Fahrenheit. Estas son las más comunes:
 
-| Fahrenheit | Celsius (aprox.) | Para qué se usa |
-| --- | --- | --- |
-| 325 °F | 165 °C | Pasteles densos, cheesecake |
-| 350 °F | 180 °C | Galletas, la mayoría de pasteles |
-| 375 °F | 190 °C | Panes, muffins |
-| 400 °F | 200 °C | Verduras al horno |
-| 425 °F | 220 °C | Pizza, papas crujientes |
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de temperaturas de horno de Fahrenheit a Celsius">
+<table>
+<thead><tr><th scope="col">Fahrenheit</th><th scope="col">Celsius (aprox.)</th><th scope="col">Para qué se usa</th></tr></thead>
+<tbody>
+<tr><td>325 °F</td><td>165 °C</td><td>Pasteles densos, cheesecake</td></tr>
+<tr><td>350 °F</td><td>180 °C</td><td>Galletas, la mayoría de pasteles</td></tr>
+<tr><td>375 °F</td><td>190 °C</td><td>Panes, muffins</td></tr>
+<tr><td>400 °F</td><td>200 °C</td><td>Verduras al horno</td></tr>
+<tr><td>425 °F</td><td>220 °C</td><td>Pizza, papas crujientes</td></tr>
+</tbody>
+</table>
+</div>
 
 Si necesitas otra temperatura, usa el convertidor de [Fahrenheit a Celsius](/fahrenheit-a-celsius/).
 

@@ -55,8 +55,8 @@ const faqs = [
 
   <h2>Fracciones de libra en kilos</h2>
   <p>En mercados de Centroamérica y en recetas de EE. UU. es común pedir media libra o un cuarto de libra. Esta es su equivalencia:</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Cantidad</th><th>Onzas</th><th>Kilos</th><th>Gramos</th></tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de fracciones de libra a kilos y gramos"><table>
+    <thead><tr><th scope="col">Cantidad</th><th scope="col">Onzas</th><th scope="col">Kilos</th><th scope="col">Gramos</th></tr></thead>
     <tbody>{fractions.map((f) => <tr class={f.lb === 1 ? 'cur' : undefined}><td>{f.label}</td><td>{f.oz} oz</td><td>{fmt(f.lb * K, 3)} kg</td><td>{fmt(f.lb * K * 1000, 0)} g</td></tr>)}</tbody>
   </table></div>
 

@@ -3,14 +3,11 @@ import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import { PAIRS, valueSlug, isIndexable } from './src/lib/units.ts';
+import { getPageLastmod } from './src/lib/site.ts';
 
 // Set your real domain here (or SITE_URL env var) before deploying:
 // canonicals, Open Graph URLs, sitemap and robots.txt are built from it.
 const SITE = process.env.SITE_URL ?? 'https://kilosalibras.com';
-
-// Date the site content was last meaningfully updated. Bump it when you change
-// page content (not on every deploy) so <lastmod> stays truthful.
-const CONTENT_UPDATED = '2026-11-29';
 
 // Blog posts carry their own date / updated in frontmatter.
 const blogDates = Object.fromEntries(
@@ -40,7 +37,7 @@ export default defineConfig({
       },
       serialize(item) {
         const path = new URL(item.url).pathname;
-        item.lastmod = new Date(blogDates[path] ?? CONTENT_UPDATED).toISOString();
+        item.lastmod = new Date(blogDates[path] ?? getPageLastmod(path)).toISOString();
         delete item.changefreq;
         delete item.priority;
         return item;

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, AUTHOR, CONTENT_UPDATED } from '../lib/site';
+import { SITE_NAME, AUTHOR, CONTENT_UPDATED, getPageLastmod } from '../lib/site';
+import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED, isAdFreePath } from '../lib/ads';
 
 export interface Crumb { name: string; href: string }
 interface Props {
@@ -9,15 +10,18 @@ interface Props {
   crumbs?: Crumb[];          // excluding "Inicio"
   schema?: Record<string, unknown>[];
   noindex?: boolean;
+  is404?: boolean;
   ogType?: 'website' | 'article';
+  ogAlt?: string;
 }
 
-const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website' } = Astro.props;
+const { title, description, crumbs = [], schema = [], noindex = false, is404 = false, ogType = 'website', ogAlt } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 // "Inicio" is the home (/), so drop any crumb that points to / again (e.g. "Libras a kilos")
 const allCrumbs: Crumb[] = [{ name: 'Inicio', href: '/' }, ...crumbs.filter((c) => c.href !== '/')];
 const path = Astro.url.pathname;
+const showAds = ADSENSE_ENABLED && !isAdFreePath(path, noindex);
 
 const ld: Record<string, unknown>[] = [...schema];
 // Guides and question pages (ogType article) get Article schema; blog posts already carry BlogPosting.
@@ -31,7 +35,7 @@ if (ogType === 'article' && !schema.some((x) => x['@type'] === 'BlogPosting')) {
     mainEntityOfPage: canonical,
     inLanguage: 'es',
     datePublished: new Date(CONTENT_UPDATED).toISOString(),
-    dateModified: new Date(CONTENT_UPDATED).toISOString(),
+    dateModified: new Date(getPageLastmod(path)).toISOString(),
     image: new URL('/og.webp', site).href,
     author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, url: new URL(AUTHOR.url, site).href, sameAs: AUTHOR.sameAs },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: new URL('/logo.webp', site).href } },
@@ -60,10 +64,25 @@ const nav = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){dataLayer.push(arguments);};
+    window.__kalConsentDefaultSet = true;
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      region: ['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK','GB','CH'],
+      wait_for_update: 500
+    });
+  </script>
   <script is:inline async src="/ga.js"></script>
+  {showAds && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`} crossorigin="anonymous"></script>}
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!is404 && <link rel="canonical" href={canonical} />}
   <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
   <meta name="theme-color" content="#0e7490" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -78,7 +97,7 @@ const nav = [
   <meta property="og:image:type" content="image/webp" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Libras a kilos: 1 lb = 0.4536 kg" />
+  <meta property="og:image:alt" content={ogAlt ?? title} />
   <meta name="twitter:card" content="summary_large_image" />
   {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />}
 </head>

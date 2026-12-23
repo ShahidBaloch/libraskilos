@@ -30,8 +30,8 @@ const faqs = [
   <p>Pasar de tazas a gramos no tiene un número único, porque una taza mide volumen y cada ingrediente pesa distinto. Una taza de harina pesa 125 g, pero una de miel, 340 g. Por eso este convertidor de tazas a gramos te pide primero qué estás midiendo.</p>
 
   <h2>Tabla de tazas a gramos por ingrediente</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Ingrediente</th>{FRACTIONS.map((f) => <th>{f.label}</th>)}</tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de tazas a gramos por ingrediente"><table>
+    <thead><tr><th scope="col">Ingrediente</th>{FRACTIONS.map((f) => <th scope="col">{f.label}</th>)}</tr></thead>
     <tbody>{INGREDIENTS.map((i) => <tr><td>{i.name}{i.note && <small class="muted"> ({i.note})</small>}</td>{FRACTIONS.map((f) => <td>{fmt(i.g * f.cups, 0)} g</td>)}</tr>)}</tbody>
   </table></div>
   <p class="muted">Valores promedio para ingredientes medidos con cuchara y nivelados con un cuchillo. Pueden variar unos gramos según la marca y la humedad.</p>

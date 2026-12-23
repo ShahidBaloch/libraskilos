@@ -2,32 +2,39 @@
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, SITE_NAME } from '../lib/site';
 ---
-<Base title={`Política de privacidad | ${SITE_NAME}`} description={`Cómo ${SITE_NAME} trata tus datos: los cálculos se hacen en tu navegador y no pedimos registro. Cookies, anuncios y tus derechos.`} crumbs={[{ name: 'Privacidad', href: '/privacidad/' }]}>
+<Base
+  title={`Política de privacidad | ${SITE_NAME}`}
+  description={`Cómo ${SITE_NAME} trata tus datos: conversiones locales en tu navegador, Google Analytics 4, Google AdSense, Consent Mode v2 y tus derechos.`}
+  crumbs={[{ name: 'Privacidad', href: '/privacidad/' }]}
+>
   <h1>Política de privacidad</h1>
-  <p class="updated">Última actualización: 29 de noviembre de 2026</p>
-  <p class="lead">En {SITE_NAME} respetamos tu privacidad. Esta política explica, sin letra chiquita, qué datos se recogen cuando usas el sitio y para qué.</p>
+  <p class="updated">Última actualización: 23 de diciembre de 2026</p>
+  <p class="lead">En {SITE_NAME} respetamos tu privacidad. Esta política explica, sin letra chiquita, qué datos se procesan cuando usas el sitio, qué servicios de terceros están activos y cómo puedes ejercer tus derechos.</p>
 
   <h2>Datos que escribes en los convertidores</h2>
-  <p>Los números que escribes se procesan solo en tu navegador. No se envían a nuestros servidores ni se guardan. No necesitas crear una cuenta para usar ninguna herramienta.</p>
+  <p>Los números que escribes en las calculadoras y tablas se procesan únicamente en tu navegador. No se envían a nuestros servidores ni se almacenan. No pedimos registro ni cuenta de usuario para usar ninguna herramienta.</p>
 
-  <h2>Datos técnicos</h2>
-  <p>Como cualquier sitio web, nuestro proveedor de alojamiento (Cloudflare) puede registrar datos técnicos de cada visita, como la dirección IP, el navegador y la página solicitada, para entregar el sitio y protegerlo contra abusos. No usamos estos datos para identificarte.</p>
+  <h2>Datos técnicos y alojamiento</h2>
+  <p>Nuestro proveedor de alojamiento y seguridad (Cloudflare) puede registrar datos técnicos de cada solicitud, como la dirección IP, el tipo de navegador, el país aproximado y la página visitada, para entregar el sitio con rapidez y protegerlo contra tráfico automatizado abusivo. No usamos estos registros para identificarte personalmente.</p>
 
-  <h2>Cookies, analítica y publicidad</h2>
-  <p>Podemos usar servicios de terceros, como Google AdSense o Google Analytics, que utilizan cookies para mostrar anuncios relevantes y medir visitas de forma agregada. Google utiliza cookies para mostrar anuncios basados en tus visitas anteriores a este y otros sitios. Puedes desactivar la publicidad personalizada en la <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">configuración de anuncios de Google</a> y bloquear o borrar cookies desde tu navegador.</p>
+  <h2>Analítica web (Google Analytics 4)</h2>
+  <p>En el dominio en producción (<code>kilosalibras.com</code>) utilizamos <strong>Google Analytics 4</strong> (<code>G-8RBJ5B0DRH</code>) para medir visitas y rendimiento de forma agregada, como qué páginas se consultan más y desde qué dispositivos. Google Analytics no se carga en entornos locales ni de vista previa. Los datos agregados se conservan según la configuración estándar de retención de Google Analytics. Puedes inhabilitar el seguimiento en cualquier navegador instalando el <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener noreferrer" target="_blank">complemento de inhabilitación de Google Analytics</a> o bloqueando cookies desde la configuración de tu navegador.</p>
 
-  <h2>Enlaces de afiliado</h2>
-  <p>Algunas páginas pueden incluir enlaces a tiendas (por ejemplo, básculas o mancuernas). Si compras a través de ellos podemos recibir una comisión, sin costo adicional para ti. La tienda aplica su propia política de privacidad.</p>
+  <h2>Publicidad (Google AdSense)</h2>
+  <p>Utilizamos <strong>Google AdSense</strong> (<code>ca-pub-1493183147218727</code>) para mostrar anuncios en las páginas de herramientas, tablas y artículos. Las páginas legales, de contacto y de error permanecen libres de anuncios. Google y sus socios publicitarios pueden usar cookies o identificadores similares para mostrar anuncios personalizados o no personalizados según tus visitas anteriores a este u otros sitios. Puedes gestionar o desactivar la publicidad personalizada en la <a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">configuración de anuncios de Google</a>.</p>
+
+  <h2>Consentimiento en el EEE, Reino Unido y Suiza (Consent Mode v2)</h2>
+  <p>Para las personas que visitan el sitio desde el Espacio Económico Europeo (EEE), Reino Unido o Suiza, aplicamos <strong>Google Consent Mode v2</strong> con el almacenamiento de analítica y publicidad denegado por defecto (<code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code> y <code>ad_personalization</code>) hasta que otorgues tu consentimiento mediante la plataforma de gestión de consentimiento correspondiente. También puedes cambiar o revocar tu elección en cualquier momento borrando las cookies de tu navegador.</p>
 
   <h2>Correos que nos envías</h2>
-  <p>Si nos escribes, usamos tu dirección solo para responderte. No la vendemos, no la compartimos y no te agregamos a listas de correo.</p>
+  <p>Si nos escribes por correo electrónico, usamos tu dirección únicamente para leer tu consulta y responderte. No vendemos tu correo, no lo cedemos a terceros y no te suscribimos a boletines.</p>
 
   <h2>Menores de edad</h2>
-  <p>El sitio es de uso general y no recoge a sabiendas datos personales de menores.</p>
+  <p>Este sitio es de uso educativo y general, y no recopila a sabiendas datos personales de menores de edad.</p>
 
-  <h2>Tus derechos</h2>
-  <p>Puedes pedirnos en cualquier momento que te digamos qué datos tuyos tenemos (normalmente solo un correo, si nos escribiste) o que los borremos.</p>
+  <h2>Tus derechos (RGPD, Reino Unido, Suiza y CCPA/CPRA)</h2>
+  <p>Según tu lugar de residencia (incluidos el RGPD en el EEE, UK GDPR, la legislación suiza y la CCPA/CPRA en California), tienes derecho a solicitar acceso, rectificación o eliminación de cualquier dato personal que nos hayas enviado directamente (por ejemplo, un correo electrónico), así como a oponerte o limitar ciertos tratamientos y a desactivar cookies publicitarias mediante los enlaces de arriba y los controles de tu navegador.</p>
 
   <h2>Cambios y contacto</h2>
-  <p>Si esta política cambia, actualizaremos la fecha de arriba. Para cualquier duda escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Consulta también los <a href="/terminos/">términos de uso</a>.</p>
+  <p>Si esta política cambia, actualizaremos la fecha indicada al inicio de la página. Para ejercer tus derechos o resolver cualquier duda escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Consulta también los <a href="/terminos/">términos de uso</a> y el <a href="/descargo-de-responsabilidad/">descargo de responsabilidad</a>.</p>
 </Base>

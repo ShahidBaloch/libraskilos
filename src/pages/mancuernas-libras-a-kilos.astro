@@ -38,29 +38,40 @@ const lifts = [135, 225, 315, 405, 495];
   <Converter client:load from="lb" to="kg" initial={45} decimals={2} popular={[5, 10, 15, 20, 25, 35, 45, 135, 225]} headingId="tool-h" />
 
   <h2>Mancuernas: libras a kilos</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Mancuerna</th><th>Kilos (1 pieza)</th><th>Par</th></tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de mancuernas de libras a kilos"><table>
+    <thead><tr><th scope="col">Mancuerna</th><th scope="col">Kilos (1 pieza)</th><th scope="col">Par</th></tr></thead>
     <tbody>{dumbbells.map((d) => <tr><td><a href={`/${valueSlug(lb, d)}/`}>{d} lb</a></td><td>{fmt(d * K, 2)} kg</td><td>{fmt(d * 2 * K, 2)} kg</td></tr>)}</tbody>
   </table></div>
 
+  <h2>Cómo entender los saltos del rack en libras frente a kilos</h2>
+  <p>En los racks comerciales con equipo en libras, las mancuernas ligeras suelen subir de 2.5 en 2.5 lb (saltos de 1.13 kg) hasta las 20 lb (9.07 kg), y a partir de ahí avanzan de 5 en 5 lb. Cada salto de 5 lb equivale a <strong>2.27 kg por mano</strong>, es decir, 4.54 kg si sumas el par. En gimnasios con mancuernas métricas los saltos típicos son de 2 kg o 2.5 kg por pieza. Esa diferencia explica por qué, al cambiar de gimnasio, una mancuerna de 35 lb (15.88 kg) se siente ligeramente más liviana que una de 16 kg, mientras que una de 50 lb (22.68 kg) pesa casi igual que una de 22.5 kg.</p>
+
+  <h2>Peso por mancuerna o peso total del par</h2>
+  <p>Un error muy común al registrar entrenamientos en una aplicación es mezclar el peso de una sola mancuerna con la carga total. En ejercicios bilaterales como press de pecho, remo con dos mancuernas o sentadilla búlgara sosteniendo dos piezas, anota siempre si registraste <strong>por mano</strong> o <strong>el par completo</strong>. Por ejemplo, dos mancuernas de 20 lb suman 40 lb (18.14 kg), dos de 35 lb suman 70 lb (31.75 kg) y dos de 50 lb alcanzan 100 lb (45.36 kg). Para movimientos de aislamiento como elevaciones laterales o curl de bíceps, un salto de 5 lb (2.27 kg) puede representar más de un 15 % de aumento: antes de subir de mancuerna, añade dos o tres repeticiones limpias con el peso actual o utiliza microdiscos.</p>
+
   <h2>Discos (placas) de libras a kilos</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Disco</th><th>Kilos</th><th>Equivalente métrico más cercano</th></tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de discos de gimnasio de libras a kilos"><table>
+    <thead><tr><th scope="col">Disco</th><th scope="col">Kilos</th><th scope="col">Equivalente métrico más cercano</th></tr></thead>
     <tbody>{plates.map((p) => <tr><td>{fmt(p, 1)} lb</td><td>{fmt(p * K, 2)} kg</td><td>{p === 2.5 ? '1.25 kg' : p === 5 ? '2.5 kg' : p === 10 ? '5 kg' : p === 25 ? '10 kg' : p === 35 ? '15 kg' : '20 kg'}</td></tr>)}</tbody>
   </table></div>
 
   <h2>Barras de gimnasio</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Barra</th><th>Libras</th><th>Kilos</th></tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de barras de gimnasio en libras y kilos"><table>
+    <thead><tr><th scope="col">Barra</th><th scope="col">Libras</th><th scope="col">Kilos</th></tr></thead>
     <tbody>{bars.map((b) => <tr><td>{b.name}</td><td>{b.lb} lb</td><td>{fmt(b.lb * K, 2)} kg</td></tr>)}</tbody>
   </table></div>
   <p class="muted">Los pesos de barras Z, rectas y hexagonales varían según el fabricante; revisa la etiqueta de la tuya.</p>
 
+  <h2>Tolerancia real en discos y diferencia entre barras de 45 lb y 20 kg</h2>
+  <p>La barra olímpica estándar de 45 lb pesa <strong>20.41 kg</strong>, apenas 410 gramos más que una barra olímpica métrica de 20 kg. En levantamientos con varios discos esa diferencia se suma a la de las placas: una barra de 45 lb con un disco de 45 lb por lado marca 135 lb (61.23 kg), frente a 60 kg en equipo métrico; con dos discos de 45 lb por lado llegas a 225 lb (102.06 kg), frente a 100 kg métricos. Además, los discos económicos de hierro fundido o recubiertos de caucho suelen tener tolerancias de fabricación de entre 2 % y 5 %, por lo que un disco etiquetado como 45 lb puede pesar entre 43.5 y 46.5 lb reales. Solo los discos calibrados de competencia garantizan precisión al gramo.</p>
+
   <h2>Pesos típicos en barra (con discos de 45 lb)</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Carga</th><th>Discos por lado</th><th>Kilos</th></tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de pesos típicos en barra de 45 libras"><table>
+    <thead><tr><th scope="col">Carga</th><th scope="col">Discos por lado</th><th scope="col">Kilos</th></tr></thead>
     <tbody>{lifts.map((t) => <tr><td>{t} lb</td><td>{(t - 45) / 90} × 45 lb</td><td>{fmt(t * K, 1)} kg</td></tr>)}</tbody>
   </table></div>
+
+  <p>Si necesitas calcular otras cargas de entrenamiento o llevar control de tu peso corporal, usa la <a href="/tabla-libras-a-kilos/">tabla completa de libras a kilos</a>, el <a href="/kilos-a-libras/">convertidor de kilos a libras</a> o la guía de <a href="/peso-corporal-libras-a-kilos/">peso corporal de libras a kilos</a>.</p>
 
   <Faq faqs={faqs} />
 </Base>

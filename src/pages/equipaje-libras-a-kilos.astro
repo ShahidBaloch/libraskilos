@@ -28,8 +28,8 @@ const faqs = [
   <Converter client:load from="lb" to="kg" initial={50} decimals={1} popular={[15, 22, 40, 50, 62, 70, 100]} headingId="tool-h" />
 
   <h2>Límites de equipaje más comunes</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Tipo</th><th>Libras</th><th>Kilos</th></tr></thead>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de límites de equipaje en libras y kilos"><table>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Libras</th><th scope="col">Kilos</th></tr></thead>
     <tbody>
       <tr><td>Artículo personal / mochila</td><td>~ 10–15 lb</td><td>~ 4.5–7 kg</td></tr>
       <tr><td>Maleta de mano (varía)</td><td>15–22 lb</td><td>7–10 kg</td></tr>

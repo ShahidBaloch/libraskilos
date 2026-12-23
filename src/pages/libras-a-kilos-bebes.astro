@@ -27,15 +27,26 @@ const faqs = [
 
   <LbOzConverter client:load lb={7} oz={8} />
 
+  <h2>Cómo convertir libras y onzas a kilos paso a paso</h2>
+  <p>En el sistema imperial una libra se divide en <strong>16 onzas</strong>, no en 10. Por eso, escribir 7 lb 8 oz como 7.8 lb es un error frecuente que infla el peso real: 8 onzas equivalen exactamente a media libra (0.50 lb), así que 7 lb 8 oz corresponden a 7.5 lb. Para convertir cualquier registro sin equivocarte, multiplica las libras por <strong>0.45359237</strong>, multiplica las onzas por <strong>0.02834952</strong> (28.35 gramos por onza) y suma ambos resultados.</p>
+  <ol class="steps">
+    <li><strong>Ejemplo 1 (7 lb 8 oz):</strong> 7 × 0.45359237 = 3.175 kg y 8 × 0.02834952 = 0.227 kg. La suma da <strong>3.40 kg</strong> (3,402 gramos).</li>
+    <li><strong>Ejemplo 2 (6 lb 12 oz):</strong> 6 × 0.45359237 = 2.722 kg y 12 × 0.02834952 = 0.340 kg. La suma da <strong>3.06 kg</strong> (3,062 gramos).</li>
+    <li><strong>Ejemplo 3 (8 lb 4 oz):</strong> 8 × 0.45359237 = 3.629 kg y 4 × 0.02834952 = 0.113 kg. La suma da <strong>3.74 kg</strong> (3,742 gramos).</li>
+  </ol>
+
+  <h2>Cómo se registra el peso en la cartilla pediátrica y el redondeo</h2>
+  <p>En hospitales de México, América Latina y España, el peso del recién nacido se anota en gramos (por ejemplo, 3,400 g) o en kilos con dos decimales (3.40 kg). Las básculas pediátricas suelen medir en incrementos de 5 o 10 gramos, por lo que redondear el resultado a la decena de gramos más cercana o a dos decimales en kilos (0.01 kg) coincide con la precisión habitual del consultorio. Cuando lleves el resumen de alta de un hospital estadounidense a tu pediatra, conviene entregarle la cifra original en libras y onzas junto con la equivalencia en gramos para que la curva de percentiles quede bien documentada desde el primer control.</p>
+
   <h2>Tabla de peso al nacer: libras y onzas a kilos</h2>
-  <div class="tbl-wrap capped" tabindex="0" role="region" aria-label="Tabla de peso al nacer"><table>
-    <thead><tr><th>Libras y onzas</th><th>Kilos</th><th>Gramos</th></tr></thead>
+  <div class="tbl-wrap capped" tabindex="0" role="region" aria-label="Tabla de peso al nacer de libras y onzas a kilos"><table>
+    <thead><tr><th scope="col">Libras y onzas</th><th scope="col">Kilos</th><th scope="col">Gramos</th></tr></thead>
     <tbody>{rows.map((r) => <tr><td>{r.lb} lb {r.oz} oz</td><td>{fmt(g(r.lb, r.oz) / 1000, 2)} kg</td><td>{fmt(g(r.lb, r.oz), 0)} g</td></tr>)}</tbody>
   </table></div>
 
-  <p class="note">Esta herramienta solo convierte unidades. Cualquier duda sobre el peso o crecimiento de tu bebé debe resolverla tu pediatra.</p>
+  <p class="note">Esta herramienta solo realiza conversiones matemáticas de unidades. Cada bebé tiene su propio ritmo según semanas de gestación, talla y alimentación; consulta siempre a tu pediatra ante cualquier duda sobre el peso o el crecimiento.</p>
 
-  <p>Para pesos sin onzas usa el <a href="/">convertidor de libras a kilos</a>, o mira directamente <a href="/7-libras-a-kilos/">7 libras a kilos</a> y <a href="/8-libras-a-kilos/">8 libras a kilos</a>. Para pasar onzas solas, usa <a href="/onzas-a-gramos/">onzas a gramos</a>.</p>
+  <p>Para pesos sin onzas usa el <a href="/">convertidor de libras a kilos</a>, consulta la <a href="/tabla-libras-a-kilos/">tabla completa de libras a kilos</a>, o mira directamente <a href="/7-libras-a-kilos/">7 libras a kilos</a> y <a href="/8-libras-a-kilos/">8 libras a kilos</a>. Para pasar onzas solas, usa <a href="/onzas-a-gramos/">onzas a gramos</a>.</p>
 
   <Faq faqs={faqs} />
 </Base>

@@ -68,10 +68,15 @@ Para todo eso, lo mejor es usar el [convertidor de libras a kilos](/) o consulta
 
 ## Resumen rápido
 
-| Método | Cómo se hace | Error aproximado |
-| --- | --- | --- |
-| Dividir entre 2 | 100 lb → 50 kg | +10 % |
-| Mitad menos 10 % | 100 lb → 50 − 5 = 45 kg | −1 % |
-| Dividir entre 2.2 | 100 lb → 45.5 kg | 0.2 % |
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de métodos para convertir libras a kilos de cabeza">
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">Cómo se hace</th><th scope="col">Error aproximado</th></tr></thead>
+<tbody>
+<tr><td>Dividir entre 2</td><td>100 lb → 50 kg</td><td>+10 %</td></tr>
+<tr><td>Mitad menos 10 %</td><td>100 lb → 50 − 5 = 45 kg</td><td>−1 %</td></tr>
+<tr><td>Dividir entre 2.2</td><td>100 lb → 45.5 kg</td><td>0.2 %</td></tr>
+</tbody>
+</table>
+</div>
 
 Practícalo un par de veces con números que tengas cerca: tu peso, el de tu maleta o las pesas del gym. En una semana vas a convertir libras a kilos sin pensarlo.

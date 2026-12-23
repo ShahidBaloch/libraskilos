@@ -1,6 +1,6 @@
 // JSON-LD builders (Technical SEO).
 import type { Faq } from './content';
-import { SITE_NAME } from './site';
+import { CONTACT_EMAIL, SITE_NAME } from './site';
 
 const ctx = 'https://schema.org';
 
@@ -12,26 +12,6 @@ export const faqSchema = (faqs: Faq[]) => ({
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
   })),
-});
-
-export const howToSchema = (name: string, steps: string[]) => ({
-  '@context': ctx,
-  '@type': 'HowTo',
-  name,
-  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s.replace(/<[^>]+>/g, '') })),
-});
-
-export const appSchema = (name: string, url: string, description: string) => ({
-  '@context': ctx,
-  '@type': 'WebApplication',
-  name,
-  url,
-  description,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  inLanguage: 'es',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 });
 
 export const websiteSchema = (url: string) => ({
@@ -49,4 +29,10 @@ export const orgSchema = (url: string) => ({
   name: SITE_NAME,
   url,
   logo: new URL('/logo.webp', url).href,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: CONTACT_EMAIL,
+    availableLanguage: 'es',
+  },
 });

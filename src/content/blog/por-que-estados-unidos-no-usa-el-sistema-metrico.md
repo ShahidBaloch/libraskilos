@@ -47,12 +47,17 @@ Hay tres razones principales. La primera es el **costo**: cambiar señales de ca
 
 Mientras tanto, a quienes vivimos con metros y kilos (o entre los dos sistemas) nos toca convertir. Lo bueno es que las equivalencias son exactas y nunca cambian:
 
-| Unidad de EE. UU. | Equivale a |
-| --- | --- |
-| 1 libra | 0.4536 kg |
-| 1 pulgada | 2.54 cm |
-| 1 pie | 30.48 cm |
-| 1 milla | 1.609 km |
-| 1 galón | 3.785 L |
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de equivalencias de unidades de Estados Unidos">
+<table>
+<thead><tr><th scope="col">Unidad de EE. UU.</th><th scope="col">Equivale a</th></tr></thead>
+<tbody>
+<tr><td>1 libra</td><td>0.4536 kg</td></tr>
+<tr><td>1 pulgada</td><td>2.54 cm</td></tr>
+<tr><td>1 pie</td><td>30.48 cm</td></tr>
+<tr><td>1 milla</td><td>1.609 km</td></tr>
+<tr><td>1 galón</td><td>3.785 L</td></tr>
+</tbody>
+</table>
+</div>
 
 Para cualquier otra cantidad, usa el [convertidor de libras a kilos](/), el de [pulgadas a cm](/pulgadas-a-cm/) o el de [millas a km](/millas-a-km/). O revisa todos los [convertidores de unidades](/convertidor-de-unidades/) en un solo lugar. Así, aunque Estados Unidos no adopte el sistema métrico pronto, tú no tendrás que adivinar.

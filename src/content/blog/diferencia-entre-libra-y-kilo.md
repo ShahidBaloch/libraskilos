@@ -43,13 +43,18 @@ Además, en varios países de Centroamérica y el Caribe, como Guatemala, Hondur
 
 ## Kilo y libra: la diferencia en números
 
-| Cantidad | En libras | En kilos |
-| --- | --- | --- |
-| 1 libra | 1 lb | 0.45 kg |
-| Medio kilo | 1.10 lb | 0.5 kg |
-| 1 kilo | 2.20 lb | 1 kg |
-| 10 libras | 10 lb | 4.54 kg |
-| 10 kilos | 22.05 lb | 10 kg |
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla comparativa entre libras y kilos">
+<table>
+<thead><tr><th scope="col">Cantidad</th><th scope="col">En libras</th><th scope="col">En kilos</th></tr></thead>
+<tbody>
+<tr><td>1 libra</td><td>1 lb</td><td>0.45 kg</td></tr>
+<tr><td>Medio kilo</td><td>1.10 lb</td><td>0.5 kg</td></tr>
+<tr><td>1 kilo</td><td>2.20 lb</td><td>1 kg</td></tr>
+<tr><td>10 libras</td><td>10 lb</td><td>4.54 kg</td></tr>
+<tr><td>10 kilos</td><td>22.05 lb</td><td>10 kg</td></tr>
+</tbody>
+</table>
+</div>
 
 Fíjate en la última fila: 10 kilos son más del doble de 10 libras. Ahí se ve la diferencia entre libra y kilo con toda claridad. Mientras más grande es la cantidad, más se nota, y más importa no confundirlas.
 

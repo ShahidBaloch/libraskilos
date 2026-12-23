@@ -1,16 +1,18 @@
 import type { APIRoute } from 'astro';
 
-// Allow search engines, ChatGPT/OpenAI and social link-preview bots; disallow everyone else.
+// Allow search engines, Google AdSense crawlers, ChatGPT/OpenAI and social link-preview bots; disallow everyone else.
 // Hard enforcement happens in the Cloudflare WAF rule "Block bots (allow search engines + ChatGPT)".
 const allowGroups: { comment: string; agents: string[] }[] = [
   {
-    comment: 'Search engines',
+    comment: 'Search engines and Google ad crawlers',
     agents: [
       'Googlebot',
       'Googlebot-Image',
       'Googlebot-Mobile',
       'Google-InspectionTool',
+      'GoogleOther',
       'AdsBot-Google',
+      'AdsBot-Google-Mobile',
       'Mediapartners-Google',
       'Bingbot',
       'BingPreview',

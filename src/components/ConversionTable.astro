@@ -10,7 +10,7 @@ const fu = UNITS[pair.from];
 const tu = UNITS[pair.to];
 const linkable = new Set(pair.values);
 ---
-<div class={capped ? "tbl-wrap capped" : "tbl-wrap"} tabindex={capped ? 0 : undefined} role={capped ? "region" : undefined} aria-label={capped ? caption : undefined}>
+<div class={capped ? "tbl-wrap capped" : "tbl-wrap"} tabindex={0} role="region" aria-label={caption ?? `Tabla de ${pair.h1}`}>
   <table>
     {caption && <caption class="skip">{caption}</caption>}
     <thead><tr><th scope="col">{fu.plural.charAt(0).toUpperCase() + fu.plural.slice(1)} ({fu.symbol})</th><th scope="col">{tu.plural.charAt(0).toUpperCase() + tu.plural.slice(1)} ({tu.symbol})</th></tr></thead>

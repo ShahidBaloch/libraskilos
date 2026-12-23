@@ -10,6 +10,7 @@ export function getStaticPaths() {
   return ['libras-a-kilos', 'kilos-a-libras'].map((slug) => ({ params: { slug }, props: { pair: PAIR_BY_SLUG[slug] } }));
 }
 const { pair } = Astro.props as { pair: Pair };
+const isKgToLb = pair.slug === 'kilos-a-libras';
 const max = pair.values[pair.values.length - 1];
 const fu = UNITS[pair.from];
 const tu = UNITS[pair.to];
@@ -24,6 +25,37 @@ const title = `Tabla de ${kw(pair)} del 1 al ${max} (${fu.symbol} a ${tu.symbol}
 >
   <h1>{title}</h1>
   <p class="lead">Busca tu número en la tabla de equivalencias. Cada valor enlaza a su página con el cálculo paso a paso. ¿Prefieres escribir tu propio valor? Usa el <a href={hubHref(pair)}>convertidor de {kw(pair)}</a>.</p>
+
+  {isKgToLb ? (
+    <section>
+      <h2>Cómo leer esta tabla de kilos a libras</h2>
+      <p>Esta referencia cubre todos los valores enteros de 1 a 300 kilos en bloques de 50 para que puedas saltar directo a tu rango sin hacer scroll infinito. Cada fila aplica el factor internacional exacto del sistema métrico al sistema avoirdupois: <strong>1 kg = 2.20462262 lb</strong>. Si necesitas una cifra con decimales o mayor a 300 kg, abre el <a href="/kilos-a-libras/">convertidor de kilos a libras</a> y escribe el número exacto.</p>
+
+      <h2>Atajo mental: multiplicar por 2 y sumar el 10 %</h2>
+      <p>Cuando no tienes la tabla a la mano, multiplicar los kilos por 2 y agregar un 10 % del resultado da una aproximación muy cercana a la cifra real. Por ejemplo, para 70 kg haces 70 × 2 = 140 y sumas 14, lo que da 154 lb frente al valor exacto de 154.32 lb (una diferencia menor a media libra). Con una maleta de 23 kg, el cálculo rápido da 46 + 4.6 = 50.6 lb, muy cerca del valor exacto de 50.71 lb. El truco funciona porque multiplicar por 2.20 se queda a menos de 0.21 % del factor exacto 2.2046.</p>
+
+      <h2>Referencias cotidianas de kilos a libras</h2>
+      <p>Algunos pesos aparecen una y otra vez en viajes, envíos y consultas médicas. Una caja o maleta de mano de 10 kg equivale a 22.05 lb. El límite estándar de equipaje documentado en clase económica, 23 kg, corresponde a 50.71 lb, motivo por el cual las aerolíneas estadounidenses fijan su tope en 50 lb. En básculas personales y guías de entrenamiento, 50 kg son 110.23 lb, 70 kg son 154.32 lb y 100 kg llegan a 220.46 lb. Si vas a comparar pesos corporales o maletas, revisa también la guía de <a href="/peso-corporal-kilos-a-libras/">peso corporal de kilos a libras</a> y la de <a href="/equipaje-libras-a-kilos/">equipaje en libras y kilos</a>.</p>
+
+      <h2>Cuándo redondear y cuándo usar dos decimales</h2>
+      <p>En la práctica diaria casi nadie necesita cuatro decimales. Para peso corporal o compras de supermercado, redondear a una cifra decimal o al entero más cercano es más que suficiente. En cambio, para tarifas de paquetería internacional o formularios aduanales conviene conservar dos decimales y revisar siempre si la mensajería cobra redondeando hacia arriba al siguiente entero en libras. Si tu dato original está en libras y quieres pasarlo al sistema métrico, consulta la <a href="/tabla-libras-a-kilos/">tabla inversa de libras a kilos</a>.</p>
+    </section>
+  ) : (
+    <section>
+      <h2>Cuándo conviene consultar la tabla de libras a kilos</h2>
+      <p>Esta tabla reúne los enteros de 1 a 500 libras organizados en bloques de 50 para que ubiques tu cifra en segundos desde el celular o en una hoja impresa. Es especialmente práctica al leer etiquetas de compras en tiendas de Estados Unidos, comparar discos de gimnasio marcados en libras, revisar límites de maletas o seguir recetas importadas. Cada equivalencia usa el factor oficial definido por el NIST y el BIPM: <strong>1 lb = 0.45359237 kg</strong>. Para fracciones o decimales, entra al <a href="/">convertidor de libras a kilos</a>.</p>
+
+      <h2>Por qué dividir entre 2 falla en pesos altos</h2>
+      <p>Mucha gente divide las libras entre 2 para estimar kilos, pero ese método asume que una libra vale 0.50 kg y acumula casi un 10 % de error. En un paquete pequeño de 5 lb (2.27 kg) la diferencia de 0.23 kg pasa casi desapercibida, pero en 200 lb dividir entre 2 sugiere 100 kg cuando el peso real es <strong>90.72 kg</strong>: un desvío de 9.28 kg. Para mejorar el cálculo mental, divide entre 2 y resta un 10 % de ese resultado. Con 150 lb obtienes 75 menos 7.5 = 67.5 kg, muy cerca de los 68.04 kg exactos.</p>
+
+      <h2>Valores frecuentes en compras, equipaje y gimnasio</h2>
+      <p>Entre las búsquedas más comunes destacan 5 lb (2.27 kg) en bolsas de café, harina o suplementos; 25 lb (11.34 kg) en costales de alimento para mascotas y discos medianos; 50 lb (22.68 kg) en el límite clásico de maleta documentada en vuelos desde Estados Unidos; y 150 lb (68.04 kg) o 200 lb (90.72 kg) en consultas de peso corporal. Si entrenas con pesas en libras puedes ir directo a la tabla de <a href="/mancuernas-libras-a-kilos/">mancuernas y discos de libras a kilos</a>, y si necesitas el cálculo opuesto tienes a mano la <a href="/tabla-kilos-a-libras/">tabla de kilos a libras</a>.</p>
+
+      <h2>Cómo imprimir o guardar un rango específico</h2>
+      <p>Los botones de rango te llevan directo al bloque de 50 valores que buscas. Cada número de la primera columna abre una página dedicada con la fórmula aplicada, el valor en gramos y los enteros vecinos. Para envíos o fichas médicas recomendamos copiar el resultado con dos decimales; para equipaje de aerolínea, deja siempre un margen de seguridad de medio kilo por las diferencias entre básculas caseras y las del mostrador.</p>
+    </section>
+  )}
+
   <nav class="pill-nav" aria-label="Ir a un rango">
     {chunks.map((c) => <a href={`#r${c[0]}`}>{c[0]}–{c[c.length - 1]}</a>)}
   </nav>

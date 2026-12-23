@@ -35,9 +35,9 @@ const faqs = [
   <Converter client:load from="kg" to="lb" initial={1} decimals={4} swappable headingId="tool-h" />
 
   <h2>Fracciones de kilo en libras</h2>
-  <div class="tbl-wrap">
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de kilos a gramos, libras y onzas">
     <table>
-      <thead><tr><th>Kilos</th><th>Gramos</th><th>Libras</th><th>Libras y onzas</th></tr></thead>
+      <thead><tr><th scope="col">Kilos</th><th scope="col">Gramos</th><th scope="col">Libras</th><th scope="col">Libras y onzas</th></tr></thead>
       <tbody>
         <tr><td>¼ kilo</td><td>250 g</td><td>0.55 lb</td><td>0 lb 8.8 oz</td></tr>
         <tr><td>½ kilo</td><td>500 g</td><td>1.10 lb</td><td>1 lb 1.6 oz</td></tr>
