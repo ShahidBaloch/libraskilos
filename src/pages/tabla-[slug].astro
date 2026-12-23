@@ -26,6 +26,16 @@ const title = `Tabla de ${kw(pair)} del 1 al ${max} (${fu.symbol} a ${tu.symbol}
   <h1>{title}</h1>
   <p class="lead">Busca tu número en la tabla de equivalencias. Cada valor enlaza a su página con el cálculo paso a paso. ¿Prefieres escribir tu propio valor? Usa el <a href={hubHref(pair)}>convertidor de {kw(pair)}</a>.</p>
 
+  <nav class="pill-nav" aria-label="Ir a un rango">
+    {chunks.map((c) => <a href={`#r${c[0]}`}>{c[0]}–{c[c.length - 1]}</a>)}
+  </nav>
+  {chunks.map((c) => (
+    <section id={`r${c[0]}`}>
+      <h2>{fu.plural.charAt(0).toUpperCase() + fu.plural.slice(1)} de {c[0]} a {c[c.length - 1]}</h2>
+      <ConversionTable pair={pair} values={c} caption={`${pair.h1} de ${c[0]} a ${c[c.length - 1]}`} />
+    </section>
+  ))}
+
   {isKgToLb ? (
     <section>
       <h2>Cómo leer esta tabla de kilos a libras</h2>
@@ -56,13 +66,4 @@ const title = `Tabla de ${kw(pair)} del 1 al ${max} (${fu.symbol} a ${tu.symbol}
     </section>
   )}
 
-  <nav class="pill-nav" aria-label="Ir a un rango">
-    {chunks.map((c) => <a href={`#r${c[0]}`}>{c[0]}–{c[c.length - 1]}</a>)}
-  </nav>
-  {chunks.map((c) => (
-    <section id={`r${c[0]}`}>
-      <h2>{fu.plural.charAt(0).toUpperCase() + fu.plural.slice(1)} de {c[0]} a {c[c.length - 1]}</h2>
-      <ConversionTable pair={pair} values={c} caption={`${pair.h1} de ${c[0]} a ${c[c.length - 1]}`} />
-    </section>
-  ))}
 </Base>
